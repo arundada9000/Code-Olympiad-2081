@@ -14,9 +14,15 @@ Welcome to **Code Olympiad 2081**, an exciting platform for hosting coding compe
 
 ---
 
+## Question and Solution Archive
+
+The event has ended, and the site now serves as a permanent public archive. Every question set from the group stages and the final day is available, with solutions in C for core programming, answers for output prediction and written rounds, and all design tasks. Students preparing for similar competitions are welcome to use them for practice.
+
 ## Demo
 
 You can check out the live version of the website at: [Code Olympiad Website](https://codeolympiad2081.netlify.app).
+
+The site includes a [privacy policy](https://codeolympiad2081.netlify.app/privacy) covering forms and advertising. Website built and maintained by [Arun Neupane](https://arunneupane.netlify.app).
 
 ## Preview
 
