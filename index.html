@@ -41,6 +41,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="./assets/css/preloader.css">
     <link rel="stylesheet" href="./assets/css/landing-page.css">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
 
     <script type="application/ld+json">
@@ -102,11 +103,65 @@
         "@type": "Answer",
         "text": "Follow BMC IT Club's social pages for announcements. If a new edition is announced, this site will link to it."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Who organized the event?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMC IT Club Bhairahawa, a student club that runs technology events, workshops, and competitions to grow the local IT community. You can meet the organizing team on the Our Team page, and follow the club on Facebook for future events."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who built this website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The site was designed and built by Arun Neupane, a club member and web developer from Parbat, Nepal. He can be reached at arunneupane0000@gmail.com or through his website linked in the footer."
+      }
     }
   ]
 }
 </script>
 
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://codeolympiad2081.netlify.app/#organization",
+  "name": "BMC IT Club Bhairahawa",
+  "url": "https://codeolympiad2081.netlify.app/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://codeolympiad2081.netlify.app/assets/images/bmc-it-club-circle-logo.png",
+    "width": 512,
+    "height": 512
+  },
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=100094504922018",
+    "https://bmc.tu.edu.np"
+  ]
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://codeolympiad2081.netlify.app/#website",
+  "name": "Code Olympiad 2081",
+  "url": "https://codeolympiad2081.netlify.app/",
+  "publisher": {
+    "@id": "https://codeolympiad2081.netlify.app/#organization"
+  },
+  "inLanguage": "en"
+}
+</script>
+
+    <meta property="og:locale" content="en_US">
+    <link rel="apple-touch-icon" href="/assets/images/bmc-it-club-circle-logo.png">
+    <meta name="theme-color" content="#141b1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 </head>
 
 
@@ -291,17 +346,42 @@
                     </div>
                 </div>
                 <nav>
-                    <h2>🚀 Quick Navigation</h2>
+                    <div class="enh-section-head">
+                        <h2>Quick Navigation</h2>
+                    </div>
                     <ul>
-                        <li class="nav-item scroll-animate" data-target="syllabus">📝 Syllabus.html</li>
-                        <li class="nav-item scroll-animate" data-target="questions">📝 Questions.bmcitclub</li>
-                        <li class="nav-item scroll-animate" data-target="date-and-time">⏰ Date&Time.css
+                        <li class="nav-item scroll-animate" data-target="syllabus">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            <span class="nav-label">Syllabus.html</span>
                         </li>
-                        <li class="nav-item scroll-animate" data-target="participants">👥 Participants.js</li>
-                        <li class="nav-item scroll-animate" data-target="prizes">🏆 Prizes.c</li>
-                        <li class="nav-item scroll-animate" data-target="demo-questions">❓ DemoQuestions.cpp</li>
-                        <li class="nav-item scroll-animate" data-target="submission-form">🖋️ Register.cs</li>
-                        <li class="nav-item scroll-animate" data-target="query">💬 Query.php</li>
+                        <li class="nav-item scroll-animate" data-target="questions">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                            <span class="nav-label">Questions.bmcitclub</span>
+                        </li>
+                        <li class="nav-item scroll-animate" data-target="date-and-time">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span class="nav-label">Date&Time.css</span>
+                        </li>
+                        <li class="nav-item scroll-animate" data-target="participants">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span class="nav-label">Participants.js</span>
+                        </li>
+                        <li class="nav-item scroll-animate" data-target="prizes">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                            <span class="nav-label">Prizes.c</span>
+                        </li>
+                        <li class="nav-item scroll-animate" data-target="demo-questions">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span class="nav-label">DemoQuestions.cpp</span>
+                        </li>
+                        <li class="nav-item scroll-animate" data-target="submission-form">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                            <span class="nav-label">Register.cs</span>
+                        </li>
+                        <li class="nav-item scroll-animate" data-target="query">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span class="nav-label">Query.php</span>
+                        </li>
                     </ul>
                 </nav>
             </aside>
@@ -311,14 +391,22 @@
                 <section id="event-details">
                     <h1 class="scroll-animate">Event Details</h1>
                     <div class="syllabus-container" id="syllabus">
-                        <h2 class="scroll-animate">📚 Code Olympiad Syllabus</h2>
+                        <div class="enh-section-head scroll-animate">
+                            <span class="enh-head-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </span>
+                            <h2>Code Olympiad Syllabus</h2>
+                        </div>
                         <p class="scroll-animate">Prepare for the competition with a focused syllabus covering
                             fundamental programming
                             concepts,
                             data structures, algorithms, and web development. Here’s what to expect:</p>
 
                         <div class="syllabus-section">
-                            <h3 class="scroll-animate">1️⃣ Core Programming Fundamentals</h3>
+                            <div class="syllabus-head scroll-animate">
+                                <span class="syllabus-index" aria-hidden="true">1</span>
+                                <h3>Core Programming Fundamentals</h3>
+                            </div>
                             <ul>
                                 <li class="scroll-animate">Variables, Data Types, Loops, Conditional Statements</li>
                                 <li class="scroll-animate">Arrays, Strings, Integers, Matrices</li>
@@ -329,7 +417,10 @@
                         </div>
 
                         <div class="syllabus-section">
-                            <h3 class="scroll-animate">2️⃣ Data Structures & Algorithms</h3>
+                            <div class="syllabus-head scroll-animate">
+                                <span class="syllabus-index" aria-hidden="true">2</span>
+                                <h3>Data Structures & Algorithms</h3>
+                            </div>
                             <ul>
                                 <li class="scroll-animate">Basic Data Structures: Stack, Queue</li>
                                 <li class="scroll-animate">Sorting: Bubble Sort, Selection Sort, Merge Sort</li>
@@ -341,7 +432,10 @@
                         </div>
 
                         <div class="syllabus-section">
-                            <h3 class="scroll-animate">3️⃣ Web Development Essentials</h3>
+                            <div class="syllabus-head scroll-animate">
+                                <span class="syllabus-index" aria-hidden="true">3</span>
+                                <h3>Web Development Essentials</h3>
+                            </div>
                             <ul>
                                 <li class="scroll-animate"><strong>HTML:</strong> Semantics (e.g.nav, header), Forms,
                                     Tables</li>
@@ -355,7 +449,10 @@
                         </div>
 
                         <div class="syllabus-section bonus-section">
-                            <h3 class="scroll-animate">✨ Discrete Math</h3>
+                            <div class="syllabus-head scroll-animate">
+                                <span class="syllabus-index" aria-hidden="true">+</span>
+                                <h3>Discrete Math</h3>
+                            </div>
                             <ul>
                                 <li class="scroll-animate">Number Theory, Graph Theory, MST</li>
                                 <li class="scroll-animate">Binary Tree, Avial Tree</li>
@@ -367,43 +464,71 @@
                 </section>
 
                 <section id="questions">
-                    <h2>Questions?</h2>
-                    <h3>Group A Questions</h3>
-                    <div class="question-container">
-                        <a class="scroll-animate" href="./assets/html/groupACore.html" target="_blank">Core
-                            Programming</a>
-                        <a class="scroll-animate" href="./assets/html/groupAoutput.html" target="_blank">
-                            Output Prediction</a>
-                        <a class="scroll-animate" href="./assets/html/written.html" target="_blank">Written
-                            Questions</a>
-                        <a class="scroll-animate" href="./assets/html/groupAdesign.html" target="_blank">Design</a>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h6"/><path d="m19 9-6 6"/><path d="M17 11 11 5"/><path d="M9 7h4"/><path d="M8 5.5 5.5 8a1 1 0 0 0 0 1.4L7 11l3-3a1 1 0 0 0 0-1.4L8 5.5Z"/><path d="m19 14-3 3"/><path d="M16 19l1-1a1 1 0 0 0 0-1.4L15 15l-3 3a1 1 0 0 0 0 1.4l1 1Z"/></svg>
+                        </span>
+                        <h2>Questions?</h2>
                     </div>
-                    <h3>Group B Questions</h3>
-                    <div class="question-container">
-                        <a class="scroll-animate" href="./assets/html/groupBCore.html" target="_blank">Core
-                            Programming</a>
-                        <a class="scroll-animate" href="./assets/html/groupBOutput.html" target="_blank">Output
-                            Prediction</a>
-                        <a class="scroll-animate" href="./assets/html/groupBwritten.html" target="_blank">Written
-                            Questions</a>
-                        <a class="scroll-animate" href="./assets/html/groupBdesign.html" target="_blank">Design</a>
+                    <div class="q-group scroll-animate">
+                        <h3>Group A Questions</h3>
+                        <div class="question-container">
+                            <a class="scroll-animate" href="./assets/html/groupACore.html" target="_blank">Core
+                                Programming</a>
+                            <a class="scroll-animate" href="./assets/html/groupAoutput.html" target="_blank">
+                                Output Prediction</a>
+                            <a class="scroll-animate" href="./assets/html/written.html" target="_blank">Written
+                                Questions</a>
+                            <a class="scroll-animate" href="./assets/html/groupAdesign.html" target="_blank">Design</a>
+                        </div>
                     </div>
-                    <h3>Final Day Questions</h3>
-                    <div class="question-container">
-                        <a class="scroll-animate" href="./assets/html/FinalCore.html" target="_blank">Core
-                            Programming</a>
-                        <a class="scroll-animate" href="./assets/html/finaldayoutput.html" target="_blank">Output
-                            Prediction</a>
-                        <a class="scroll-animate" href="./assets/html/finalwritten.html" target="_blank">Written
-                            Questions</a>
-                        <a class="scroll-animate" href="./assets/html/design.html" target="_blank">Design</a>
+                    <div class="q-group scroll-animate">
+                        <h3>Group B Questions</h3>
+                        <div class="question-container">
+                            <a class="scroll-animate" href="./assets/html/groupBCore.html" target="_blank">Core
+                                Programming</a>
+                            <a class="scroll-animate" href="./assets/html/groupBoutput.html" target="_blank">Output
+                                Prediction</a>
+                            <a class="scroll-animate" href="./assets/html/groupBwritten.html" target="_blank">Written
+                                Questions</a>
+                            <a class="scroll-animate" href="./assets/html/groupBdesign.html" target="_blank">Design</a>
+                        </div>
+                    </div>
+                    <div class="q-group scroll-animate">
+                        <h3>Final Day Questions</h3>
+                        <div class="question-container">
+                            <a class="scroll-animate" href="./assets/html/FinalCore.html" target="_blank">Core
+                                Programming</a>
+                            <a class="scroll-animate" href="./assets/html/finaldayoutput.html" target="_blank">Output
+                                Prediction</a>
+                            <a class="scroll-animate" href="./assets/html/finalwritten.html" target="_blank">Written
+                                Questions</a>
+                            <a class="scroll-animate" href="./assets/html/design.html" target="_blank">Design</a>
+                        </div>
                     </div>
                 </section>
 
                 <section id="date-and-time">
-                    <h2 class="scroll-animate">Date | Time | Place</h2>
-                    <p class="scroll-animate"> Magh 3 (January 16) | 10:00 AM - 4:00 PM</p>
-                    <p class="scroll-animate">Place : Bhairahawa Multiple Campus</p>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+                        </span>
+                        <h2>Date | Time | Place</h2>
+                    </div>
+                    <div class="dtt-cards">
+                        <div class="dtt-card scroll-animate">
+                            <span class="dtt-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </span>
+                            <p>Magh 3 (January 16) | 10:00 AM - 4:00 PM</p>
+                        </div>
+                        <div class="dtt-card scroll-animate">
+                            <span class="dtt-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </span>
+                            <p>Place : Bhairahawa Multiple Campus</p>
+                        </div>
+                    </div>
                     <div class="countdown-section scroll-animate"
                         onclick="window.location.href = './assets/html/remaining-days.html'">
                         <div class="countdown-wrapper" id="countdown1">
@@ -428,30 +553,60 @@
                 </section>
                 <!-- Participant Information Section -->
                 <section id="participants">
-                    <h2 class="scroll-animate">Participants</h2>
-                    <p class="scroll-animate">Maximum Participants Per Team : <strong>4</strong></p>
-                    <p class="scroll-animate">Registration fee per team for other Colleges : Rs.500</p>
-
-
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <h2>Participants</h2>
+                    </div>
+                    <div class="participant-cards">
+                        <div class="participant-card scroll-animate">
+                            <span class="participant-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </span>
+                            <p>Maximum Participants Per Team : <strong>4</strong></p>
+                        </div>
+                        <div class="participant-card scroll-animate">
+                            <span class="participant-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            </span>
+                            <p>Registration fee per team for other Colleges : Rs.500</p>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- Prizes Section -->
                 <section id="prizes">
-                    <h2 class="scroll-animate">🏆 Prizes</h2>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        </span>
+                        <h2>Prizes</h2>
+                    </div>
+                    <div class="enh-section-sub scroll-animate">Winners of Code Olympiad 2081</div>
                     <div class="prize-cards">
                         <div class="card scroll-animate first">
-                            <h3>🥇 1st Prize</h3>
-                            <h3>Normies</h3>
+                            <i class="prize-medal" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+                            </i>
+                            <h3>1st Prize</h3>
+                            <h4>Normies</h4>
                             <p>Rs 16,000</p>
                         </div>
                         <div class="card scroll-animate">
-                            <h3>🥈 2nd Prize</h3>
-                            <h3>CodeRed</h3>
+                            <i class="prize-medal" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+                            </i>
+                            <h3>2nd Prize</h3>
+                            <h4>CodeRed</h4>
                             <p>Rs 8,000</p>
                         </div>
                         <div class="card scroll-animate">
-                            <h3>🥉 3rd Prize</h3>
-                            <h3>GGCoder</h3>
+                            <i class="prize-medal" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+                            </i>
+                            <h3>3rd Prize</h3>
+                            <h4>GGCoder</h4>
                             <p>Rs 4,000</p>
                         </div>
                     </div>
@@ -459,25 +614,44 @@
 
                 <!-- Demo Questions Section -->
                 <section id="demo-questions">
-                    <h2 class="scroll-animate">Demo Questions</h2>
-                    <div class="question">
-                        <h3 class="scroll-animate">Question 1</h3>
-                        <p class="scroll-animate">Write a program to check if a given string is a palindrome.</p>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6"/><path d="M7 13h4"/><path d="m10 18 2-2 2 2"/></svg>
+                        </span>
+                        <h2>Demo Questions</h2>
                     </div>
-                    <div class="question">
-                        <h3 class="scroll-animate">Question 2</h3>
-                        <p class="scroll-animate">Swap two integer variables without using a third variable.</p>
+                    <div class="demo-list">
+                        <div class="demo-item scroll-animate">
+                            <span class="demo-index" aria-hidden="true">1</span>
+                            <div class="demo-text">
+                                <h3>Question 1</h3>
+                                <p>Write a program to check if a given string is a palindrome.</p>
+                            </div>
+                        </div>
+                        <div class="demo-item scroll-animate">
+                            <span class="demo-index" aria-hidden="true">2</span>
+                            <div class="demo-text">
+                                <h3>Question 2</h3>
+                                <p>Swap two integer variables without using a third variable.</p>
+                            </div>
+                        </div>
                     </div>
-                    <a href="./assets/html/demo-questions.html">Explore More Demo Questions</a>
-
+                    <a class="enh-link scroll-animate" href="./assets/html/demo-questions.html">Explore More Demo Questions
+                        <svg class="enh-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                    </a>
                 </section>
 
                 <!-- Submission Form Section -->
                 <section id="submission-form" class="scroll-animate">
-                    <h2 class="scroll-animate">Register Now</h2>
-                    <p>Ready to break the loop of ordinary?</p>
-                    <p>Registration fee per team for other Colleges : Rs.500</p>
-                    <p>Registration has Ended.</p>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </span>
+                        <h2>Register Now</h2>
+                    </div>
+                    <p class="scroll-animate">Ready to break the loop of ordinary?</p>
+                    <p class="scroll-animate">Registration fee per team for other Colleges : Rs.500</p>
+                    <p class="ended-pill scroll-animate">Registration has Ended.</p>
                     <div class="countdown-section scroll-animate"
                         onclick="window.location.href = './assets/html/register.html'">
                         <div class="countdown-wrapper" id="countdown2">
@@ -504,8 +678,13 @@
 
                 <section id="query">
                     <div class="contact-section">
-                        <h2 class="contact-title">For Any Queries, Contact Us</h2>
-                        <p class="contact-description">You can reach out to our team members for assistance. Here are
+                        <div class="enh-section-head scroll-animate">
+                            <span class="enh-head-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </span>
+                            <h2>For Any Queries, Contact Us</h2>
+                        </div>
+                        <p class="contact-description scroll-animate">You can reach out to our team members for assistance. Here are
                             the contact details:</p>
 
                         <div class="contact-cards">
@@ -517,15 +696,18 @@
                                 </div>
                                 <div class="card-body">
                                     <p class="card-number"> <a href="tel:+9779843879136"
-                                            class="social-icon scroll-animate">📱
+                                            class="social-icon scroll-animate">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                             9843879136</a>
                                     </p>
                                     <div class="social-links">
                                         <a href="https://www.facebook.com/shishir.gaire.16" class="social-icon"
-                                            target="_blank" rel="noopener">🟦
+                                            target="_blank" rel="noopener">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                                             Facebook</a>
                                         <a href="https://www.instagram.com/" class="social-icon" target="_blank"
-                                            rel="noopener">📸
+                                            rel="noopener">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
                                             Instagram</a>
                                     </div>
                                 </div>
@@ -537,15 +719,18 @@
                                     <p class="card-post">Secretory</p>
                                 </div>
                                 <div class="card-body">
-                                    <p class="card-number"> <a href="tel:+9779848244615" class="social-icon">📱
+                                    <p class="card-number"> <a href="tel:+9779848244615" class="social-icon">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                             9848244615</a>
                                     </p>
                                     <div class="social-links">
                                         <a href="https://www.facebook.com/sudhir.aryal.969" class="social-icon"
-                                            target="_blank" rel="noopener">🟦
+                                            target="_blank" rel="noopener">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                                             Facebook</a>
                                         <a href="https://www.instagram.com/aryalsudhir353/" class="social-icon"
-                                            target="_blank" rel="noopener">📸
+                                            target="_blank" rel="noopener">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
                                             Instagram</a>
                                     </div>
                                 </div>
@@ -558,14 +743,17 @@
                                     <p class="card-post">Lead Programmer</p>
                                 </div>
                                 <div class="card-body">
-                                    <p class="card-number"><a href="tel:+9779811420975" class="social-icon">📱
+                                    <p class="card-number"><a href="tel:+9779811420975" class="social-icon">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                             9811420975</a></p>
                                     <div class="social-links">
                                         <a href="https://www.facebook.com/arunneupane9000" class="social-icon"
-                                            target="_blank" rel="noopener">🟦
+                                            target="_blank" rel="noopener">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                                             Facebook</a>
                                         <a href="https://www.instagram.com/arundada9000/" class="social-icon"
-                                            target="_blank" rel="noopener">📸
+                                            target="_blank" rel="noopener">
+                                            <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
                                             Instagram</a>
                                     </div>
                                 </div>
@@ -575,16 +763,24 @@
                 </section>
 
                 <section class="video-container">
-                    <iframe class="video" src="https://www.youtube.com/embed/J3uykAXSP28"
-                        title="Code Olympiad 2081 Promo Video 2" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                        </span>
+                        <h2>Promotional Video</h2>
+                    </div>
+                    <div class="video-grid">
+                        <iframe class="video" src="https://www.youtube.com/embed/J3uykAXSP28"
+                            title="Code Olympiad 2081 Promo Video 2" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                        </iframe>
 
-                    <iframe class="video" src="https://www.youtube.com/embed/LLTM4K3CB-I"
-                        title="Code Olympiad 2081 Promo video" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <iframe class="video" src="https://www.youtube.com/embed/LLTM4K3CB-I"
+                            title="Code Olympiad 2081 Promo video" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
                 </section>
 
                 <section class="form-container-wrapper">
@@ -622,35 +818,51 @@
                 </section>
 
                 <section id="faq">
-                    <h2>❓ Frequently Asked Questions</h2>
+                    <div class="enh-section-head scroll-animate">
+                        <span class="enh-head-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </span>
+                        <h2>Frequently Asked Questions</h2>
+                    </div>
+                    <div class="faq-list">
+                        <details class="faq-item scroll-animate">
+                            <summary>What was Code Olympiad 2081?</summary>
+                            <p>Code Olympiad 2081 was a coding competition organized by BMC IT Club
+                                Bhairahawa, held on Magh 3, 2081 (January 16, 2025). Students competed across four rounds:
+                                core programming, output prediction, a written round, and web design. The event brought
+                                together participants from different groups and ended with a final showdown between the top
+                                performers.</p>
+                        </details>
 
-                    <h3>What was Code Olympiad 2081?</h3>
-                    <p>Code Olympiad 2081 was a coding competition organized by BMC IT Club
-                        Bhairahawa, held on Magh 3, 2081 (January 16, 2025). Students competed across four rounds:
-                        core programming, output prediction, a written round, and web design. The event brought
-                        together participants from different groups and ended with a final showdown between the top
-                        performers.</p>
+                        <details class="faq-item scroll-animate">
+                            <summary>Can I still see the questions and solutions?</summary>
+                            <p>Yes, and that is the main reason this site stays online. The complete
+                                archive is here: every question set from the group stages and the final day, with solutions
+                                in C for core programming, answers for the output prediction and written rounds, and the
+                                design tasks. Use the Questions section above to browse them. They make excellent practice
+                                material for anyone preparing for a similar competition.</p>
+                        </details>
 
-                    <h3>Can I still see the questions and solutions?</h3>
-                    <p>Yes, and that is the main reason this site stays online. The complete
-                        archive is here: every question set from the group stages and the final day, with solutions
-                        in C for core programming, answers for the output prediction and written rounds, and the
-                        design tasks. Use the Questions section above to browse them. They make excellent practice
-                        material for anyone preparing for a similar competition.</p>
+                        <details class="faq-item scroll-animate">
+                            <summary>Who organized the event?</summary>
+                            <p>BMC IT Club Bhairahawa, a student club that runs technology events,
+                                workshops, and competitions to grow the local IT community. You can meet the organizing team
+                                on the Our Team page, and follow the club on Facebook for future events.</p>
+                        </details>
 
-                    <h3>Who organized the event?</h3>
-                    <p>BMC IT Club Bhairahawa, a student club that runs technology events,
-                        workshops, and competitions to grow the local IT community. You can meet the organizing team
-                        on the Our Team page, and follow the club on Facebook for future events.</p>
+                        <details class="faq-item scroll-animate">
+                            <summary>Will there be another Code Olympiad?</summary>
+                            <p>Follow the club's social pages linked in the footer for announcements.
+                                If a new edition is announced, this site will link to it.</p>
+                        </details>
 
-                    <h3>Will there be another Code Olympiad?</h3>
-                    <p>Follow the club's social pages linked in the footer for announcements.
-                        If a new edition is announced, this site will link to it.</p>
-
-                    <h3>Who built this website?</h3>
-                    <p>This site was designed and built by Arun Neupane, a club member and web
-                        developer from Parbat, Nepal. If you spot a problem or have a question about the site, reach
-                        him at arunneupane0000@gmail.com or through his website linked in the footer.</p>
+                        <details class="faq-item scroll-animate">
+                            <summary>Who built this website?</summary>
+                            <p>This site was designed and built by Arun Neupane, a club member and web
+                                developer from Parbat, Nepal. If you spot a problem or have a question about the site, reach
+                                him at arunneupane0000@gmail.com or through his website linked in the footer.</p>
+                        </details>
+                    </div>
                 </section>
             </main>
 
@@ -698,6 +910,10 @@
         </footer>
 
     </div>
+
+    <button class="scroll-top" id="scroll-top" type="button" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
 
     <script src="./assets/js/main.js"></script>
 </body>

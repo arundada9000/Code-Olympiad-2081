@@ -448,7 +448,33 @@ animatedElements.forEach((element) => observer2.observe(element));
 
 // Remaining Days
 // Function to initialize a countdown
-function initializeCountdown(containerId, targetDate) {
+function elapsedSince(dateString) {
+  const from = new Date(dateString);
+  const to = new Date();
+
+  let years = to.getFullYear() - from.getFullYear();
+  let months = to.getMonth() - from.getMonth();
+  let days = to.getDate() - from.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    days += new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const parts = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "Year" : "Years"}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? "Month" : "Months"}`);
+  if (days > 0) parts.push(`${days} ${days === 1 ? "Day" : "Days"}`);
+  if (!parts.length) parts.push("Today");
+
+  return parts.join(", ");
+}
+
+function initializeCountdown(containerId, targetDate, endedHtml) {
   const targetTime = new Date(targetDate).getTime();
 
   function updateCountdown() {
@@ -457,6 +483,7 @@ function initializeCountdown(containerId, targetDate) {
 
     if (timeLeft < 0) {
       document.querySelector(`#${containerId}`).innerHTML =
+        endedHtml ||
         "<h1>Code Olympiad has Ended</h1>";
       clearInterval(timer); // Stop the interval when the countdown ends
       return;
@@ -489,7 +516,14 @@ function initializeCountdown(containerId, targetDate) {
 }
 
 // Initialize multiple countdowns
-initializeCountdown("countdown1", "2025-01-16T10:00:00");
+initializeCountdown(
+  "countdown1",
+  "2025-01-16T10:00:00",
+  `<div class="countdown-ended">
+      <span class="countdown-ended-label">Code Olympiad 2081 was held</span>
+      <span class="countdown-ended-value">${elapsedSince("2025-01-16T10:00:00")} ago</span>
+   </div>`
+);
 initializeCountdown("countdown2", "2025-01-13T23:59:59");
 
 function pawan() {
@@ -672,3 +706,20 @@ async function validateEmailAndSubmit(email) {
     return false;
   }
 }
+
+// Scroll to top
+const scrollTopButton = document.getElementById("scroll-top");
+
+window.addEventListener("scroll", () => {
+  const container = document.querySelector(".container");
+  if (container) {
+    scrollTopButton.classList.toggle(
+      "visible",
+      window.scrollY > container.getBoundingClientRect().top + 400
+    );
+  }
+});
+
+scrollTopButton.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
