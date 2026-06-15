@@ -29,894 +29,917 @@
 
     <meta property="og:title" content="Members | BMC IT Club">
 
-    <script src="https://kit.fontawesome.com/92d5c1fc10.js" crossorigin="anonymous"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/members.css">
+    <meta property="og:locale" content="en_US">
+    <link rel="apple-touch-icon" href="/assets/images/bmc-it-club-circle-logo.png">
+    <meta name="theme-color" content="#141b1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 
-        body {
-            font-family: roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            background: linear-gradient(135deg, #ffffff, #007bff);
-            color: #333;
-        }
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Members | BMC IT Club","url":"https://codeolympiad2081.netlify.app/assets/html/members","description":"Meet the members and organizers of BMC IT Club Bhairahawa.","inLanguage":"en","datePublished":"2025-01-16","dateModified":"2026-07-22","publisher":{"@type":"Organization","name":"BMC IT Club Bhairahawa","url":"https://codeolympiad2081.netlify.app/"},"isPartOf":{"@type":"WebSite","name":"Code Olympiad 2081","url":"https://codeolympiad2081.netlify.app/"},"image":"https://codeolympiad2081.netlify.app/assets/images/og-image.png"}
+</script>
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        a {
-            text-decoration: none;
-            font-size: 1.2rem;
-            color: inherit;
-        }
-
-        a:hover {
-            transform: scale(1.1);
-            text-decoration: underline;
-        }
-
-        .header-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: linear-gradient(90deg, #20b7ee, #222);
-            color: #fff;
-            padding: 1rem 2rem;
-            font-family: Arial, sans-serif;
-        }
-
-        .header-logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .header-logo img {
-            height: 50px;
-            width: 50px;
-            margin-right: 10px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-        }
-
-        .header-logo h1 {
-            font-size: 1.8rem;
-            margin: 0;
-        }
-
-        .header-nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-            margin: 0;
-            padding: 0;
-        }
-
-        .header-nav a {
-            text-decoration: none;
-            color: #fff;
-            font-weight: bold;
-            transition: color 0.3s ease;
-        }
-
-        .header-nav a:hover {
-            color: #ffd700;
-        }
-
-        .header-cta .cta-button {
-            background: #ffd700;
-            color: #222;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .header-cta .cta-button:hover {
-            background: #fff;
-            color: #20b7ee;
-        }
-
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .header-nav ul {
-                gap: 2rem;
-                margin: 20px auto;
-            }
-
-            .header-logo img {
-                height: 40px;
-                width: 40px;
-            }
-
-            .header-logo h1 {
-                font-size: 1.5rem;
-            }
-        }
-
-
-        .contact-info {
-            margin-top: 10px;
-        }
-
-        .contact-details {
-            margin: 5px auto;
-            font-size: 1.2rem;
-        }
-
-        main {
-            padding: 20px;
-        }
-
-        main h1 {
-            text-align: center;
-            color: #007bff;
-            margin-bottom: 30px;
-        }
-
-        .tree-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .member-row {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .card {
-            background: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-            width: 270px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .card-image img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .top-image {
-            object-position: top left;
-        }
-
-        .center-image {
-            object-position: 0% 40%;
-        }
-
-        .bottom-image {
-            object-position: bottom;
-        }
-
-        .bhendi-image {
-            object-position: 50% 30%;
-        }
-
-        .card-content {
-            padding: 15px;
-        }
-
-        .card-name {
-            font-size: 1.5rem;
-            color: #007bff;
-            margin-bottom: 5px;
-        }
-
-        .card-post {
-            font-size: 1rem;
-            color: #555;
-            margin-bottom: 10px;
-        }
-
-        .card-phone {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 15px;
-        }
-
-        .card-socials {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .social-icon {
-            text-decoration: none;
-            font-size: 1.2rem;
-            padding: 10px;
-            border-radius: 50%;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
-            transition: transform 0.3s, background-color 0.3s;
-        }
-
-        .social-icon.fb {
-            background: #4267B2;
-        }
-
-        .social-icon.fb:hover {
-            background: #365899;
-        }
-
-        .social-icon.insta {
-            background: linear-gradient(45deg, #fd1d1d, #fcb045);
-        }
-
-        .social-icon.insta:hover {
-            background: linear-gradient(45deg, #fcb045, #fd1d1d);
-        }
-
-        .social-icon.github {
-            background: #333;
-        }
-
-        .social-icon.github:hover {
-            background: #555;
-        }
-
-        .social-icon:hover {
-            transform: scale(1.2);
-        }
-
-        .footer-container {
-            background: #222;
-            color: #fff;
-            padding: 2rem;
-            font-family: Arial, sans-serif;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            text-align: left;
-        }
-
-        .footer-about {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .footer-about h2 {
-            color: #20b7ee;
-            margin-bottom: 1rem;
-        }
-
-        .footer-about p {
-            line-height: 1.6;
-        }
-
-        /* Contact Section */
-        .footer-contact {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .footer-contact h2 {
-            color: #20b7ee;
-            margin-bottom: 1rem;
-        }
-
-        .contact-item {
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .contact-item i {
-            margin-right: 0.5rem;
-        }
-
-        .contact-item a {
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .contact-item a:hover {
-            text-decoration: underline;
-        }
-
-        /* Credits Section */
-        .footer-credits {
-            flex-basis: 100%;
-            text-align: center;
-            margin-top: 2rem;
-        }
-
-        .footer-credits p {
-            margin: 0;
-        }
-
-
-        @media (max-width:500px) {
-            .member-row {
-                width: 100%;
-            }
-
-            .card {
-                width: 90%;
-            }
-        }
-
-        .zoom-in {
-            transform: scale(0);
-            transition: transform 0.6s ease-in-out;
-        }
-
-        .zoom-in-animate {
-            transform: scale(1);
-        }
-
-        .scroll-animate {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        .scroll-animate.show-content {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://codeolympiad2081.netlify.app/" },
+    { "@type": "ListItem", "position": 2, "name": "Members | BMC IT Club", "item": "https://codeolympiad2081.netlify.app/assets/html/members" }
+  ]
+}
+</script>
 </head>
 
 <body>
-    <header>
-        <div class="header-container">
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-            <div class="header-logo">
-                <img class="scroll-animate" src="../images/bmc-it-club-circle-logo.png" alt="BMC IT Club Logo" />
-                <h1 class="scroll-animate">BMC IT Club</h1>
-            </div>
-
-            <nav class="header-nav">
-                <ul>
-                    <li class="scroll-animate"><a href="#about">About Us</a></li>
-                    <li class="scroll-animate"><a href="../../index.html">Olympiad</a></li>
-                    <li class="scroll-animate"><a href="#contact">Contact</a></li>
-                </ul>
+    <header class="nav">
+        <div class="shell nav__inner">
+            <a class="nav__brand" href="../../index.html" aria-label="BMC IT Club home">
+                <img src="../images/bmc-it-club-circle-logo.png" alt="">
+                <span>BMC IT Club</span>
+            </a>
+            <nav class="nav__actions" aria-label="Primary">
+                <a class="btn btn--ghost" href="../../index.html">Olympiad</a>
+                <button class="icon-btn" type="button" data-theme-toggle
+                    aria-pressed="false" aria-label="Switch to light theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a class="btn btn--primary" href="https://www.facebook.com/profile.php?id=100094504922018"
+                    rel="noopener" target="_blank">Join Us</a>
             </nav>
-
-            <div class="header-cta">
-                <a href="https://www.facebook.com/profile.php?id=100094504922018" class="cta-button scroll-animate">Join
-                    Us</a>
-            </div>
         </div>
     </header>
 
-
     <main>
-        <h1>Meet our Esteemed Members</h1>
-        <div class="tree-container">
-            <div class="member-row">
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Shishir Gaire-min.jpeg" alt="Shishir Gaire">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Shishir Gaire</h2>
-                        <p class="card-post">President</p>
-                        <p class="card-phone"><a href="tel:+9779843879136">📞 9843879136</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/shishir.gaire.16" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
+        <section class="hero shell">
+            <p class="hero__brand reveal">
+                <img class="hero__brand-logo" src="../images/bmc-it-club-circle-logo.png" alt="">
+                <span>Bhairahawa Multiple Campus</span>
+            </p>
+            <h1 class="hero__title reveal">The minds behind <span class="hero__accent">2081</span></h1>
+            <p class="hero__lede reveal">
+                The students running the club, exploring, learning and building for
+                Bhairahawa's tech community through workshops, projects and events.
+            </p>
+            <div class="hero__actions reveal">
+                <a class="btn btn--primary" href="#roster">meet the team</a>
+                <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=100094504922018"
+                    rel="noopener" target="_blank">join us</a>
+            </div>
+            <div class="stats reveal">
+                <div class="stat">
+                    <span class="stat__num" data-count-to="17">0</span>
+                    <span class="stat__label">students</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num" data-count-to="9">0</span>
+                    <span class="stat__label">roles</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num" data-count-to="1">0</span>
+                    <span class="stat__label">campus</span>
                 </div>
             </div>
+            <p class="hero__note reveal">Filed on the closing night of Code Olympiad 2081.</p>
+        </section>
 
-            <div class="member-row">
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img class="center-image" src="../member-images/Nirmal Dhakal-min.jpg" alt="Nirmal Dhakal">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Nirmal Dhakal</h2>
-                        <p class="card-post">Vice-President</p>
-                        <p class="card-phone"><a href="tel:+9779748845865">📞 9748845865</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/nirmaldhakal2059" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
+        <div class="roster-toolbar">
+            <div class="shell toolbar">
+                <div class="segmented" data-segmented role="group" aria-label="Filter members by role">
+                    <span class="segmented__thumb" aria-hidden="true"></span>
+                    <button class="segmented__btn" type="button" data-value="all"
+                        aria-selected="true">all</button>
+                    <button class="segmented__btn" type="button" data-value="lead"
+                        aria-selected="false">lead</button>
+                    <button class="segmented__btn" type="button" data-value="core"
+                        aria-selected="false">core</button>
+                    <button class="segmented__btn" type="button" data-value="tech"
+                        aria-selected="false">tech</button>
+                    <button class="segmented__btn" type="button" data-value="exec"
+                        aria-selected="false">exec</button>
                 </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Shristi Aryal-min.jpg" alt="Shristi Aryal">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Shristi Aryal</h2>
-                        <p class="card-post">Vice President</p>
-                        <p class="card-phone"><a href="tel:+9779866357953">📞 9866357953</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/shristi.aryal.9235" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="member-row">
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Sudhir Aryal-min.jpg" alt="Sudhir Aryal">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Sudhir Aryal</h2>
-                        <p class="card-post">Secretary</p>
-                        <p class="card-phone"><a href="tel:+9779848244615">📞 9848244615</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/sudhir.aryal.969" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/ArunDada-min.jpeg" alt="Arun Neupane">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Arun Neupane</h2>
-                        <p class="card-post">Joint Secretary</p>
-                        <p class="card-phone"><a href="tel:+9779811420975">📞 9811420975</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/arunneupane9000/" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://www.instagram.com/arundada9000" target="_blank" class="social-icon insta"
-                                rel="noopener" title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://www.github.com/arundada9000/" target="_blank" class="social-icon github"
-                                rel="noopener" title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Yubraj Dhakal-min.JPG" alt="Yubraj Dhakal Upamanyu">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Yubraj Dhakal Upamanyu</h2>
-                        <p class="card-post">Treasurer</p>
-                        <p class="card-phone"><a href="tel:+9779806931512">📞 9806931512</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/profile.php?id=100091594880714" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="member-row">
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Sushant Pokhrel-min.jpg" alt="Sushant Pokharel">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Sushant Pokharel</h2>
-                        <p class="card-post">Joint Treasurer</p>
-                        <p class="card-phone"><a href="tel:+9779869582621">📞 9869582621</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/sushant.pokhrel.547" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Shishir Karki-min.JPG" alt="Nischal Karki">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Nischal Karki</h2>
-                        <p class="card-post">Tech Lead</p>
-                        <p class="card-phone"><a href="tel:+9779866146427">📞 9866146427</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/chhettri.nischal66?mibextid=ZbWKwL" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img class="top-image" src="../member-images/Shiva Dahal-min.jpg" alt="Shiva Dahal">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Shiva Dahal</h2>
-                        <p class="card-post">Vice Tech Lead</p>
-                        <p class="card-phone"><a href="tel:+9779866140064">📞 9866140064</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/sk.sking.5" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/D3mon-min.png" alt="Saroj Neupane">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Saroj Neupane</h2>
-                        <p class="card-post">Vice Tech Lead</p>
-                        <p class="card-phone"><a href="tel:+9779748801120">📞 9748801120</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/safal.neupane.906" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="member-row">
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Amrit kafle-min.jpg" alt="Amrit Kafle">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Amrit Kafle</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone">📞 +977 98XXXXXXXX</p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/amrit.kafle.7" target="_blank" class="social-icon fb"
-                                rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Apekshya Panthee-min.jpg" alt="Apekshya Panthi">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Apekshya Panthi</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone">📞 98XXXXXXXX</p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/profile.php?id=100064279193097" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Bijay Chaudhary-min.jpg" alt="Bijay Chaudhary">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Bijay Chaudhary</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone"><a href="tel:+9779821057199">📞 9821057199</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/search/top?q=bijay%20chaudhary" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Krishna N-min.jpg" alt="Krishna Nishad">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Krishna Nishad</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone"><a href="tel:+9779864951223">📞 9864951223</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/profile.php?id=100087927022562&mibextid=ZbWKwL"
-                                target="_blank" class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="member-row">
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img src="../member-images/Manisha Adhikari-min.jpg" alt="Manisha Adhikari">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Manisha Adhikari</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone"><a href="tel:+9779867724829">📞 9867724829</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/profile.php?id=100078503838791" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img class="bottom-image" src="../member-images/Muskan Agrawal-min.jpg" alt="Muskan Aggrawal">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Muskan Aggrawal</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone"><a href="tel:+9779807588345">📞 9807588345</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/profile.php?id=100035402331655" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card zoom-in">
-                    <div class="card-image">
-                        <img class="bhendi-image" src="../member-images/Prashant Paudel-min.jpeg" alt="Prashant Paudel">
-                    </div>
-                    <div class="card-content">
-                        <h2 class="card-name">Prashant Paudel</h2>
-                        <p class="card-post">Executive Member</p>
-                        <p class="card-phone"><a href="tel:+9779845333537">📞 9845333537</a></p>
-                        <div class="card-socials">
-                            <a href="https://www.facebook.com/prashant.xettri.142?mibextid=ZbWKwL" target="_blank"
-                                class="social-icon fb" rel="noopener" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-icon insta" rel="noopener"
-                                title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://github.com" target="_blank" class="social-icon github" rel="noopener"
-                                title="Github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <label class="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="search" data-search placeholder="Search members" aria-label="Search members">
+                </label>
+                <span class="roster-count" data-roster-count aria-live="polite"></span>
             </div>
         </div>
+
+        <section class="shell" id="roster">
+            <div class="org" data-roster>
+
+                <!-- Leadership: President -->
+                <div class="tier tier--lead" data-tier>
+                    <div class="tier__label">
+                        <span class="tier__tag">lead</span>
+                        <span class="tier__count">3 people</span>
+                    </div>
+                    <div class="tier__row">
+                        <article class="member member--featured reveal" data-member data-group="lead"
+                            data-name="Shishir Gaire" data-role="President"
+                            data-phone="+9779843879136" data-phone-label="9843879136"
+                            data-fb="https://www.facebook.com/shishir.gaire.16"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Shishir Gaire-min.jpeg"
+                            data-search-text="Shishir Gaire President"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Shishir Gaire-min.jpeg" alt="Portrait of Shishir Gaire">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Shishir Gaire</h2>
+                                    <span class="member__role">President</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779843879136">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9843879136
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/shishir.gaire.16" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="lead"
+                            data-name="Nirmal Dhakal" data-role="Vice-President"
+                            data-phone="+9779748845865" data-phone-label="9748845865"
+                            data-fb="https://www.facebook.com/nirmaldhakal2059"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Nirmal Dhakal-min.jpg"
+                            data-search-text="Nirmal Dhakal Vice President"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img class="center-image" src="../member-images/Nirmal Dhakal-min.jpg" alt="Portrait of Nirmal Dhakal">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Nirmal Dhakal</h2>
+                                    <span class="member__role">Vice-President</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779748845865">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9748845865
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/nirmaldhakal2059" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="lead"
+                            data-name="Shristi Aryal" data-role="Vice President"
+                            data-phone="+9779866357953" data-phone-label="9866357953"
+                            data-fb="https://www.facebook.com/shristi.aryal.9235"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Shristi Aryal-min.jpg"
+                            data-search-text="Shristi Aryal Vice President"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Shristi Aryal-min.jpg" alt="Portrait of Shristi Aryal">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Shristi Aryal</h2>
+                                    <span class="member__role">Vice President</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779866357953">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9866357953
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/shristi.aryal.9235" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+                    </div>
+                </div>
+
+                <div class="connector" aria-hidden="true"></div>
+
+                <!-- Core Team -->
+                <div class="tier tier--core" data-tier>
+                    <div class="tier__label">
+                        <span class="tier__tag">core</span>
+                        <span class="tier__count">4 people</span>
+                    </div>
+                    <div class="tier__row">
+
+                        <article class="member reveal" data-member data-group="core"
+                            data-name="Sudhir Aryal" data-role="Secretary"
+                            data-phone="+9779848244615" data-phone-label="9848244615"
+                            data-fb="https://www.facebook.com/sudhir.aryal.969"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Sudhir Aryal-min.jpg"
+                            data-search-text="Sudhir Aryal Secretary"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Sudhir Aryal-min.jpg" alt="Portrait of Sudhir Aryal">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Sudhir Aryal</h2>
+                                    <span class="member__role">Secretary</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779848244615">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9848244615
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/sudhir.aryal.969" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="core"
+                            data-name="Arun Neupane" data-role="Joint Secretary"
+                            data-phone="+9779811420975" data-phone-label="9811420975"
+                            data-fb="https://www.facebook.com/arunneupane9000/"
+                            data-insta="https://www.instagram.com/arundada9000"
+                            data-github="https://www.github.com/arundada9000/"
+                            data-photo="../member-images/ArunDada-min.jpeg"
+                            data-search-text="Arun Neupane Joint Secretary"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/ArunDada-min.jpeg" alt="Portrait of Arun Neupane">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Arun Neupane</h2>
+                                    <span class="member__role">Joint Secretary</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779811420975">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9811420975
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/arunneupane9000/" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://www.instagram.com/arundada9000" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://www.github.com/arundada9000/" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="core"
+                            data-name="Yubraj Dhakal Upamanyu" data-role="Treasurer"
+                            data-phone="+9779806931512" data-phone-label="9806931512"
+                            data-fb="https://www.facebook.com/profile.php?id=100091594880714"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Yubraj Dhakal-min.JPG"
+                            data-search-text="Yubraj Dhakal Upamanyu Treasurer"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Yubraj Dhakal-min.JPG" alt="Portrait of Yubraj Dhakal Upamanyu">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Yubraj Dhakal Upamanyu</h2>
+                                    <span class="member__role">Treasurer</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779806931512">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9806931512
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/profile.php?id=100091594880714" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="core"
+                            data-name="Sushant Pokharel" data-role="Joint Treasurer"
+                            data-phone="+9779869582621" data-phone-label="9869582621"
+                            data-fb="https://www.facebook.com/sushant.pokhrel.547"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Sushant Pokhrel-min.jpg"
+                            data-search-text="Sushant Pokharel Joint Treasurer"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Sushant Pokhrel-min.jpg" alt="Portrait of Sushant Pokharel">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Sushant Pokharel</h2>
+                                    <span class="member__role">Joint Treasurer</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779869582621">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9869582621
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/sushant.pokhrel.547" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+                    </div>
+                </div>
+
+                <div class="connector" aria-hidden="true"></div>
+
+                <!-- Tech -->
+                <div class="tier tier--tech" data-tier>
+                    <div class="tier__label">
+                        <span class="tier__tag">tech</span>
+                        <span class="tier__count">3 people</span>
+                    </div>
+                    <div class="tier__row">
+
+                        <article class="member reveal" data-member data-group="tech"
+                            data-name="Nischal Karki" data-role="Tech Lead"
+                            data-phone="+9779866146427" data-phone-label="9866146427"
+                            data-fb="https://www.facebook.com/chhettri.nischal66"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Shishir Karki-min.JPG"
+                            data-search-text="Nischal Karki Tech Lead"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Shishir Karki-min.JPG" alt="Portrait of Nischal Karki">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Nischal Karki</h2>
+                                    <span class="member__role">Tech Lead</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779866146427">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9866146427
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/chhettri.nischal66" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="tech"
+                            data-name="Shiva Dahal" data-role="Vice Tech Lead"
+                            data-phone="+9779866140064" data-phone-label="9866140064"
+                            data-fb="https://www.facebook.com/sk.sking.5"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Shiva Dahal-min.jpg"
+                            data-search-text="Shiva Dahal Vice Tech Lead"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img class="top-image" src="../member-images/Shiva Dahal-min.jpg" alt="Portrait of Shiva Dahal">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Shiva Dahal</h2>
+                                    <span class="member__role">Vice Tech Lead</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779866140064">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9866140064
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/sk.sking.5" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="tech"
+                            data-name="Saroj Neupane" data-role="Vice Tech Lead"
+                            data-phone="+9779748801120" data-phone-label="9748801120"
+                            data-fb="https://www.facebook.com/safal.neupane.906"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/D3mon-min.png"
+                            data-search-text="Saroj Neupane Vice Tech Lead"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/D3mon-min.png" alt="Portrait of Saroj Neupane">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Saroj Neupane</h2>
+                                    <span class="member__role">Vice Tech Lead</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779748801120">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9748801120
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/safal.neupane.906" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+                    </div>
+                </div>
+
+                <div class="connector" aria-hidden="true"></div>
+
+                <!-- Executive Members -->
+                <div class="tier tier--exec" data-tier>
+                    <div class="tier__label">
+                        <span class="tier__tag">exec</span>
+                        <span class="tier__count">7 people</span>
+                    </div>
+                    <div class="tier__row">
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Amrit Kafle" data-role="Executive Member"
+                            data-phone="" data-phone-label="+977 98XXXXXXXX"
+                            data-fb="https://www.facebook.com/amrit.kafle.7"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Amrit kafle-min.jpg"
+                            data-search-text="Amrit Kafle Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Amrit kafle-min.jpg" alt="Portrait of Amrit Kafle">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Amrit Kafle</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <span class="member__phone">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    +977 98XXXXXXXX
+                                </span>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/amrit.kafle.7" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Apekshya Panthi" data-role="Executive Member"
+                            data-phone="" data-phone-label="98XXXXXXXX"
+                            data-fb="https://www.facebook.com/profile.php?id=100064279193097"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Apekshya Panthee-min.jpg"
+                            data-search-text="Apekshya Panthi Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Apekshya Panthee-min.jpg" alt="Portrait of Apekshya Panthi">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Apekshya Panthi</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <span class="member__phone">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    98XXXXXXXX
+                                </span>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/profile.php?id=100064279193097" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Bijay Chaudhary" data-role="Executive Member"
+                            data-phone="+9779821057199" data-phone-label="9821057199"
+                            data-fb="https://www.facebook.com/search/top?q=bijay%20chaudhary"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Bijay Chaudhary-min.jpg"
+                            data-search-text="Bijay Chaudhary Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Bijay Chaudhary-min.jpg" alt="Portrait of Bijay Chaudhary">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Bijay Chaudhary</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779821057199">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9821057199
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/search/top?q=bijay%20chaudhary" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Krishna Nishad" data-role="Executive Member"
+                            data-phone="+9779864951223" data-phone-label="9864951223"
+                            data-fb="https://www.facebook.com/profile.php?id=100087927022562"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Krishna N-min.jpg"
+                            data-search-text="Krishna Nishad Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Krishna N-min.jpg" alt="Portrait of Krishna Nishad">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Krishna Nishad</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779864951223">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9864951223
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/profile.php?id=100087927022562" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Manisha Adhikari" data-role="Executive Member"
+                            data-phone="+9779867724829" data-phone-label="9867724829"
+                            data-fb="https://www.facebook.com/profile.php?id=100078503838791"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Manisha Adhikari-min.jpg"
+                            data-search-text="Manisha Adhikari Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img src="../member-images/Manisha Adhikari-min.jpg" alt="Portrait of Manisha Adhikari">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Manisha Adhikari</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779867724829">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9867724829
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/profile.php?id=100078503838791" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Muskan Aggrawal" data-role="Executive Member"
+                            data-phone="+9779807588345" data-phone-label="9807588345"
+                            data-fb="https://www.facebook.com/profile.php?id=100035402331655"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Muskan Agrawal-min.jpg"
+                            data-search-text="Muskan Aggrawal Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img class="bottom-image" src="../member-images/Muskan Agrawal-min.jpg" alt="Portrait of Muskan Aggrawal">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Muskan Aggrawal</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779807588345">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9807588345
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/profile.php?id=100035402331655" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+
+                        <article class="member reveal" data-member data-group="exec"
+                            data-name="Prashant Paudel" data-role="Executive Member"
+                            data-phone="+9779845333537" data-phone-label="9845333537"
+                            data-fb="https://www.facebook.com/prashant.xettri.142"
+                            data-insta="https://instagram.com" data-github="https://github.com"
+                            data-photo="../member-images/Prashant Paudel-min.jpeg"
+                            data-search-text="Prashant Paudel Executive Member"
+                            tabindex="0" role="button" data-glow>
+                            <div class="member__media">
+                                <img class="bhendi-image" src="../member-images/Prashant Paudel-min.jpeg" alt="Portrait of Prashant Paudel">
+                                
+                            </div>
+                            <div class="member__body">
+                                                                <div class="member__heading">
+                                    <h2 class="member__name">Prashant Paudel</h2>
+                                    <span class="member__role">Executive</span>
+                                </div>
+
+                                <a class="member__phone" href="tel:+9779845333537">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    9845333537
+                                </a>
+                                                                <div class="member__links">
+                                    <a href="https://www.facebook.com/prashant.xettri.142" target="_blank" rel="noopener">facebook</a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a>
+                                    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+                                </div>
+
+                        </div>
+
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roster-empty is-hidden" data-roster-empty>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+                <p>No members match your search.</p>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <div class="footer-container">
-            <div class="footer-about" id="about">
-                <h2 class="scroll-animate">About Us</h2>
-                <p class="scroll-animate">
-                    We are students of Bhairahawa Multiple Campus, dedicated to exploring, learning, and innovating in
-                    the
-                    world of Information Technology. Our club provides a platform for students to connect, collaborate,
-                    and grow their skills
-                    through workshops, projects, and events.
-                </p>
-            </div>
+    <!-- Profile bottom sheet -->
+    <div class="sheet-scrim" data-sheet-scrim aria-hidden="true"></div>
+    <section class="sheet" data-sheet role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Member profile">
+        <div class="sheet__handle" aria-hidden="true"></div>
+        <button class="sheet__close" type="button" data-sheet-close aria-label="Close profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="profile" data-profile-root></div>
+    </section>
 
-            <div class="footer-contact" id="contact">
-                <h2 class="scroll-animate">Contact Us</h2>
-                <div class="contact-item">
-                    <i class="fab fa-facebook-f scroll-animate"></i>
-                    <a href="https://www.facebook.com/profile.php?id=100094504922018" rel="noopener" target="_blank"
-                        class="scroll-animate">BMC
-                        IT Club</a>
+    <!-- Footer -->
+    <footer class="dev-footer">
+        <div class="shell">
+            <div class="dev-footer__grid">
+                <div>
+                    <h2>About Us</h2>
+                    <p>
+                        We are students of Bhairahawa Multiple Campus, dedicated to exploring, learning, and innovating
+                        in the world of Information Technology. Our club provides a platform for students to connect,
+                        collaborate, and grow their skills through workshops, projects, and events.
+                    </p>
                 </div>
-                <div class="contact-item">
-                    <i class="fas fa-envelope scroll-animate"></i>
-                    <a href="mailto:bmcitclub01@gmail.com" class="scroll-animate">bmcitclub01@gmail.com</a>
+                <div>
+                    <h2>Contact Us</h2>
+                    <ul>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=100094504922018" rel="noopener"
+                                target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                                BMC IT Club
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:bmcitclub01@gmail.com">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                                bmcitclub01@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://bmc.tu.edu.np" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Bhairahawa Multiple Campus
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Built by Arun Neupane</h2>
+                    <ul>
+                        <li>
+                            <a href="https://arunneupane.vercel.app" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                arunneupane.vercel.app
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/arundada9000" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                @arundada9000
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/arundada9000" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A6 6 0 0 1 16 8zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                                in/arundada9000
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:arunneupane0000@gmail.com">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                                arunneupane0000@gmail.com
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
-
-            <div class="footer-credits">
-                <p class="scroll-animate">&copy; 2024 <strong>BMC IT Club</strong>. Sending 💙 from Bhairahawa. </p>
+            <div class="dev-footer__bottom">
+                <span>&copy; 2024 BMC IT Club. Sending love from Bhairahawa.</span>
+                <span>Frontend Developer / CTO &amp; Lead Architect</span>
             </div>
         </div>
     </footer>
 
+    <button class="to-top" type="button" data-to-top aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <script src="../js/pages.js"></script>
     <script>
-        // Animation on scroll
-        const animatedElements = document.querySelectorAll(".zoom-in");
+        (function () {
+            "use strict";
+            var sheet = document.querySelector("[data-sheet]");
+            var root = sheet.querySelector("[data-profile-root]");
 
-        const observer2 = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("zoom-in-animate");
+            function icons(href, label, fill) {
+                var fb = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>';
+                if (!fill) {
+                    fb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
+                }
+                return '<a class="member__social" href="' + href + '" target="_blank" rel="noopener" title="' + label +
+                    '" aria-label="' + label + '">' + fb + "</a>";
+            }
+
+            function build(card) {
+                var name = card.getAttribute("data-name");
+                var role = card.getAttribute("data-role");
+                var group = card.getAttribute("data-group") || "lead";
+                var phone = card.getAttribute("data-phone") || "";
+                var phoneLabel = card.getAttribute("data-phone-label") || "";
+                var photo = card.getAttribute("data-photo");
+                var fb = card.getAttribute("data-fb");
+                var insta = card.getAttribute("data-insta");
+                var gh = card.getAttribute("data-github");
+
+                var actions = "";
+                if (phone) {
+                    actions +=
+                        '<a class="btn btn--primary" href="tel:' + phone + '">' +
+                        "Call</a>";
+                    actions +=
+                        '<a class="btn btn--ghost" href="https://wa.me/' +
+                        phone.replace(/\D/g, "").replace(/^977/, "977") +
+                        '" target="_blank" rel="noopener">WhatsApp</a>';
+                } else {
+                    actions +=
+                        '<span class="btn btn--ghost" style="pointer-events:none">' +
+                        phoneLabel +
+                        "</span>";
+                    actions += '<span class="btn btn--ghost" style="pointer-events:none">Contact</span>';
+                }
+
+                var meta =
+                    '<div class="profile__meta"><div class="profile__meta-row">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+                    (phone ? "<a href=\"tel:" + phone + "\">" : "<span>") + phoneLabel +
+                    (phone ? "</a>" : "</span>") + "</div>" +
+                    '<div class="profile__meta-row">' +
+                    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>' +
+                    '<a href="' + fb + '" target="_blank" rel="noopener">Facebook</a></div>' +
+                    '<div class="profile__meta-row">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>' +
+                    '<a href="' + insta + '" target="_blank" rel="noopener">Instagram</a></div>' +
+                    '<div class="profile__meta-row">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>' +
+                    '<a href="' + gh + '" target="_blank" rel="noopener">GitHub</a></div></div>';
+
+                var socials =
+                    '<div class="profile__socials">' + icons(fb, "Facebook", true) +
+                    icons(insta, "Instagram", false) + icons(gh, "GitHub", false) + "</div>";
+
+                root.innerHTML =
+                    '<div class="profile__head" data-group="' + group + '">' +
+                    '<img class="profile__photo" src="' + photo + '" alt="Portrait of ' + name + '">' +
+                    "<div>" +
+                    '<span class="profile__role">' + role + "</span>" +
+                    '<h3 class="profile__name">' + name + "</h3></div></div>" +
+                    '<div class="profile__actions">' + actions + "</div>" + meta + socials;
+            }
+
+            document.querySelectorAll("[data-member]").forEach(function (card) {
+                card.addEventListener("click", function (e) {
+                    if (e.target.closest("a")) return;
+                    build(card);
+                    if (navigator.vibrate) navigator.vibrate(10);
+                    window.__openSheet && window.__openSheet();
+                });
+                card.addEventListener("keydown", function (e) {
+                    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) {
+                        e.preventDefault();
+                        card.click();
                     }
                 });
-            },
-            {
-                threshold: 0.1,
-            }
-        );
-
-        animatedElements.forEach((element) => observer2.observe(element));
-
-        const animatedElements2 = document.querySelectorAll(".scroll-animate");
-
-        const observer22 = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("show-content");
-                    }
-                });
-            },
-            {
-                threshold: 0.5,
-            }
-        );
-
-        animatedElements2.forEach((element) => observer22.observe(element));
+            });
+        })();
     </script>
 </body>
 
