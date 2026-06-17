@@ -24,282 +24,190 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/bmc-it-club-circle-logo.ico">
-
-    <title>Group A Written Round | Code Olympiad 2081</title>
+    <title>Group A Written | Code Olympiad 2081</title>
     <meta name="description"
         content="Group A Written round of Code Olympiad 2081 focusing on logic, algorithms, and coding fundamentals.">
 
     <meta property="og:title" content="Group A Written | Code Olympiad 2081">
     <meta property="og:url" content="https://codeolympiad2081.netlify.app/assets/html/groupacore">
 
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/written.css">
+    <meta property="og:locale" content="en_US">
+    <link rel="apple-touch-icon" href="/assets/images/bmc-it-club-circle-logo.png">
+    <meta name="theme-color" content="#141b1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":["WebPage","CollectionPage"],"name":"Group A Written | Code Olympiad 2081","url":"https://codeolympiad2081.netlify.app/assets/html/groupacore","description":"Group A Written round of Code Olympiad 2081 focusing on logic, algorithms, and coding fundamentals.","inLanguage":"en","datePublished":"2025-01-16","dateModified":"2026-07-22","publisher":{"@type":"Organization","name":"BMC IT Club Bhairahawa","url":"https://codeolympiad2081.netlify.app/"},"isPartOf":{"@type":"WebSite","name":"Code Olympiad 2081","url":"https://codeolympiad2081.netlify.app/"},"image":"https://codeolympiad2081.netlify.app/assets/images/og-image.png"}
+</script>
 
-        #particles-js {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        body {
-            font-family: monospace, poppins, roboto, sans-serif;
-            background-color: #1a1a1a;
-            color: #f1f1f1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            background-color: #2c2c2c;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        .examples {
-            margin-top: 15px;
-            background-color: black;
-            color: rgb(2, 255, 2);
-            border-radius: 10px;
-            padding: 10px;
-        }
-
-        .header {
-            text-align: center;
-        }
-
-        .header h1 {
-            margin-bottom: 10px;
-            font-size: 2rem;
-        }
-
-        .header p {
-            font-size: 1rem;
-            color: #bdbdbd;
-        }
-
-        .timer {
-            font-size: 1.2rem;
-            margin-top: 10px;
-            color: #ffeb3b;
-        }
-
-        .progress {
-            margin-top: 20px;
-            height: 10px;
-            background-color: #444;
-            border-radius: 5px;
-            width: 100%;
-        }
-
-        #progress-bar {
-            height: 100%;
-            background-color: #90caf9;
-            width: 0;
-            border-radius: 5px;
-        }
-
-        .question-container {
-            margin-top: 20px;
-        }
-
-        .question-container h2 {
-            margin-top: 20px;
-            font-size: 2rem;
-            color: #e3f2fd;
-            text-align: center;
-        }
-
-        .question-container p {
-            font-size: 1.5rem;
-            margin: 10px 0;
-            line-height: 1.6;
-            text-align: center;
-            margin-bottom: 100px;
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-
-        .nav-btn {
-            background-color: #90caf9;
-            color: #1a1a1a;
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-
-        .nav-btn:hover {
-            background-color: #64b5f6;
-        }
-
-        .nav-btn:disabled {
-            background-color: #bdbdbd;
-            cursor: not-allowed;
-        }
-
-        .timer-controls {
-            margin-top: 10px;
-            text-align: center;
-        }
-
-        .timer-controls button {
-            background-color: #90caf9;
-            color: #1a1a1a;
-            border: none;
-            padding: 8px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-            margin: 0 5px;
-            transition: background-color 0.3s;
-        }
-
-        .timer-controls button:hover {
-            background-color: #64b5f6;
-        }
-
-        .timer-controls button:disabled {
-            background-color: #bdbdbd;
-            cursor: not-allowed;
-        }
-
-        .fade-in-jump {
-            opacity: 0;
-            transform: translateY(-30px);
-            animation: fadeInJump 2s forwards;
-        }
-
-        .q8 {
-            display: none;
-        }
-
-        @keyframes fadeInJump {
-            0% {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateY(10px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://codeolympiad2081.netlify.app/" },
+    { "@type": "ListItem", "position": 2, "name": "Group A Written", "item": "https://codeolympiad2081.netlify.app/assets/html/groupacore" }
+  ]
+}
+</script>
 </head>
 
 <body>
-    <div id="particles-js"></div>
+    <div class="exam">
 
-    <div class="container">
-        <div class="header">
-            <h1>Code Olympiad 2081</h1>
-            <p>Question <span id="question-number">1</span> of <span id="total-questions">8</span></p>
+        <header class="exam-bar">
+            <a class="exam-bar__back" href="../../index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                <span>olympiad</span>
+            </a>
+            <span class="exam-bar__title">Group A written</span>
+            <div class="exam-bar__map" aria-hidden="true" id="question-map">
+                <span class="map-dot is-current"></span>
+                <span class="map-dot"></span>
+                <span class="map-dot"></span>
+                <span class="map-dot"></span>
+                <span class="map-dot"></span>
+                <span class="map-dot"></span>
+                <span class="map-dot"></span>
+                <span class="map-dot"></span>
+            </div>
+            <button class="icon-btn" type="button" data-theme-toggle
+                aria-pressed="false" aria-label="Switch to light theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </header>
 
-        </div>
-        <div class="progress">
-            <div id="progress-bar"></div>
-        </div>
-        <div class="question-container">
-            <h2 id="question-title">Question Title</h2>
-            <p id="question-description">Question description goes here...</p>
-            <img src="./q8.jpg" width="80%" alt="Question 8" class="q8">
-        </div>
-        <div class="navigation">
-            <button id="prev-btn" class="nav-btn">← Previous</button>
-            <div class="timer">
-                Time: <span id="timer">08:00</span>
+        <main class="exam-main">
+
+            <div class="clock" id="clock">
+                <svg class="clock__ring" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="clock__track" cx="100" cy="100" r="92"/>
+                    <circle class="clock__bar" id="timer-ring" cx="100" cy="100" r="92"/>
+                </svg>
+                <div class="clock__face">
+                    <span class="clock__label">time left</span>
+                    <span class="clock__time" id="timer">05:00</span>
+                </div>
             </div>
-            <div class="timer-controls">
-                <button id="play-btn">Play</button>
-                <button id="pause-btn" disabled>Pause</button>
-                <button id="reset-btn">Reset</button>
+
+            <div class="clock-meta">
+                <span class="meta-chip meta-chip--accent">group a</span>
+                <span class="meta-chip">8 questions</span>
+                <span class="meta-chip">5 minutes</span>
             </div>
-            <button id="next-btn" class="nav-btn">Next →</button>
-        </div>
+
+            <article class="q-card" id="questionArea">
+                <div class="q-meta">
+                    <span class="q-chip" id="q-chip">question 1</span>
+                    <span class="q-tag">written round</span>
+                </div>
+                <h2 class="q-title" id="question-title">DeQueue</h2>
+                <div class="q-desc" id="question-description">Write an Algorithm to Delete an element from Queue
+                    (Dequeue).</div>
+                <img src="./q8.jpg" alt="Question 8" class="q8 q-img">
+            </article>
+
+            <p class="exam-hint">space starts and pauses the timer, f goes fullscreen, arrows move between
+                questions.</p>
+        </main>
+
+        <footer class="exam-nav">
+            <button id="prev-btn" class="btn btn--ghost" type="button" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                previous
+            </button>
+            <div class="exam-nav__timer">
+                <button id="play-btn" class="btn btn--ghost" type="button">start</button>
+                <button id="pause-btn" class="btn btn--ghost" type="button" disabled>pause</button>
+                <button id="reset-btn" class="btn btn--ghost" type="button">reset</button>
+            </div>
+            <button id="next-btn" class="btn btn--primary" type="button">
+                next
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </footer>
+
     </div>
 
     <script>
-        //Questions
         const questions = [
             {
                 title: "DeQueue",
-                description: 'Write an <strong>Algorithm</strong> to <strong>Delete</strong> an element from Queue (Dequeue).',
-
+                description: "Write an <strong>Algorithm</strong> to <strong>Delete</strong> an element from Queue (Dequeue)."
             },
             {
                 title: "Mathematical Induction",
-                description: "Prove by mathematical induction that : <br> <strong>1 + 3 + 5 + ... + (2n-1) = n<sup>2</sup> </strong> .",
-
+                description: "Prove by mathematical induction that : <br> <strong>1 + 3 + 5 + ... + (2n-1) = n<sup>2</sup> </strong> ."
             },
             {
                 title: "Pigeonhole Principle",
-                description: "How many numbers must be selected from the {1,3,5,7,9,11,13,15} to generate that at least one pair of these numbers add upto 16 ? Solve using pigeonhole principle.",
-
+                description: "How many numbers must be selected from the {1,3,5,7,9,11,13,15} to generate that at least one pair of these numbers add upto 16 ? Solve using pigeonhole principle."
             },
             {
                 title: "Binary Search",
-                description: "Write down <strong>Algorithm</strong> for Binary Search.",
-
+                description: "Write down <strong>Algorithm</strong> for Binary Search."
             },
             {
                 title: "Insertion Sort",
-                description: "Trace the following element using Insertion Sort . <br> <strong>A = {4,3,1,10,2,16,8} </strong>",
-
+                description: "Trace the following element using Insertion Sort . <br> <strong>A = {4,3,1,10,2,16,8} </strong>"
             },
             {
                 title: "Probability",
-                description: "In a lottery there are 10 prizes and 25 blanks. A lottery is drawn at random. What is the probability of getting a prize?",
-
+                description: "In a lottery there are 10 prizes and 25 blanks. A lottery is drawn at random. What is the probability of getting a prize?"
             },
-
             {
                 title: "Cartesian Product",
-                description: "Let A = {1,2} , B = {3,4,5} . Construct <strong>A x B </strong>  and <strong>B x A</strong>.",
-
+                description: "Let A = {1,2} , B = {3,4,5} . Construct <strong>A x B </strong>  and <strong>B x A</strong>."
             },
-
             {
                 title: "Adjacency Matrix",
-                description: "Find the <strong>adjacency matrix</strong> to represent the directed graph shown in figure where vertices are ordered as V1 = X , V2 = Y , V3 = Z and V4 = W .",
-
-            },
+                description: "Find the <strong>adjacency matrix</strong> to represent the directed graph shown in figure where vertices are ordered as V1 = X , V2 = Y , V3 = Z and V4 = W ."
+            }
         ];
 
+        const TOTAL_SECONDS = 300;
+        const RING_CIRC = 578.05;
+
+        const paper = document.getElementById('questionArea');
+        const clock = document.getElementById('clock');
+        const ring = document.getElementById('timer-ring');
+        const qChip = document.getElementById('q-chip');
+        const dots = Array.from(document.querySelectorAll('.map-dot'));
+        const counter = document.getElementById('question-map');
         let currentQuestionIndex = 0;
         let timerInterval;
-        let timeLeft = 300;
+        let timeLeft = TOTAL_SECONDS;
         let isTimerRunning = false;
 
-        function updateProgressBar() {
-            const progress = (currentQuestionIndex + 1) / questions.length * 100;
-            document.getElementById('progress-bar').style.width = progress + '%';
+        function paintRing() {
+            const frac = Math.max(0, timeLeft) / TOTAL_SECONDS;
+            ring.style.strokeDashoffset = (RING_CIRC * (1 - frac)).toFixed(2);
+        }
+
+        function paintMap() {
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('is-visited', i < currentQuestionIndex);
+                dot.classList.toggle('is-current', i === currentQuestionIndex);
+                dot.title = 'question ' + (i + 1);
+            });
         }
 
         function updateTimer() {
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
             document.getElementById('timer').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            paintRing();
+            clock.classList.toggle('is-critical', timeLeft <= 60 && timeLeft >= 0);
             timeLeft--;
 
             if (timeLeft < 0) {
@@ -327,7 +235,8 @@
         function resetTimer() {
             clearInterval(timerInterval);
             isTimerRunning = false;
-            timeLeft = 300;
+            timeLeft = TOTAL_SECONDS;
+            clock.classList.remove('is-critical');
             updateTimer();
             document.getElementById('play-btn').disabled = false;
             document.getElementById('pause-btn').disabled = true;
@@ -335,27 +244,27 @@
 
         function updateQuestion() {
             resetTimer();
-            const container = document.querySelector('.container');
-            if (!container.classList.contains('fade-in-jump')) {
-                container.classList.add('fade-in-jump');
+            if (!paper.classList.contains('q-card--fade')) {
+                paper.classList.add('q-card--fade');
                 setTimeout(() => {
-                    container.classList.remove('fade-in-jump');
-                }, 1500);
+                    paper.classList.remove('q-card--fade');
+                }, 400);
             }
 
-            currentQuestionIndex == 7 ? document.querySelector(".q8").style.display = "block" : document.querySelector(".q8").style.display = "none";
+            currentQuestionIndex === 7
+                ? document.querySelector('.q8').style.display = 'block'
+                : document.querySelector('.q8').style.display = 'none';
 
             const question = questions[currentQuestionIndex];
             document.getElementById('question-title').textContent = question.title;
             document.getElementById('question-description').innerHTML = question.description;
 
-            document.getElementById('question-number').textContent = currentQuestionIndex + 1;
-            document.getElementById('total-questions').textContent = questions.length;
+            qChip.textContent = 'question ' + (currentQuestionIndex + 1);
 
             document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
             document.getElementById('next-btn').disabled = currentQuestionIndex === questions.length - 1;
 
-            updateProgressBar();
+            paintMap();
         }
 
         document.getElementById('prev-btn').addEventListener('click', () => {
@@ -382,7 +291,6 @@
                 updateQuestion();
             }
             if (event.key === 'f' || event.key === 'F') {
-                // Toggle fullscreen mode
                 if (!document.fullscreenElement) {
                     document.documentElement.requestFullscreen().catch(err => {
                         console.error(`Error attempting to enable fullscreen mode: ${err.message}`);
@@ -395,7 +303,7 @@
             }
 
             if (event.code === 'Space') {
-                event.preventDefault(); // Prevent scrolling on space press
+                event.preventDefault();
                 if (isTimerRunning) {
                     pauseTimer();
                 } else {
@@ -409,65 +317,9 @@
         document.getElementById('play-btn').addEventListener('click', startTimer);
         document.getElementById('pause-btn').addEventListener('click', pauseTimer);
         document.getElementById('reset-btn').addEventListener('click', resetTimer);
-
     </script>
 
-    <script>
-        particlesJS('particles-js', {
-            particles: {
-                number: { value: 80, density: { enable: true, value_area: 800 } },
-                color: { value: "#ffffff" },
-                shape: {
-                    type: "circle",
-                    stroke: { width: 0, color: "#000000" },
-                    polygon: { nb_sides: 5 },
-                },
-                opacity: {
-                    value: 0.5,
-                    random: false,
-                    anim: { enable: false, speed: 1, opacity_min: 0.1, sync: false },
-                },
-                size: {
-                    value: 3,
-                    random: true,
-                    anim: { enable: false, speed: 40, size_min: 0.1, sync: false },
-                },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#ffffff",
-                    opacity: 0.4,
-                    width: 1,
-                },
-                move: {
-                    enable: true,
-                    speed: 6,
-                    direction: "none",
-                    random: false,
-                    straight: false,
-                    out_mode: "out",
-                    bounce: false,
-                    attract: { enable: false, rotateX: 600, rotateY: 1200 },
-                },
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: { enable: true, mode: "repulse" },
-                    onclick: { enable: true, mode: "push" },
-                    resize: true,
-                },
-                modes: {
-                    grab: { distance: 400, line_linked: { opacity: 1 } },
-                    bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 },
-                    repulse: { distance: 200, duration: 0.4 },
-                    push: { particles_nb: 4 },
-                    remove: { particles_nb: 2 },
-                },
-            },
-            retina_detect: true,
-        });
-    </script>
+    <script src="../js/pages.js"></script>
 </body>
 
 </html>
