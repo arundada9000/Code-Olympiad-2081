@@ -1,0 +1,152 @@
+/* ===========================================================
+   Code Olympiad 2081 - Volunteer resources page
+   A compact hub of links and resources in the Night Shift world:
+   mono resource rows with open and copy actions.
+   Token-driven only.
+   =========================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding-block: clamp(var(--space-4xl), 9vw, var(--space-6xl)) var(--space-4xl);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -240px;
+  right: -180px;
+  width: 560px;
+  height: 560px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, var(--color-phosphor), transparent 72%);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  margin-bottom: var(--space-xl);
+}
+
+.hero__brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.hero__accent {
+  color: var(--color-phosphor);
+}
+
+.hero__lede {
+  margin-top: var(--space-sm);
+  max-width: 44ch;
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+}
+
+/* ---------- Resource rows ---------- */
+.resource-list {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 760px;
+  padding-bottom: var(--space-3xl);
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--motion-base) var(--ease-touch),
+    box-shadow var(--motion-base) var(--ease-touch),
+    border-color var(--motion-base) var(--ease-touch);
+}
+
+@media (hover: hover) {
+  .resource:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+.resource__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 132px;
+  font-family: var(--font-display);
+  font-size: var(--text-sub);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.resource__label svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-accent-strong);
+}
+
+.resource__url {
+  flex: 1 1 220px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.resource__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
+}
+
+@media (max-width: 620px) {
+  .resource {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+
+  .resource__url {
+    order: 3;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .resource__actions {
+    margin-left: 0;
+  }
+}
