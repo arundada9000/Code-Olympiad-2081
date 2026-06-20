@@ -17,6 +17,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Code Olympiad 2081">
     <meta property="og:image" content="https://codeolympiad2081.netlify.app/assets/images/og-image.png">
+    <meta property="og:title" content="Demo Questions | Code Olympiad 2081">
+    <meta property="og:url" content="https://codeolympiad2081.netlify.app/assets/html/demo-questions">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
@@ -24,365 +26,135 @@
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/bmc-it-club-circle-logo.ico">
-
     <title>Demo Questions | Code Olympiad 2081</title>
-    <meta name="description" content="Practice demo questions for Code Olympiad 2081 to prepare for the competition.">
+    <meta name="description"
+        content="Practice rounds for Code Olympiad 2081: core programming in C, output prediction, and HTML and CSS design tasks.">
 
-    <meta property="og:title" content="Demo Questions | Code Olympiad 2081">
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/demo-questions.css">
+    <meta property="og:locale" content="en_US">
+    <link rel="apple-touch-icon" href="/assets/images/bmc-it-club-circle-logo.png">
+    <meta name="theme-color" content="#141b1f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css"
-        rel="stylesheet">
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Demo Questions | Code Olympiad 2081","url":"https://codeolympiad2081.netlify.app/assets/html/demo-questions","description":"Practice rounds for Code Olympiad 2081: core programming in C, output prediction, and HTML and CSS design tasks.","inLanguage":"en","datePublished":"2025-01-16","dateModified":"2026-07-22","publisher":{"@type":"Organization","name":"BMC IT Club Bhairahawa","url":"https://codeolympiad2081.netlify.app/"},"isPartOf":{"@type":"WebSite","name":"Code Olympiad 2081","url":"https://codeolympiad2081.netlify.app/"},"image":"https://codeolympiad2081.netlify.app/assets/images/og-image.png"}
+</script>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'poppins', 'roboto', sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            font-size: 1rem;
-        }
-
-        body {
-            background-color: #1e1e1e;
-            color: #f1f1f1;
-            padding: 0 20px;
-        }
-
-        .demo-header {
-            width: 100%;
-            position: sticky;
-            top: 0;
-            background-color: #222;
-            color: #ffd700;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #ffd700;
-            z-index: 1;
-        }
-
-        .demo-header h1 {
-            margin: 0;
-        }
-
-        .demo-header .nav-link {
-            color: #ffd700;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            padding: 10px;
-            border: 2px solid #ffd700;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .demo-header .nav-link:hover {
-            background-color: #ffd700;
-            color: #1e1e1e;
-        }
-
-        .question-container {
-            background-color: #282c34;
-            margin: 20px 0;
-            border-radius: 10px;
-            padding: 15px 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .question {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .question h3 {
-            margin: 0;
-            font-size: 1.2rem;
-        }
-
-        .toggle-code-btn {
-            background-color: #ffd700;
-            color: #222;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .toggle-code-btn:hover {
-            background-color: #fff;
-            color: #282c34;
-        }
-
-        .code-section {
-            overflow: hidden;
-            transition: max-height 0.5s ease, opacity 0.5s ease;
-            padding: 0 10px;
-            background-color: #1e1e1e;
-            border: 1px solid #444;
-            border-radius: 5px;
-            margin-top: 15px;
-            position: relative;
-            max-width: 100%;
-            min-width: 100%;
-        }
-
-        .code-hidden {
-            max-height: 0;
-            opacity: 0;
-        }
-
-        .code-section.show {
-            max-height: 300px;
-            opacity: 1;
-            padding: 10px;
-        }
-
-        .answer {
-            max-height: none;
-            margin-top: 10px;
-            font-size: 1.25rem;
-        }
-
-        .answer.show {
-            opacity: 1;
-            height: fit-content;
-        }
-
-        pre {
-            max-height: none;
-            margin: 0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.9rem;
-            overflow: auto;
-            color: #f1f1f1;
-
-            max-height: 300px;
-            overflow-y: auto;
-            scroll-behavior: smooth;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-
-        .pre[class*="language-"] {
-            padding-left: 0;
-        }
-
-        .line-numbers-rows {
-            padding-left: 0;
-        }
-
-        .line-numbers-rows span {
-            padding-right: 5px;
-            width: 2ch;
-            min-width: 2ch;
-            max-width: 2ch;
-            margin: 0;
-        }
-
-        .code-section pre {
-            font-size: 1rem;
-        }
-
-        .copy-code-btn {
-            background-color: #ffd700;
-            color: #222;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 10px;
-            transition: background 0.3s ease, color 0.3s ease;
-
-            position: absolute;
-            top: 10px;
-            right: 35px;
-        }
-
-        .copy-code-btn:hover {
-            background-color: #fff;
-            color: #282c34;
-        }
-
-        .output-prediction pre {
-            overflow: hidden;
-        }
-
-        .scroll-animate {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        .scroll-animate.show-content {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .container {
-            width: 100%;
-            margin: 20px auto;
-        }
-
-        .options {
-            display: flex;
-            justify-content: space-around;
-            /* background-color: #333; */
-            color: white;
-            border-radius: 10px 10px 0 0;
-            overflow: hidden;
-            margin: 10px 0;
-            gap: 5px;
-        }
-
-        .option {
-            flex: 1;
-            padding: 15px 0;
-            text-align: center;
-            cursor: pointer;
-            background-color: #000;
-            transition: background-color 0.3s ease;
-            font-weight: bold;
-            border-radius: 10px;
-        }
-
-        .option:hover {
-            background-color: #2c5b8d;
-        }
-
-        .active {
-            background-color: #007bff;
-            color: white;
-        }
-
-        .content-container {
-            display: none;
-            transition: all 0.3s ease;
-        }
-
-        .content-container.active {
-            display: block;
-        }
-
-        .core-programming,
-        .output-prediction,
-        .design {
-            background-color: transparent;
-        }
-
-        .content-container {
-            opacity: 0;
-            transform: translateY(-10px);
-            visibility: hidden;
-        }
-
-        .content-container.active {
-            opacity: 1;
-            transform: translateY(0);
-            visibility: visible;
-        }
-
-        .output-prediction .question-container .question,
-        .design .question-container .question {
-            flex-direction: column;
-        }
-
-        .design .question-container img {
-            max-width: 100%;
-            min-width: 300px;
-            width: 700px;
-            height: auto;
-            margin: 20px auto;
-        }
-
-        .show-preview {
-            color: white;
-            background-color: #007bff;
-            padding: 5px 10px;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        .show-preview:hover {
-            background-color: #0056b3;
-            transform: scale(1.1);
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 0 10px;
-            }
-
-            .demo-header {
-                padding: 15px 0;
-            }
-
-            .demo-header h1 {
-                font-size: 1.75rem;
-            }
-
-            .question {
-                flex-direction: column;
-            }
-
-            .toggle-code-btn {
-                margin-top: 10px;
-            }
-
-            .question h3 {
-                font-size: 1rem;
-            }
-
-            .toggle-code-btn {
-                padding: 8px 12px;
-            }
-
-            .copy-code-btn {
-                right: 10px;
-            }
-
-            .option {
-                padding: 10px 0;
-            }
-        }
-    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://codeolympiad2081.netlify.app/" },
+    { "@type": "ListItem", "position": 2, "name": "Demo Questions", "item": "https://codeolympiad2081.netlify.app/assets/html/demo-questions" }
+  ]
+}
+</script>
 </head>
 
 <body>
-    <!-- Header Section -->
-    <header class="demo-header">
-        <h1 class="scroll-animate">Demo Questions</h1>
-        <nav>
-            <a href="../../index.html" class="nav-link scroll-animate">🏆 Olympiad</a>
-        </nav>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+    <header class="nav">
+        <div class="shell nav__inner">
+            <a class="nav__brand" href="../../index.html" aria-label="BMC IT Club home">
+                <img src="../images/bmc-it-club-circle-logo.png" alt="">
+                <span>BMC IT Club</span>
+            </a>
+            <nav class="nav__actions" aria-label="Primary">
+                <a class="btn btn--ghost" href="../../index.html">Olympiad</a>
+                <button class="icon-btn" type="button" data-theme-toggle
+                    aria-pressed="false" aria-label="Switch to light theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
     </header>
 
-    <div class="container">
-        <div class="options">
-            <div class="option active" onclick="showContent('core-programming')">Core Programming</div>
-            <div class="option" onclick="showContent('output-prediction')">Output Prediction</div>
-            <div class="option" onclick="showContent('design')">Design</div>
+    <main>
+        <section class="hero shell">
+            <p class="hero__brand reveal">
+                <img class="hero__brand-logo" src="../images/bmc-it-club-circle-logo.png" alt="">
+                <span>Bhairahawa Multiple Campus</span>
+            </p>
+            <h1 class="hero__title reveal">Demo <span class="hero__accent">questions</span></h1>
+            <p class="hero__lede reveal">
+                Practice rounds for the contest: ten core programs in C, ten output
+                prediction puzzles, and five design tasks built with HTML and CSS.
+            </p>
+            <div class="hero__actions reveal">
+                <a class="btn btn--primary" href="#rounds">start practicing</a>
+                <a class="btn btn--ghost" href="../../index.html">about the contest</a>
+            </div>
+            <div class="stats reveal">
+                <div class="stat">
+                    <span class="stat__num" data-count-to="10">0</span>
+                    <span class="stat__label">core programs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num" data-count-to="10">0</span>
+                    <span class="stat__label">output puzzles</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num" data-count-to="5">0</span>
+                    <span class="stat__label">design tasks</span>
+                </div>
+            </div>
+            <p class="hero__note reveal">Practice questions from Code Olympiad 2081.</p>
+        </section>
+
+        <div class="demo-toolbar">
+            <div class="shell demo-toolbar__inner">
+                <div class="segmented" data-segmented role="group" aria-label="Choose a practice round">
+                    <span class="segmented__thumb" aria-hidden="true"></span>
+                    <button class="segmented__btn" type="button" data-value="core-programming"
+                        aria-selected="true">core programming</button>
+                    <button class="segmented__btn" type="button" data-value="output-prediction"
+                        aria-selected="false">output prediction</button>
+                    <button class="segmented__btn" type="button" data-value="design"
+                        aria-selected="false">design</button>
+                </div>
+                <span class="demo-toolbar__count" id="rounds">25 practice items</span>
+            </div>
         </div>
 
-        <div class="content-container core-programming active">
-            <h2>Core Programming</h2>
-            <p>Here you can learn about core programming concepts such as algorithms, data structures, and more!</p>
+        <section class="shell demo-section" data-demo-section="core-programming">
+            <div class="demo-section__head">
+                <h2 class="demo-section__title">Core Programming</h2>
+                <span class="demo-section__tag">10 questions</span>
+            </div>
+            <p class="demo-section__intro">Here you can learn about core programming concepts such as algorithms, data
+                structures, and more!</p>
 
-            <!-- Question Containers -->
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 1: Write a function to find the factorial of a number.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+            <div class="demo__list">
+
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q01</span>
+                        <h3 class="q-card__title">Question 1: Write a function to find the factorial of a number.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     // Function to calculate factorial
     unsigned long long factorial(int n) {
         if (n &lt; 0) {
@@ -406,22 +178,31 @@
             printf("The factorial of %d is %llu\\n", num, fact);
         }
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 2: Write a function to check if a number is prime.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q02</span>
+                        <h3 class="q-card__title">Question 2: Write a function to check if a number is prime.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     
     int isPrime(int n) {
         if (n &lt; 2) {
@@ -446,22 +227,31 @@
             printf("%d is not prime.\\n", num);
         }
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 3: Write a function to reverse a string.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q03</span>
+                        <h3 class="q-card__title">Question 3: Write a function to reverse a string.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     #include &lt;string.h&gt;
     
     void reverseString(char str[]) {
@@ -481,22 +271,31 @@
         reverseString(str);
         printf("Reversed string: %s\\n", str);
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 4: Write a function to find the maximum of two numbers.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q04</span>
+                        <h3 class="q-card__title">Question 4: Write a function to find the maximum of two numbers.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     
     int max(int a, int b) {
         return (a &gt; b) ? a : b;
@@ -509,22 +308,31 @@
     
         printf("The maximum number is: %d\\n", max(num1, num2));
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 5: Write a function to find the sum of an array of numbers.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q05</span>
+                        <h3 class="q-card__title">Question 5: Write a function to find the sum of an array of numbers.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     
     int sumArray(int arr[], int size) {
         int sum = 0;
@@ -540,24 +348,32 @@
     
         printf("Sum of array elements: %d\\n", sumArray(arr, size));
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 6: Write a function to find the Fibonacci sequence up to a given
-                        number.
-                    </h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q06</span>
+                        <h3 class="q-card__title">Question 6: Write a function to find the Fibonacci sequence up to a
+                            given number.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     
     void fibonacci(int n) {
         int a = 0, b = 1, next;
@@ -576,22 +392,31 @@
     
         fibonacci(n);
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 7: Write a function to find the length of a string.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q07</span>
+                        <h3 class="q-card__title">Question 7: Write a function to find the length of a string.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     #include &lt;string.h&gt;
     
     int stringLength(char str[]) {
@@ -605,23 +430,32 @@
     
         printf("Length of the string: %d\\n", stringLength(str));
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 8: Write a function to count the number of vowels in a string.
-                    </h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt>
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q08</span>
+                        <h3 class="q-card__title">Question 8: Write a function to count the number of vowels in a string.
+                        </h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt>
     #include &lt;string.h&gt;
     
     int countVowels(char str[]) {
@@ -642,22 +476,31 @@
     
         printf("Number of vowels: %d\\n", countVowels(str));
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 9: Write a function to check if a string is a palindrome.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q09</span>
+                        <h3 class="q-card__title">Question 9: Write a function to check if a string is a palindrome.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     #include &lt;string.h&gt;
     
     int isPalindrome(char str[]) {
@@ -681,22 +524,31 @@
             printf("The string is not a palindrome.\\n");
         }
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
+    }</code></pre>
+                    </div>
+                </article>
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 10: Write a function to calculate the power of a number.</h3>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-    <code class="language-c">
-    #include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q10</span>
+                        <h3 class="q-card__title">Question 10: Write a function to calculate the power of a number.</h3>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
     
     double power(double base, int exponent) {
         double result = 1;
@@ -714,24 +566,38 @@
     
         printf("Result: %lf\\n", power(base, exponent));
         return 0;
-    }
-    </code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
+    }</code></pre>
+                    </div>
+                </article>
+
             </div>
-        </div>
+        </section>
 
-        <div class="content-container output-prediction">
-            <h2>Output Prediction</h2>
-            <p>In this section, we focus on predicting the output of various code examples in different languages.</p>
+        <section class="shell demo-section" data-demo-section="output-prediction" hidden>
+            <div class="demo-section__head">
+                <h2 class="demo-section__title">Output Prediction</h2>
+                <span class="demo-section__tag">10 questions</span>
+            </div>
+            <p class="demo-section__intro">In this section, we focus on predicting the output of various code examples
+                in different languages.</p>
 
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 1: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">#include &lt;stdio.h&gt;
+            <div class="demo__list">
+
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q01</span>
+                        <h3 class="q-card__title">Question 1</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int num = 6;
     if(num){
@@ -741,51 +607,68 @@ int main() {
         printf("%d",num);
     }
     return 0;
-}
-        </code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">num</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">num</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 2: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q02</span>
+                        <h3 class="q-card__title">Question 2</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int num = 5;
     printf("%d", num++);
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">5</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span class="output-answer">5</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 3: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q03</span>
+                        <h3 class="q-card__title">Question 3</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int x = 10;
     if (x = 5) {
@@ -794,27 +677,35 @@ int main() {
         printf(&quot;False&quot;);
     }
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">True</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">True</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 4: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q04</span>
+                        <h3 class="q-card__title">Question 4</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int x = 5;
     int y = 10;
@@ -824,52 +715,68 @@ int main() {
         printf(&quot;One is incorrect&quot;);
     }
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">Both are correct</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span class="output-answer">Both
-                        are
-                        correct</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 5: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q05</span>
+                        <h3 class="q-card__title">Question 5</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     char str[] = &quot;Hello&quot;;
     printf(&quot;%c&quot;, str[1]);
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">e</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span class="output-answer">e</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 6: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q06</span>
+                        <h3 class="q-card__title">Question 6</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int num = 0;
     if (num) {
@@ -878,52 +785,68 @@ int main() {
         printf(&quot;False&quot;);
     }
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">False</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">False</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 7: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q07</span>
+                        <h3 class="q-card__title">Question 7</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int x = 5;
     printf(&quot;%d&quot;, ++x + x++); 
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">11</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">11</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 8: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q08</span>
+                        <h3 class="q-card__title">Question 8</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int a = 10;
     int b = 20;
@@ -933,28 +856,35 @@ int main() {
         printf(&quot;Condition False&quot;);
     }
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">Condition True</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">Condition
-                        True</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 9: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q09</span>
+                        <h3 class="q-card__title">Question 9</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int i = 10;
     int sum = 0;
@@ -963,64 +893,97 @@ int main() {
     }
     printf(&quot;%d&quot;, sum);
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">45</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">45</span>
-
-                </div>
-            </div>
-
-            <div class="question-container ">
-                <div class="question">
-                    <h3 class="scroll-animate">Question 10: </h3>
-                    <div class="code-section">
-                        <pre>
-<code class="language-c">
-#include &lt;stdio.h&gt;
+                <article class="q-card reveal">
+                    <div class="q-card__head">
+                        <span class="q-card__index">q10</span>
+                        <h3 class="q-card__title">Question 10</h3>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">c</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
 int main() {
     int x = 5, y = 2;
     x *= y++;
     printf(&quot;%d&quot;, x);
     return 0;
-}</code>
-                </pre>
-                        <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+}</code></pre>
                     </div>
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Output</button>
-                </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show output"
+                        data-hide-label="hide output" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show output</span>
+                    </button>
+                    <div class="q-answer" hidden>
+                        <span class="q-answer__label">output</span>
+                        <code class="q-answer__value">10</code>
+                    </div>
+                </article>
 
-                <div class="answer code-hidden">
-                    <span class="path">PS C:\BMC IT Club\Code Olympiad 2081></span> <span
-                        class="output-answer">10</span>
-
-                </div>
             </div>
+        </section>
 
-        </div>
+        <section class="shell demo-section" data-demo-section="design" hidden>
+            <div class="demo-section__head">
+                <h2 class="demo-section__title">Design</h2>
+                <span class="demo-section__tag">5 tasks</span>
+            </div>
+            <p class="demo-section__intro">This section is all about designing user interfaces and enhancing visual
+                experience using html and css.</p>
 
-        <div class="content-container design">
-            <h2>Design</h2>
-            <p>This section is all about designing user interfaces and enhancing visual experience using html and css.
-            </p>
+            <div class="demo__list design-grid">
 
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Design 1: Form <a href="../Demo-html-css/form-design.html"
-                            target="_blank" rel="noopener" class="show-preview">Show Preview</a></h3>
-                    <img src="../Design/Form-min.png" alt="Form Design">
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-<code class="language-html">
-&lt;!DOCTYPE html&gt;
+                <article class="d-card reveal">
+                    <div class="d-card__media">
+                        <img src="../Design/Form-min.png" alt="Form Design">
+                    </div>
+                    <div class="d-card__head">
+                        <span class="d-card__index">design 1</span>
+                        <h3 class="d-card__title">Form</h3>
+                        <a class="d-card__preview" href="../Demo-html-css/form-design.html" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                            open preview
+                        </a>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">html</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 
 &lt;head&gt;
@@ -1192,23 +1155,40 @@ int main() {
     &lt;/div&gt;
 &lt;/body&gt;
 
-&lt;/html&gt;</code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+&lt;/html&gt;</code></pre>
+                    </div>
+                </article>
 
-                </div>
-            </div>
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Design 2: Footer <a href="../Demo-html-css/footer-design.html"
-                            target="_blank" rel="noopener" class="show-preview">Show Preview</a></h3>
-                    <img src="../Design/Footer-min.png" alt="Footer Design">
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-<code class="language-html">
-&lt;!DOCTYPE html&gt;
+                <article class="d-card reveal">
+                    <div class="d-card__media">
+                        <img src="../Design/Footer-min.png" alt="Footer Design">
+                    </div>
+                    <div class="d-card__head">
+                        <span class="d-card__index">design 2</span>
+                        <h3 class="d-card__title">Footer</h3>
+                        <a class="d-card__preview" href="../Demo-html-css/footer-design.html" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                            open preview
+                        </a>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">html</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 
 &lt;head&gt;
@@ -1306,7 +1286,7 @@ int main() {
 &lt;body&gt;
     &lt;div class="footer"&gt;
         &lt;div class="heading"&gt;
-            &lt;h2&gt;Arun&lt;sup&gt;™&lt;/sup&gt;&lt;/h2&gt;
+            &lt;h2&gt;Arun&lt;sup&gt;Γäó&lt;/sup&gt;&lt;/h2&gt;
         &lt;/div&gt;
         &lt;div class="content"&gt;
             &lt;div class="services"&gt;
@@ -1354,28 +1334,45 @@ int main() {
         &lt;/div&gt;
         &lt;footer&gt;
             &lt;hr /&gt;
-            © 2022 BMC IT Club.
+            ┬⌐ 2022 BMC IT Club.
         &lt;/footer&gt;
     &lt;/div&gt;
 &lt;/body&gt;
 
-&lt;/html&gt;</code>
-                            
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Design 3: Modal <a href="../Demo-html-css/modal-design.html"
-                            target="_blank" rel="noopener" class="show-preview">Show Preview</a></h3>
-                    <img src="../Design/Modal-min.png" alt="Modal Design">
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-<code class="language-html">
-&lt;!DOCTYPE html&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </article>
+
+                <article class="d-card reveal">
+                    <div class="d-card__media">
+                        <img src="../Design/Modal-min.png" alt="Modal Design">
+                    </div>
+                    <div class="d-card__head">
+                        <span class="d-card__index">design 3</span>
+                        <h3 class="d-card__title">Modal</h3>
+                        <a class="d-card__preview" href="../Demo-html-css/modal-design.html" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                            open preview
+                        </a>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">html</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 
 &lt;head&gt;
@@ -1656,23 +1653,40 @@ int main() {
     &lt;/div&gt;
 &lt;/body&gt;
 
-&lt;/html&gt;</code>                            
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Design 4: Landing Page <a
-                            href="../Demo-html-css/landing-page-design.html" target="_blank" rel="noopener"
-                            class="show-preview">Show Preview</a></h3>
-                    <img src="../Design/Starbucks-min.png" alt="Landing page Design">
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-<code class="language-html">
-&lt;!DOCTYPE html&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </article>
+
+                <article class="d-card reveal">
+                    <div class="d-card__media">
+                        <img src="../Design/Starbucks-min.png" alt="Landing page Design">
+                    </div>
+                    <div class="d-card__head">
+                        <span class="d-card__index">design 4</span>
+                        <h3 class="d-card__title">Landing page</h3>
+                        <a class="d-card__preview" href="../Demo-html-css/landing-page-design.html" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                            open preview
+                        </a>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">html</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 
 &lt;head&gt;
@@ -1893,22 +1907,40 @@ int main() {
     &lt;script src="script.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 
-&lt;/html&gt;</code>
-            </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
-                </div>
-            </div>
-            <div class="question-container">
-                <div class="question">
-                    <h3 class="scroll-animate">Design 5: <a href="../Demo-html-css/blog-card.html" target="_blank"
-                            rel="noopener" class="show-preview">Show Preview</a></h3>
-                    <img src="../Design/Blog-min.png" alt="Blog Design">
-                    <button class="toggle-code-btn scroll-animate" onclick="toggleCode(this)">Show Code</button>
-                </div>
-                <div class="code-section code-hidden">
-                    <pre class="line-numbers">
-<code class="language-html">
-&lt;!DOCTYPE html&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </article>
+
+                <article class="d-card reveal">
+                    <div class="d-card__media">
+                        <img src="../Design/Blog-min.png" alt="Blog Design">
+                    </div>
+                    <div class="d-card__head">
+                        <span class="d-card__index">design 5</span>
+                        <h3 class="d-card__title">Blog card</h3>
+                        <a class="d-card__preview" href="../Demo-html-css/blog-card.html" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                            open preview
+                        </a>
+                    </div>
+                    <button class="q-toggle" type="button" data-toggle data-label="show code"
+                        data-hide-label="hide code" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        <span data-toggle-label>show code</span>
+                    </button>
+                    <div class="code-block" hidden>
+                        <div class="code-block__bar">
+                            <span class="code-block__lang">html</span>
+                            <button class="code-block__copy" type="button" data-copy>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                copy
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 
 &lt;head&gt;
@@ -2128,7 +2160,7 @@ int main() {
       &lt;a class="card" style="--bg-img: url('./images/squid-game-loader.png')"&gt;
         &lt;div&gt;
           &lt;h1&gt;Squid Game Loaders&lt;/h1&gt;
-          &lt;p&gt;Loaders are one of the classic components used to create an attractive website…&lt;/p&gt;
+          &lt;p&gt;Loaders are one of the classic components used to create an attractive websiteΓÇª&lt;/p&gt;
           &lt;div class="date"&gt;22 July 2022&lt;/div&gt;
           &lt;div class="tags"&gt;
             &lt;div class="tag"&gt;CSS&lt;/div&gt;
@@ -2141,7 +2173,7 @@ int main() {
       &lt;a class="card" style="--bg-img: url('./images/glowing.png')"&gt;
         &lt;div&gt;
           &lt;h1&gt;Glowing Pulse Search Bar&lt;/h1&gt;
-          &lt;p&gt;When it comes to website elements that are beautiful and must-haves…&lt;/p&gt;
+          &lt;p&gt;When it comes to website elements that are beautiful and must-havesΓÇª&lt;/p&gt;
           &lt;div class="date"&gt;13 July 2022&lt;/div&gt;
           &lt;div class="tags"&gt;
             &lt;div class="tag"&gt;CSS&lt;/div&gt;
@@ -2154,7 +2186,7 @@ int main() {
       &lt;a class="card" style="--bg-img: url('./images/digitalclock.png')"&gt;
         &lt;div&gt;
           &lt;h1&gt;Digital Clock&lt;/h1&gt;
-          &lt;p&gt;A digital clock means it shows time in number format…&lt;/p&gt;
+          &lt;p&gt;A digital clock means it shows time in number formatΓÇª&lt;/p&gt;
           &lt;div class="date"&gt;12 July 2022&lt;/div&gt;
           &lt;div class="tags"&gt;
             &lt;div class="tag"&gt;CSS&lt;/div&gt;
@@ -2165,88 +2197,175 @@ int main() {
   &lt;/section&gt;
 &lt;/body&gt;
 
-&lt;/html&gt;</code>
-                        </pre>
-                    <button class="copy-code-btn" onclick="copyCode(this)">Copy Code</button>
+&lt;/html&gt;</code></pre>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dev-footer">
+        <div class="shell">
+            <div class="dev-footer__grid">
+                <div>
+                    <h2>About Us</h2>
+                    <p>
+                        We are students of Bhairahawa Multiple Campus, dedicated to exploring, learning, and innovating
+                        in the world of Information Technology. Our club provides a platform for students to connect,
+                        collaborate, and grow their skills through workshops, projects, and events.
+                    </p>
+                </div>
+                <div>
+                    <h2>Contact Us</h2>
+                    <ul>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=100094504922018" rel="noopener"
+                                target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                                BMC IT Club
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:bmcitclub01@gmail.com">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                                bmcitclub01@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://bmc.tu.edu.np" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Bhairahawa Multiple Campus
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Built by Arun Neupane</h2>
+                    <ul>
+                        <li>
+                            <a href="https://arunneupane.vercel.app" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                arunneupane.vercel.app
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/arundada9000" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                @arundada9000
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/arundada9000" rel="noopener" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A6 6 0 0 1 16 8zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                                in/arundada9000
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:arunneupane0000@gmail.com">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                                arunneupane0000@gmail.com
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
+            <div class="dev-footer__bottom">
+                <span>&copy; 2024 BMC IT Club. Sending love from Bhairahawa.</span>
+                <span>Frontend Developer / CTO &amp; Lead Architect</span>
+            </div>
         </div>
-    </div>
+    </footer>
 
+    <button class="to-top" type="button" data-to-top aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
 
-
+    <script src="../js/pages.js"></script>
     <script>
-        function showContent(contentType) {
-            // Hide all containers
-            const containers = document.querySelectorAll('.content-container');
-            containers.forEach(container => {
-                container.classList.remove('active');
-            });
+        (function () {
+            "use strict";
 
-            // Remove active class from all options
-            const options = document.querySelectorAll('.option');
-            options.forEach(option => {
-                option.classList.remove('active');
-            });
+            var segments = document.querySelector("[data-segmented]");
+            var sections = Array.prototype.slice.call(document.querySelectorAll("[data-demo-section]"));
 
-            // Show the selected container
-            document.querySelector(`.${contentType}`).classList.add('active');
-
-            // Set active option
-            const activeOption = Array.from(options).find(option => option.textContent.toLowerCase().replace(' ', '-') === contentType);
-            activeOption.classList.add('active');
-        }
-    </script>
-
-    <script>
-        // Toggle the code section visibility with smooth effect
-        function toggleCode(button) {
-            const codeSection = button.parentElement.nextElementSibling;
-            if (codeSection.classList.contains("show")) {
-                codeSection.classList.remove("show");
-                button.textContent = "Show Code";
-            } else {
-                codeSection.classList.add("show");
-                button.textContent = "Hide Code";
+            function show(name) {
+                sections.forEach(function (section) {
+                    section.hidden = section.getAttribute("data-demo-section") !== name;
+                });
             }
-        }
 
-        // Copy code to clipboard
-        function copyCode(button) {
-            const codeSection = button.previousElementSibling;
-            const codeText = codeSection.textContent.trim();
-            navigator.clipboard.writeText(codeText).then(() => {
-                alert("Code copied to clipboard!");
-            }).catch(() => {
-                alert("Failed to copy code!");
+            if (segments) {
+                segments.addEventListener("segmentchange", function (event) {
+                    show(event.detail.value);
+                });
+            }
+
+            document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var panel = btn.nextElementSibling;
+                    if (!panel) return;
+                    var opening = panel.hidden;
+                    panel.hidden = !opening;
+                    btn.setAttribute("aria-expanded", String(opening));
+                    var label = btn.querySelector("[data-toggle-label]");
+                    if (label) {
+                        label.textContent = opening
+                            ? btn.getAttribute("data-hide-label")
+                            : btn.getAttribute("data-label");
+                    }
+                    if (navigator.vibrate) navigator.vibrate(6);
+                });
             });
-        }
 
-        // scroll-animate
-        const animatedElements = document.querySelectorAll(".scroll-animate");
+            document.querySelectorAll("[data-copy]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var code = btn
+                        .closest(".code-block")
+                        .querySelector("code");
+                    var text = code ? code.textContent.trim() : "";
 
-        const observer2 = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("show-content");
+                    function flash() {
+                        var previous = btn.textContent;
+                        btn.textContent = "copied";
+                        setTimeout(function () {
+                            btn.textContent = previous;
+                        }, 1400);
+                    }
+
+                    function fallback() {
+                        var area = document.createElement("textarea");
+                        area.value = text;
+                        area.setAttribute("readonly", "");
+                        area.style.position = "fixed";
+                        area.style.opacity = "0";
+                        document.body.appendChild(area);
+                        area.select();
+                        try {
+                            document.execCommand("copy");
+                            flash();
+                        } catch (error) {
+                            /* ignore */
+                        }
+                        document.body.removeChild(area);
+                    }
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(flash).catch(fallback);
+                    } else {
+                        fallback();
                     }
                 });
-            },
-            {
-                threshold: 0.5,
-            }
-        );
-
-        animatedElements.forEach((element) => observer2.observe(element));
+            });
+        })();
     </script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-html.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
 </body>
 
 </html>
