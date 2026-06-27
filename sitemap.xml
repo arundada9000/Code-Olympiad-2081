@@ -2,8 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  <!-- created with Arun Neupane /arundada9000 -->
-
+  <!-- Code Olympiad 2081 - generated sitemap -->
 
   <url>
     <loc>https://codeolympiad2081.netlify.app/</loc>
@@ -11,47 +10,47 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/blog-card</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/footer-design</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/form-design</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/landing-page-design</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/modal-design</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/try</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/demo-questions</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/design</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://codeolympiad2081.netlify.app/assets/html/fight-club</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupacore</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupaoutput</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/written</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupadesign</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupbcore</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupboutput</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupbwritten</loc>
-    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/groupbdesign</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
     <priority>0.80</priority>
   </url>
@@ -71,12 +70,42 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/design</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupacore</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/html/demo-questions</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupadesign</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupaoutput</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupbcore</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupbdesign</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupboutput</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/groupbwritten</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/language</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
     <priority>0.80</priority>
   </url>
@@ -86,34 +115,39 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/form-design</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/participants</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.64</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/footer-design</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/register-closed</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.64</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/modal-design</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/register</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.64</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/landing-page-design</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/remaining-days</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.64</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://codeolympiad2081.netlify.app/assets/demo-html-css/blog-card</loc>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/volunteer</loc>
     <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-    <priority>0.64</priority>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/assets/html/written</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://codeolympiad2081.netlify.app/privacy</loc>
+    <lastmod>2026-07-22T00:00:00+00:00</lastmod>
+    <priority>0.80</priority>
   </url>
 
-
-<url>
-  <loc>https://codeolympiad2081.netlify.app/privacy</loc>
-  <lastmod>2026-07-22T00:00:00+00:00</lastmod>
-</url>
 </urlset>
