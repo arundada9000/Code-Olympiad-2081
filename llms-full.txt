@@ -1,0 +1,126 @@
+# Code Olympiad 2081
+
+> Full detail version of llms.txt for Code Olympiad 2081, the coding competition organized by BMC IT Club Bhairahawa and held on 16 January 2025. The site is a permanent public archive used by students preparing for similar competitions.
+
+## About the event
+
+Code Olympiad 2081 took place on Magh 3, 2081 B.S. (January 16, 2025) at Bhairahawa Multiple Campus, Bhairahawa, Lumbini, Nepal. BMC IT Club Bhairahawa organized four rounds:
+
+1. **Core programming** - coding problems solved on a computer with constraints and example cases. Solutions archived in C.
+2. **Output prediction** - participants predicted the printed output of given programs in C, Python, JavaScript, and Java.
+3. **Written round** - paper-based written questions.
+4. **Web design** - participants designed web pages from a given mock reference.
+
+### Winners
+
+- 1st place: **Normies** - NPR 16,000
+- 2nd place: **CodeRed** - NPR 8,000
+- 3rd place: **GGCoders** - NPR 4,000
+
+The event has ended and the site now serves as a permanent public archive. Students preparing for similar competitions are welcome to use the material for practice.
+
+## Pages
+
+### Home
+https://codeolympiad2081.netlify.app/
+The homepage introduces the event, shows the winners, lists the organizing team, presents the syllabus, links the archive sections (Core, Output, Written, Design), shows demo questions, FAQ, contact cards, and the site footer with social links.
+
+### Final Core
+https://codeolympiad2081.netlify.app/assets/html/finalcore
+16 core programming questions from the final day round, each with a title, description, constraints, and example input/output, presented in an interactive viewer with a timer and navigation.
+
+### Group A Core
+https://codeolympiad2081.netlify.app/assets/html/groupacore
+10 core programming questions for Group A with constraints and example cases, in an interactive viewer with timer and navigation.
+
+### Group B Core
+https://codeolympiad2081.netlify.app/assets/html/groupbcore
+10 core programming questions for Group B with constraints and example cases, in an interactive viewer with timer and navigation.
+
+### Final Written
+https://codeolympiad2081.netlify.app/assets/html/finalwritten
+5 written round questions from the final day, including a trace-the-program image question, in an interactive viewer.
+
+### Group B Written
+https://codeolympiad2081.netlify.app/assets/html/groupbwritten
+8 written round questions for Group B, including a trace-the-program image question, in an interactive viewer.
+
+### Group A Output
+https://codeolympiad2081.netlify.app/assets/html/groupaoutput
+10 output prediction photos per language (C, Python, JavaScript, Java) for Group A. Click any photo to view it fullscreen.
+
+### Group B Output
+https://codeolympiad2081.netlify.app/assets/html/groupboutput
+10 output prediction photos per language (C, Python, JavaScript, Java) for Group B.
+
+### Final Day Output
+https://codeolympiad2081.netlify.app/assets/html/finaldayoutput
+16 output prediction photos per language (C, Python, JavaScript, Java) for the final day.
+
+### Demo Questions
+https://codeolympiad2081.netlify.app/assets/html/demo-questions
+Practice questions that introduced the contest format before the event, including answers to demonstrate how solutions are judged.
+
+### Fight Club
+https://codeolympiad2081.netlify.app/assets/html/fight-club
+The final round theme page. It introduces the final challenge with the competition's rule and an inspirational quote, styled as a cinematic scene, with fullscreen image viewing.
+
+### Design Round
+https://codeolympiad2081.netlify.app/assets/html/design
+The final design task reference that participants reproduced.
+
+### Group A Design
+https://codeolympiad2081.netlify.app/assets/html/groupadesign
+The design task reference for Group A (portfolio concept: "Unleash Your Coding Skills").
+
+### Group B Design
+https://codeolympiad2081.netlify.app/assets/html/groupbdesign
+The design task reference for Group B (agency concept: "Crafting Modern Web Solutions").
+
+### Members
+https://codeolympiad2081.netlify.app/assets/html/members
+Directory of BMC IT Club team members with their roles.
+
+### Participants
+https://codeolympiad2081.netlify.app/assets/html/participants
+Registered groups and participants of Code Olympiad 2081.
+
+### Volunteer
+https://codeolympiad2081.netlify.app/assets/html/volunteer
+Volunteer sign-up resources: Google Form, Excel form, and the list of registered volunteers.
+
+### Registration Notice
+https://codeolympiad2081.netlify.app/assets/html/register
+Notice page stating that the registration period has ended and thanking interested participants. Registration was Rs. 500 per team for students from other colleges.
+
+### Registration Form
+https://codeolympiad2081.netlify.app/assets/html/register-closed
+The full registration form page. Submissions are closed; the page remains for reference.
+
+### Countdown
+https://codeolympiad2081.netlify.app/assets/html/remaining-days
+A countdown page that, during the event, tracked the time remaining until the program started.
+
+### Language Demos
+https://codeolympiad2081.netlify.app/assets/html/language
+An interactive widget demonstrating language toggling (English, Nepali, and playful modes) used as a design example.
+
+### Privacy Policy
+https://codeolympiad2081.netlify.app/privacy
+Explains how the site handles data: no data is recorded while browsing; form submissions are relayed to the club by email through Web3Forms; the site may show ads served by Google AdSense. Maintained by Arun Neupane.
+
+## Structured data
+
+The site publishes schema.org JSON-LD on every page: Event, FAQPage, Organization, and WebSite markup on the homepage, and WebPage/CollectionPage markup on the archive pages. Open Graph and Twitter Card meta tags are set on all pages so links share correctly on social media.
+
+## Contact
+
+- Email: arunneupane0000@gmail.com
+- Club email: bmcitclub01@gmail.com
+- Facebook: https://www.facebook.com/profile.php?id=100094504922018
+- Developer: https://arunneupane.vercel.app
+- Campus: https://bmc.tu.edu.np
+
+## References
+
+- llmstxt.org format: https://llmstxt.org/

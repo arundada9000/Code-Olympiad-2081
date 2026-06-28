@@ -1,0 +1,47 @@
+# Code Olympiad 2081
+
+> Code Olympiad 2081 was a coding competition for students organized by BMC IT Club Bhairahawa, held on 16 January 2025 at Bhairahawa Multiple Campus, Nepal. The site has become a permanent public archive: full question sets, output predictions, written round answers, and web design tasks, with solutions in C for the core programming rounds.
+
+## About
+
+- The event ran four rounds: core programming, output prediction, a written round, and web design.
+- Winners: Normies (1st, NPR 16,000), CodeRed (2nd, NPR 8,000), GGCoders (3rd, NPR 4,000).
+- The archive is free for students preparing for similar competitions.
+- Built and maintained by Arun Neupane for BMC IT Club Bhairahawa.
+
+## Pages
+
+- [Home](https://codeolympiad2081.netlify.app/): Event overview, winners, organizers, syllabus, demo questions, FAQ, and navigation to the full archive.
+- [Fight Club](https://codeolympiad2081.netlify.app/assets/html/fight-club): Final round theme page introducing the closing challenge.
+- [Final Core](https://codeolympiad2081.netlify.app/assets/html/finalcore): Final day core programming questions (16 questions) with constraints and example cases.
+- [Group A Core](https://codeolympiad2081.netlify.app/assets/html/groupacore): Group A core programming questions (10 questions) with constraints and examples.
+- [Group B Core](https://codeolympiad2081.netlify.app/assets/html/groupbcore): Group B core programming questions (10 questions) with constraints and examples.
+- [Final Written](https://codeolympiad2081.netlify.app/assets/html/finalwritten): Final written round questions.
+- [Group B Written](https://codeolympiad2081.netlify.app/assets/html/groupbwritten): Group B written round questions.
+- [Group A Output](https://codeolympiad2081.netlify.app/assets/html/groupaoutput): Group A output prediction photos (C, Python, JavaScript, Java).
+- [Group B Output](https://codeolympiad2081.netlify.app/assets/html/groupboutput): Group B output prediction photos (C, Python, JavaScript, Java).
+- [Final Day Output](https://codeolympiad2081.netlify.app/assets/html/finaldayoutput): Final day output prediction photos (C, Python, JavaScript, Java).
+- [Demo Questions](https://codeolympiad2081.netlify.app/assets/html/demo-questions): Practice questions used to introduce the contest format.
+- [Design Round](https://codeolympiad2081.netlify.app/assets/html/design): Final design task reference.
+- [Group A Design](https://codeolympiad2081.netlify.app/assets/html/groupadesign): Group A design task reference.
+- [Group B Design](https://codeolympiad2081.netlify.app/assets/html/groupbdesign): Group B design task reference.
+- [Members](https://codeolympiad2081.netlify.app/assets/html/members): Team members of BMC IT Club.
+- [Participants](https://codeolympiad2081.netlify.app/assets/html/participants): Registered groups and participants of the event.
+- [Volunteer](https://codeolympiad2081.netlify.app/assets/html/volunteer): Volunteer resources for the event.
+- [Registration Notice](https://codeolympiad2081.netlify.app/assets/html/register): Registration period notice; submissions have closed.
+- [Registration Form](https://codeolympiad2081.netlify.app/assets/html/register-closed): Registration form page (closed).
+- [Countdown](https://codeolympiad2081.netlify.app/assets/html/remaining-days): Countdown page tracking time remaining to the event start.
+- [Language Demos](https://codeolympiad2081.netlify.app/assets/html/language): Interactive language switching demo used in the competition.
+- [Privacy Policy](https://codeolympiad2081.netlify.app/privacy): How the site handles data, forms, and advertising.
+
+## FAQ
+
+- What was Code Olympiad 2081? A coding competition organized by BMC IT Club Bhairahawa, held on 16 January 2025. Students competed in core programming, output prediction, a written round, and web design, ending with a final between the top performers.
+- Can I still see the questions and solutions? Yes. Every question set from the group stages and the final day is archived, with solutions in C, answers for the output and written rounds, and the design tasks.
+- Will there be another Code Olympiad? Follow BMC IT Club's social pages for announcements.
+
+## Links
+
+- [BMC IT Club on Facebook](https://www.facebook.com/profile.php?id=100094504922018)
+- [Bhairahawa Multiple Campus](https://bmc.tu.edu.np)
+- [Full detail version](https://codeolympiad2081.netlify.app/llms-full.txt)
