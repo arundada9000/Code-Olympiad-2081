@@ -1,0 +1,35 @@
+{
+  "name": "code-olympiad-2081",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The Code Olympiad 2081 archive, with a C compiler in the browser to solve it in.",
+  "author": "Arun Neupane <arunneupane0000@gmail.com> (https://arundada9000.vercel.app)",
+  "homepage": "https://codeolympiad2081.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arundada9000/Code-Olympiad-2081.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs --watch",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:site": "node tests/site/run.mjs",
+    "verify": "node scripts/verify-answers.mjs",
+    "og": "node scripts/make-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "6.0.2",
+    "@fontsource/ibm-plex-sans": "6.0.3",
+    "@fontsource/vt323": "6.0.2",
+    "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}
