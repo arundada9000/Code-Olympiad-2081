@@ -1,0 +1,1010 @@
+[
+ {
+  "id": "a-c-1",
+  "group": "a",
+  "lang": "c",
+  "no": 1,
+  "code": "#include <stdio.h>\nint main()\n{\n    int a = 5;\n    printf(\"%d \", a++);\n    printf(\"%d\\n\", ++a);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-2",
+  "group": "a",
+  "lang": "c",
+  "no": 2,
+  "code": "#include <stdio.h>\nint main()\n{\n    int a = 5;\n    printf(\"%d %d %d\\n\", a++, ++a, a++);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-3",
+  "group": "a",
+  "lang": "c",
+  "no": 3,
+  "code": "#include <stdio.h>\nint main()\n{\n    printf(\"%d\\n\", sizeof('A'));\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-4",
+  "group": "a",
+  "lang": "c",
+  "no": 4,
+  "code": "#include <stdio.h>\nint main()\n{\n    int x = 10;\n    {\n        int x = 20;\n        printf(\"%d\\n\", x);\n    }\n    printf(\"%d\\n\", x);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-5",
+  "group": "a",
+  "lang": "c",
+  "no": 5,
+  "code": "#include <stdio.h>\nint main()\n{\n    char ch = 'A' + 2;\n    printf(\"%c\\n\", ch);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-6",
+  "group": "a",
+  "lang": "c",
+  "no": 6,
+  "code": "#include <stdio.h>\nint main()\n{\n    int a = 5, b = 0;\n    if (a && b++)\n    {\n        printf(\"Hello\\n\");\n    }\n    printf(\"%d\\n\", b);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-7",
+  "group": "a",
+  "lang": "c",
+  "no": 7,
+  "code": "#include <stdio.h>\nint main()\n{\n    int arr[] = {10, 20, 30};\n    int *ptr = arr;\n    printf(\"%d\\n\", *(ptr + 1));\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-8",
+  "group": "a",
+  "lang": "c",
+  "no": 8,
+  "code": "#include <stdio.h>\nint main()\n{\n    printf(\"%d\\n\", printf(\"%d\", 42));\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-9",
+  "group": "a",
+  "lang": "c",
+  "no": 9,
+  "code": "#include <stdio.h>\nint main()\n{\n    char str[] = \"Hello\";\n    printf(\"%c\\n\", str[5]);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-c-10",
+  "group": "a",
+  "lang": "c",
+  "no": 10,
+  "code": "#include <stdio.h>\nint main()\n{\n    int a = 5;\n    if (++a == 6)\n    {\n        printf(\"True\\n\");\n    }\n    else\n    {\n        printf(\"False\\n\");\n    }\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-11",
+  "group": "b",
+  "lang": "c",
+  "no": 11,
+  "code": "#include <stdio.h>\nint main()\n{\n    int i = 0;\n    while (i = 0)\n    {\n        printf(\"Looping\\n\");\n    }\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-12",
+  "group": "b",
+  "lang": "c",
+  "no": 12,
+  "code": "#include <stdio.h>\nint main()\n{\n    int a = 5, b = 3;\n    printf(\"%d\\n\", a & b);\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-13",
+  "group": "b",
+  "lang": "c",
+  "no": 13,
+  "code": "#include <stdio.h>\nint main()\n{\n    int x = 1;\n    printf(\"%d %d\\n\", x++, ++x);\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-14",
+  "group": "b",
+  "lang": "c",
+  "no": 14,
+  "code": "#include <stdio.h>\nint main()\n{\n    int num = 2;\n    switch (num)\n    {\n    case 1:\n        printf(\"One \");\n    case 2:\n        printf(\"Two \");\n    case 3:\n        printf(\"Three \");\n    default:\n        printf(\"Default\");\n    }\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-15",
+  "group": "b",
+  "lang": "c",
+  "no": 15,
+  "code": "#include <stdio.h>\nvoid fun()\n{\n    static int count = 0;\n    printf(\"%d \", ++count);\n}\nint main()\n{\n    fun();\n    fun();\n    fun();\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-16",
+  "group": "b",
+  "lang": "c",
+  "no": 16,
+  "code": "#include <stdio.h>\nvoid fun(int a, int b)\n{\n    a += b;\n    b += a;\n    printf(\"%d %d\\n\", a, b);\n}\nint main()\n{\n    int x = 5, y = 10;\n    fun(x, y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-17",
+  "group": "b",
+  "lang": "c",
+  "no": 17,
+  "code": "#include <stdio.h>\nint main()\n{\n    for (int i = 0; i < 5; ++i)\n    {\n        printf(\"%d \", i++);\n    }\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-18",
+  "group": "b",
+  "lang": "c",
+  "no": 18,
+  "code": "#include <stdio.h>\n#include <string.h>\nint main()\n{\n    char str1[] = \"Hello\";\n    char str2[] = \"Hello\";\n    if (str1 == str2)\n        printf(\"Equal\\n\");\n    else\n        printf(\"Not Equal\\n\");\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-19",
+  "group": "b",
+  "lang": "c",
+  "no": 19,
+  "code": "#include <stdio.h>\nint main()\n{\n    for (int i = 0; i < 2; i++)\n    {\n        int i = 10;\n        printf(\"%d \", i);\n        i++;\n    }\n    return 0;\n}\n"
+ },
+ {
+  "id": "b-c-20",
+  "group": "b",
+  "lang": "c",
+  "no": 20,
+  "code": "#include <stdio.h>\nvoid fun()\n{\n    static int x = 0;\n    if (x < 5)\n    {\n        printf(\"%d \", x);\n        x++;\n        fun();\n    }\n}\nint main()\n{\n    fun();\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-21",
+  "group": "final",
+  "lang": "c",
+  "no": 21,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    char c = 'A';\n    c = c + 5;\n    printf(\"%c\\n\", c);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-22",
+  "group": "final",
+  "lang": "c",
+  "no": 22,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int arr[] = {1, 2, 3, 4};\n    int *ptr = arr;\n    printf(\"%lu %lu\\n\", sizeof(arr), sizeof(ptr));\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-23",
+  "group": "final",
+  "lang": "c",
+  "no": 23,
+  "code": "#include <stdio.h>\n\nint fun()\n{\n    return 1, 2, 3; // Comma operator\n}\n\nint main()\n{\n    printf(\"%d\\n\", fun());\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-24",
+  "group": "final",
+  "lang": "c",
+  "no": 24,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int a = 10, b = 20, c = 30;\n    int max = (a > b) ? (a > c ? a : c) : (b > c ? b : c);\n    printf(\"%d\\n\", max);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-25",
+  "group": "final",
+  "lang": "c",
+  "no": 25,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int arr[] = {10, 20, 30, 40};\n    int *p = arr;\n    p++;\n    printf(\"%d\\n\", *p);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-26",
+  "group": "final",
+  "lang": "c",
+  "no": 26,
+  "code": "#include <stdio.h>\n\nvoid fun()\n{\n    static int count = 0;\n    count++;\n    printf(\"%d \", count);\n}\n\nint main()\n{\n    fun();\n    fun();\n    fun();\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-27",
+  "group": "final",
+  "lang": "c",
+  "no": 27,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int a = 5, b = 3;\n    int result = a ^ b;\n    printf(\"%d\\n\", result);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-28",
+  "group": "final",
+  "lang": "c",
+  "no": 28,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int x = 10;\n    int *p = &x;\n    int **q = &p;\n    printf(\"%d\\n\", **q);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-29",
+  "group": "final",
+  "lang": "c",
+  "no": 29,
+  "code": "#include <stdio.h>\n\nvoid recursive(int n)\n{\n    static int x = 1;\n    if (n > 0)\n    {\n        printf(\"%d \", x++);\n        recursive(n - 1);\n    }\n}\n\nint main()\n{\n    recursive(5);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-30",
+  "group": "final",
+  "lang": "c",
+  "no": 30,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    float a = 0.7;\n    if (a == 0.7)\n        printf(\"Equal\\n\");\n    else\n        printf(\"Not Equal\\n\");\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-31",
+  "group": "final",
+  "lang": "c",
+  "no": 31,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int x = 5, y;\n    y = x++ + ++x;\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-32",
+  "group": "final",
+  "lang": "c",
+  "no": 32,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int arr[] = {10, 20, 30, 40};\n    printf(\"%d\\n\", *(arr + 2));\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-33",
+  "group": "final",
+  "lang": "c",
+  "no": 33,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int a = 0, b = 1;\n    if (a && b++)\n        printf(\"Inside If\\n\");\n    printf(\"%d\\n\", b);\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-34",
+  "group": "final",
+  "lang": "c",
+  "no": 34,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    for (int i = 1; i <= 3; i++)\n    {\n        for (int j = 1; j <= 3; j++)\n        {\n            if (i == j)\n                continue;\n            printf(\"%d%d \", i, j);\n        }\n    }\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-35",
+  "group": "final",
+  "lang": "c",
+  "no": 35,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    int x = 10, y = 20;\n    if (x > y)\n        printf(\"x is greater\\n\");\n    else if (x == y)\n        printf(\"x is equal\\n\");\n    else\n        printf(\"y is greater\\n\");\n    return 0;\n}\n"
+ },
+ {
+  "id": "final-c-36",
+  "group": "final",
+  "lang": "c",
+  "no": 36,
+  "code": "#include <stdio.h>\n\nint main()\n{\n    float f = 5.7;\n    int x = (int)f;\n    printf(\"%d\\n\", x);\n    return 0;\n}\n"
+ },
+ {
+  "id": "a-java-1",
+  "group": "a",
+  "lang": "java",
+  "no": 1,
+  "code": "abstract class Animal {\n    abstract void sound();\n}\n\nclass Dog extends Animal {\n    public void sound() {\n        System.out.println(\"Bark\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        a.sound();\n    }\n}\n"
+ },
+ {
+  "id": "a-java-2",
+  "group": "a",
+  "lang": "java",
+  "no": 2,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int[] arr = {1, 2, 3};\n        System.out.println(arr[3]);\n    }\n}\n"
+ },
+ {
+  "id": "a-java-3",
+  "group": "a",
+  "lang": "java",
+  "no": 3,
+  "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> list = new ArrayList<>();\n        list.add(10);\n        list.add(20);\n        System.out.println(list.get(1));\n    }\n}\n"
+ },
+ {
+  "id": "a-java-4",
+  "group": "a",
+  "lang": "java",
+  "no": 4,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 5;\n        if (x > 0 || x++ < 10) {\n            System.out.println(x);\n        }\n    }\n}\n"
+ },
+ {
+  "id": "a-java-5",
+  "group": "a",
+  "lang": "java",
+  "no": 5,
+  "code": "class A {\n    public A() {\n        System.out.println(\"A\");\n    }\n}\n\nclass B extends A {\n    public B() {\n        System.out.println(\"B\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        B obj = new B();\n    }\n}\n"
+ },
+ {
+  "id": "a-java-6",
+  "group": "a",
+  "lang": "java",
+  "no": 6,
+  "code": "class Test {\n    public Test() {\n        System.out.println(\"Default Constructor\");\n    }\n\n    public Test(int x) {\n        this();\n        System.out.println(\"Parameterized Constructor with x = \" + x);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Test obj = new Test(10);\n    }\n}\n"
+ },
+ {
+  "id": "a-java-7",
+  "group": "a",
+  "lang": "java",
+  "no": 7,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int[] arr = new int[5];\n        System.out.println(arr[2]);\n    }\n}\n"
+ },
+ {
+  "id": "a-java-8",
+  "group": "a",
+  "lang": "java",
+  "no": 8,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        final int x = 10;\n        System.out.println(x);\n    }\n}\n"
+ },
+ {
+  "id": "a-java-9",
+  "group": "a",
+  "lang": "java",
+  "no": 9,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3};\n        for (int num : nums) {\n            System.out.print(num + \" \");\n        }\n    }\n}\n"
+ },
+ {
+  "id": "a-java-10",
+  "group": "a",
+  "lang": "java",
+  "no": 10,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        double x = 5 / 2;\n        System.out.println(x);\n    }\n}\n"
+ },
+ {
+  "id": "b-java-11",
+  "group": "b",
+  "lang": "java",
+  "no": 11,
+  "code": "class Parent {\n    public void show() {\n        System.out.println(\"Parent\");\n    }\n}\n\nclass Child extends Parent {\n    public void show() {\n        System.out.println(\"Child\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Parent obj = new Child();\n        obj.show();\n    }\n}\n"
+ },
+ {
+  "id": "b-java-12",
+  "group": "b",
+  "lang": "java",
+  "no": 12,
+  "code": "interface Shape {\n    void draw();\n}\n\nclass Circle implements Shape {\n    public void draw() {\n        System.out.println(\"Drawing Circle\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Shape s = new Circle();\n        s.draw();\n    }\n}\n"
+ },
+ {
+  "id": "b-java-13",
+  "group": "b",
+  "lang": "java",
+  "no": 13,
+  "code": "public class Main {\n    static {\n        System.out.println(\"Static Block 1\");\n    }\n\n    static {\n        System.out.println(\"Static Block 2\");\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"Main Method\");\n    }\n}\n"
+ },
+ {
+  "id": "b-java-14",
+  "group": "b",
+  "lang": "java",
+  "no": 14,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            try {\n                int x = 5 / 0;\n            } catch (ArithmeticException e) {\n                System.out.println(\"Inner Catch\");\n                throw e;\n            }\n        } catch (Exception e) {\n            System.out.println(\"Outer Catch\");\n        }\n    }\n}\n"
+ },
+ {
+  "id": "b-java-15",
+  "group": "b",
+  "lang": "java",
+  "no": 15,
+  "code": "public class Main {\n    public static void show(String s) {\n        System.out.println(\"String: \" + s);\n    }\n\n    public static void show(Object o) {\n        System.out.println(\"Object: \" + o);\n    }\n\n    public static void main(String[] args) {\n        show(null);\n    }\n}\n"
+ },
+ {
+  "id": "b-java-16",
+  "group": "b",
+  "lang": "java",
+  "no": 16,
+  "code": "class Parent {\n    public void show() {\n        System.out.println(\"Parent Show\");\n    }\n}\n\nclass Child extends Parent {\n    public void show(String s) {\n        System.out.println(\"Child Show with \" + s);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Child obj = new Child();\n        obj.show();\n    }\n}\n"
+ },
+ {
+  "id": "b-java-17",
+  "group": "b",
+  "lang": "java",
+  "no": 17,
+  "code": "public class Main {\n    public static int factorial(int n) {\n        if (n == 0) return 1;\n        return n * factorial(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(factorial(4));\n    }\n}\n"
+ },
+ {
+  "id": "b-java-18",
+  "group": "b",
+  "lang": "java",
+  "no": 18,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"Java\");\n        sb.reverse();\n        System.out.println(sb);\n    }\n}\n"
+ },
+ {
+  "id": "b-java-19",
+  "group": "b",
+  "lang": "java",
+  "no": 19,
+  "code": "public class Main {\n    static {\n        System.out.println(\"Static Block\");\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"Main Method\");\n    }\n}\n"
+ },
+ {
+  "id": "b-java-20",
+  "group": "b",
+  "lang": "java",
+  "no": 20,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        String s1 = new String(\"Hello\");\n        String s2 = new String(\"Hello\");\n        System.out.println(s1 == s2);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-21",
+  "group": "final",
+  "lang": "java",
+  "no": 21,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        Integer a = 127;\n        Integer b = 127;\n        System.out.println(a == b);\n\n        Integer c = 128;\n        Integer d = 128;\n        System.out.println(c == d);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-22",
+  "group": "final",
+  "lang": "java",
+  "no": 22,
+  "code": "class Main {\n    Main() {\n        System.out.println(\"Default Constructor\");\n    }\n\n    Main(int x) {\n        this();\n        System.out.println(\"Parameterized Constructor: \" + x);\n    }\n\n    public static void main(String[] args) {\n        Main obj = new Main(10);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-23",
+  "group": "final",
+  "lang": "java",
+  "no": 23,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        byte b = 50;\n        b = (byte) (b * 2);\n        System.out.println(b);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-24",
+  "group": "final",
+  "lang": "java",
+  "no": 24,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int[][] arr = new int[2][];\n        arr[0] = new int[]{1, 2, 3};\n        arr[1] = new int[]{4, 5};\n        System.out.println(arr[0][2] + arr[1][1]);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-25",
+  "group": "final",
+  "lang": "java",
+  "no": 25,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            int a = 5 / 0;\n        } catch (ArithmeticException e) {\n            System.out.println(\"Arithmetic Exception\");\n        } catch (Exception e) {\n            System.out.println(\"General Exception\");\n        }\n    }\n}\n"
+ },
+ {
+  "id": "final-java-26",
+  "group": "final",
+  "lang": "java",
+  "no": 26,
+  "code": "class Main {\n    static String s = initialize();\n\n    static String initialize() {\n        System.out.println(\"Static Method\");\n        return \"Initialized\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"Main Method\");\n        System.out.println(s);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-27",
+  "group": "final",
+  "lang": "java",
+  "no": 27,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = a++ + ++a;\n        System.out.println(a);\n        System.out.println(b);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-28",
+  "group": "final",
+  "lang": "java",
+  "no": 28,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        String str = \"Hello\";\n        str.concat(\" World\");\n        System.out.println(str);\n\n        str = str.concat(\" Java\");\n        System.out.println(str);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-29",
+  "group": "final",
+  "lang": "java",
+  "no": 29,
+  "code": "public class Main {\n    void display(int... nums) {\n        System.out.println(\"Varargs Method\");\n    }\n\n    void display(int num) {\n        System.out.println(\"Single Parameter Method\");\n    }\n\n    public static void main(String[] args) {\n        Main obj = new Main();\n        obj.display(5);\n    }\n}\n"
+ },
+ {
+  "id": "final-java-30",
+  "group": "final",
+  "lang": "java",
+  "no": 30,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"Hello\";\n        String s2 = \"Hello\";\n        String s3 = new String(\"Hello\");\n\n        System.out.println(s1 == s2);\n        System.out.println(s1 == s3);\n        System.out.println(s1.equals(s3));\n    }\n}\n"
+ },
+ {
+  "id": "final-java-31",
+  "group": "final",
+  "lang": "java",
+  "no": 31,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            int x = 10;\n            System.out.print(x + \" \");\n        }\n        // System.out.println(x); // Uncommenting this line will cause an error\n    }\n}\n"
+ },
+ {
+  "id": "final-java-32",
+  "group": "final",
+  "lang": "java",
+  "no": 32,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        String color = \"Red\";\n        switch (color) {\n            case \"Blue\":\n                System.out.println(\"Blue\");\n            case \"Red\":\n                System.out.println(\"Red\");\n            default:\n                System.out.println(\"Default\");\n        }\n    }\n}\n"
+ },
+ {
+  "id": "final-java-33",
+  "group": "final",
+  "lang": "java",
+  "no": 33,
+  "code": "int five = 5;\nint two = 2;\nint total = five + (five > 6 ? ++two : --two);\n"
+ },
+ {
+  "id": "final-java-34",
+  "group": "final",
+  "lang": "java",
+  "no": 34,
+  "code": "String og = \"CodeOlympiad2081\";\nString og2 = new String(og);\n\nSystem.out.println((og==og2) + \" \"+ (og.equals(og2)));\n"
+ },
+ {
+  "id": "final-java-35",
+  "group": "final",
+  "lang": "java",
+  "no": 35,
+  "code": "public class Code {\n    public static void main(String[] args) {\n        method(null);\n    }\n    public static void method(Object o) {\n        System.out.println(\"Object method\");\n    }\n    public static void method(String s) {\n        System.out.println(\"String method\");\n    }\n}\n"
+ },
+ {
+  "id": "final-java-36",
+  "group": "final",
+  "lang": "java",
+  "no": 36,
+  "code": "class Code {\n    String args[] = { \"1\", \"2\" };\n    public static void main(String args[]) {\n        System.out.println(args.length);\n    }\n}\n"
+ },
+ {
+  "id": "a-python-1",
+  "group": "a",
+  "lang": "python",
+  "no": 1,
+  "code": "a = True\nb = False\nprint(a and b, a or b)\n"
+ },
+ {
+  "id": "a-python-2",
+  "group": "a",
+  "lang": "python",
+  "no": 2,
+  "code": "a, b, c = True, False, True\nprint(a and b or c, not a or b)\n"
+ },
+ {
+  "id": "a-python-3",
+  "group": "a",
+  "lang": "python",
+  "no": 3,
+  "code": "items = [1, 2, 3, 4]\nprint(3 in items)\n"
+ },
+ {
+  "id": "a-python-4",
+  "group": "a",
+  "lang": "python",
+  "no": 4,
+  "code": "class Test:\n    def __init__(self, x):\n        self.x = x\n\n    def update(self, y):\n        self.x += y\n\nobj = Test(5)\nobj.update(10)\nprint(obj.x)\n"
+ },
+ {
+  "id": "a-python-5",
+  "group": "a",
+  "lang": "python",
+  "no": 5,
+  "code": "keys = ['a', 'b', 'c']\nvalues = [1, 2, 3]\nresult = {key: value for key, value in zip(keys, values)}\nprint(result)\n"
+ },
+ {
+  "id": "a-python-6",
+  "group": "a",
+  "lang": "python",
+  "no": 6,
+  "code": "d = {\"name\": \"Alice\", \"age\": 25}\nprint(d.get(\"name\"), d.get(\"gender\", \"Not Found\"))\n"
+ },
+ {
+  "id": "a-python-7",
+  "group": "a",
+  "lang": "python",
+  "no": 7,
+  "code": "data = {\"a\": 1, \"b\": 2}\ndata[\"c\"] = 3\ndata[\"a\"] += data[\"b\"]\nprint(data)\n"
+ },
+ {
+  "id": "a-python-8",
+  "group": "a",
+  "lang": "python",
+  "no": 8,
+  "code": "nums = [10, 20, 30]\nfor idx, val in enumerate(nums):\n    print(idx, val * idx)\n"
+ },
+ {
+  "id": "a-python-9",
+  "group": "a",
+  "lang": "python",
+  "no": 9,
+  "code": "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Division by zero!\")\nfinally:\n    print(\"End of try block.\")\n"
+ },
+ {
+  "id": "a-python-10",
+  "group": "a",
+  "lang": "python",
+  "no": 10,
+  "code": "def func(*args):\n    print(args[1])\n\nfunc(10, 20, 30)\n"
+ },
+ {
+  "id": "b-python-11",
+  "group": "b",
+  "lang": "python",
+  "no": 11,
+  "code": "def test(x, lst=[]):\n    lst.append(x)\n    return lst\n\nprint(test(1))\nprint(test(2, [3]))\nprint(test(4))\n"
+ },
+ {
+  "id": "b-python-12",
+  "group": "b",
+  "lang": "python",
+  "no": 12,
+  "code": "numbers = [1, 2, 3, 4]\nresult = list(map(lambda x: x ** 2, numbers))\nprint(result)\n"
+ },
+ {
+  "id": "b-python-13",
+  "group": "b",
+  "lang": "python",
+  "no": 13,
+  "code": "func = lambda x: x**2 + 2 * x + 1\nprint(func(2), func(-3))\n"
+ },
+ {
+  "id": "b-python-14",
+  "group": "b",
+  "lang": "python",
+  "no": 14,
+  "code": "nums = [x**2 for x in range(5)]\nprint(nums[1::2])\n"
+ },
+ {
+  "id": "b-python-15",
+  "group": "b",
+  "lang": "python",
+  "no": 15,
+  "code": "nums = [10, 20, 30, 40]\nprint(nums[-1], nums[-3])\nnums[1:3] = [99]\nprint(nums)\n"
+ },
+ {
+  "id": "b-python-16",
+  "group": "b",
+  "lang": "python",
+  "no": 16,
+  "code": "nums = [1, 2, 3]\nprint(nums * 2)\n"
+ },
+ {
+  "id": "b-python-17",
+  "group": "b",
+  "lang": "python",
+  "no": 17,
+  "code": "items = [(1, 'one'), (3, 'three'), (2, 'two')]\nitems.sort(key=lambda x: x[0])\nprint(items)\n"
+ },
+ {
+  "id": "b-python-18",
+  "group": "b",
+  "lang": "python",
+  "no": 18,
+  "code": "nums = [3, 1, 4, 1, 5, 9]\nnums.sort(key=lambda x: x % 3)\nprint(nums)\n"
+ },
+ {
+  "id": "b-python-19",
+  "group": "b",
+  "lang": "python",
+  "no": 19,
+  "code": "numbers = [0, 1, 2, 3, 4, 5]\nprint(numbers[2:4])\n"
+ },
+ {
+  "id": "b-python-20",
+  "group": "b",
+  "lang": "python",
+  "no": 20,
+  "code": "numbers = [1, 2, 3, 4]\nfor i in numbers:\n    if i == 2:\n        numbers.remove(i)\nprint(numbers)\n"
+ },
+ {
+  "id": "final-python-21",
+  "group": "final",
+  "lang": "python",
+  "no": 21,
+  "code": "a = [1, 2, 3]\nb = [4, 5, 6]\nfor x, y in zip(a, b):\n    print(x + y, end=\" \")\n"
+ },
+ {
+  "id": "final-python-22",
+  "group": "final",
+  "lang": "python",
+  "no": 22,
+  "code": "a, *b, c = range(5)\nprint(a, b, c)\n"
+ },
+ {
+  "id": "final-python-23",
+  "group": "final",
+  "lang": "python",
+  "no": 23,
+  "code": "tup = (1, 2, 3)\ntry:\n    tup[1] = 10\nexcept TypeError as e:\n    print(e)\n"
+ },
+ {
+  "id": "final-python-24",
+  "group": "final",
+  "lang": "python",
+  "no": 24,
+  "code": "r = range(5)\nprint(list(r[1:4]))\n"
+ },
+ {
+  "id": "final-python-25",
+  "group": "final",
+  "lang": "python",
+  "no": 25,
+  "code": "s = \"abcdef\"\nprint(s[::2] + s[::-1])\n"
+ },
+ {
+  "id": "final-python-26",
+  "group": "final",
+  "lang": "python",
+  "no": 26,
+  "code": "s = \"ha\"\nprint(s * 3)\n"
+ },
+ {
+  "id": "final-python-27",
+  "group": "final",
+  "lang": "python",
+  "no": 27,
+  "code": "string = \"Python\"\nprint(string[-2])\n"
+ },
+ {
+  "id": "final-python-28",
+  "group": "final",
+  "lang": "python",
+  "no": 28,
+  "code": "name = \"Alice\"\nage = 25\nprint(f\"{name} will be {age + 5} years old in 5 years.\")\n"
+ },
+ {
+  "id": "final-python-29",
+  "group": "final",
+  "lang": "python",
+  "no": 29,
+  "code": "words = ['Hello', 'World']\nresult = ' '.join(words)\nprint(result)\n"
+ },
+ {
+  "id": "final-python-30",
+  "group": "final",
+  "lang": "python",
+  "no": 30,
+  "code": "set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nprint(set1 & set2)\n"
+ },
+ {
+  "id": "final-python-31",
+  "group": "final",
+  "lang": "python",
+  "no": 31,
+  "code": "set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nprint(set1 & set2, set1 | set2)\n"
+ },
+ {
+  "id": "final-python-32",
+  "group": "final",
+  "lang": "python",
+  "no": 32,
+  "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))\n"
+ },
+ {
+  "id": "final-python-33",
+  "group": "final",
+  "lang": "python",
+  "no": 33,
+  "code": "def recur(n):\n    if n <= 1:\n        return 1\n    return n * recur(n - 2)\n\nprint(recur(5))\n"
+ },
+ {
+  "id": "final-python-34",
+  "group": "final",
+  "lang": "python",
+  "no": 34,
+  "code": "for i in range(1, 4):\n    for j in range(i):\n        print(i + j, end=\" \")\n    print()\n"
+ },
+ {
+  "id": "final-python-35",
+  "group": "final",
+  "lang": "python",
+  "no": 35,
+  "code": "def outer():\n    def inner():\n        return \"Inner\"\n    return inner()\n\nprint(outer())\n"
+ },
+ {
+  "id": "final-python-36",
+  "group": "final",
+  "lang": "python",
+  "no": 36,
+  "code": "nested = {\"a\": {\"b\": {\"c\": 42}}}\nprint(nested[\"a\"][\"b\"][\"c\"])\nnested[\"a\"][\"b\"][\"d\"] = 100\nprint(nested)\n"
+ },
+ {
+  "id": "a-javascript-1",
+  "group": "a",
+  "lang": "javascript",
+  "no": 1,
+  "code": "let [x, y = 10] = [5];\nconsole.log(x, y);\n"
+ },
+ {
+  "id": "a-javascript-2",
+  "group": "a",
+  "lang": "javascript",
+  "no": 2,
+  "code": "let arr = [1, 2, 3, 4];\narr.splice(1, 2);\nconsole.log(arr);\n"
+ },
+ {
+  "id": "a-javascript-3",
+  "group": "a",
+  "lang": "javascript",
+  "no": 3,
+  "code": "let arr = [5, 12, 8, 130, 44];\nlet found = arr.find((x) => x > 10);\nconsole.log(found);\n"
+ },
+ {
+  "id": "a-javascript-4",
+  "group": "a",
+  "lang": "javascript",
+  "no": 4,
+  "code": "let obj = {\n  x: 10,\n  getX: () => this.x,\n};\nconsole.log(obj.getX());\n"
+ },
+ {
+  "id": "a-javascript-5",
+  "group": "a",
+  "lang": "javascript",
+  "no": 5,
+  "code": "console.log(\"Start\");\nsetTimeout(() => console.log(\"Middle\"), 0);\nconsole.log(\"End\");\n"
+ },
+ {
+  "id": "a-javascript-6",
+  "group": "a",
+  "lang": "javascript",
+  "no": 6,
+  "code": "Promise.resolve(10)\n  .then((x) => x + 1)\n  .then((x) => console.log(x));\n"
+ },
+ {
+  "id": "a-javascript-7",
+  "group": "a",
+  "lang": "javascript",
+  "no": 7,
+  "code": "function multiply(a, b = 2) {\n  return a * b;\n}\nconsole.log(multiply(5));\nconsole.log(multiply(5, 3));\n"
+ },
+ {
+  "id": "a-javascript-8",
+  "group": "a",
+  "lang": "javascript",
+  "no": 8,
+  "code": "console.log(\"Start\");\nsetTimeout(() => console.log(\"Timeout\"), 0);\nPromise.resolve().then(() => console.log(\"Promise\"));\nconsole.log(\"End\");\n"
+ },
+ {
+  "id": "a-javascript-9",
+  "group": "a",
+  "lang": "javascript",
+  "no": 9,
+  "code": "let x = 10;\nfunction test() {\n  let x = 20;\n  console.log(x);\n}\ntest();\nconsole.log(x);\n"
+ },
+ {
+  "id": "a-javascript-10",
+  "group": "a",
+  "lang": "javascript",
+  "no": 10,
+  "code": "(function (x) {\n  console.log(x * x);\n})(4);\n"
+ },
+ {
+  "id": "b-javascript-11",
+  "group": "b",
+  "lang": "javascript",
+  "no": 11,
+  "code": "console.log(false || true && false);\nconsole.log(!false && (true || false));\n"
+ },
+ {
+  "id": "b-javascript-12",
+  "group": "b",
+  "lang": "javascript",
+  "no": 12,
+  "code": "let map = new Map();\nmap.set(\"a\", 1);\nmap.set(\"b\", 2);\nconsole.log(map.has(\"a\"), map.size);\n"
+ },
+ {
+  "id": "b-javascript-13",
+  "group": "b",
+  "lang": "javascript",
+  "no": 13,
+  "code": "let a = null ?? \"Fallback\";\nlet b = 0 ?? \"Fallback\";\nconsole.log(a, b);\n"
+ },
+ {
+  "id": "b-javascript-14",
+  "group": "b",
+  "lang": "javascript",
+  "no": 14,
+  "code": "let obj1 = { a: 1, b: 2 };\nlet obj2 = { ...obj1, b: 3 };\nconsole.log(obj2);\n"
+ },
+ {
+  "id": "b-javascript-15",
+  "group": "b",
+  "lang": "javascript",
+  "no": 15,
+  "code": "let obj = { a: 1, b: 2, c: 3 };\nlet { a, c } = obj;\nconsole.log(a, c);\n"
+ },
+ {
+  "id": "b-javascript-16",
+  "group": "b",
+  "lang": "javascript",
+  "no": 16,
+  "code": "let obj1 = { name: \"John\" };\nlet obj2 = obj1;\nobj2.name = \"Doe\";\nconsole.log(obj1.name);\n"
+ },
+ {
+  "id": "b-javascript-17",
+  "group": "b",
+  "lang": "javascript",
+  "no": 17,
+  "code": "let promise = new Promise((resolve, reject) => {\n  resolve(\"Success!\");\n});\npromise.then((res) => console.log(res));\nconsole.log(\"End\");\n"
+ },
+ {
+  "id": "b-javascript-18",
+  "group": "b",
+  "lang": "javascript",
+  "no": 18,
+  "code": "function sum(...args) {\n    return args.reduce((a, b) => a + b, 0);\n  }\n  console.log(sum(1, 2, 3, 4));\n"
+ },
+ {
+  "id": "b-javascript-19",
+  "group": "b",
+  "lang": "javascript",
+  "no": 19,
+  "code": "let arr1 = [1, 2];\nlet arr2 = [3, 4];\nlet arr3 = [...arr1, ...arr2];\nconsole.log(arr3);\n"
+ },
+ {
+  "id": "b-javascript-20",
+  "group": "b",
+  "lang": "javascript",
+  "no": 20,
+  "code": "console.log(1 == \"1\");\nconsole.log(1 === \"1\");\n"
+ },
+ {
+  "id": "final-javascript-21",
+  "group": "final",
+  "lang": "javascript",
+  "no": 21,
+  "code": "const sum1 = (a, b) => a + b;\nconst sum2 = (a, b) => {\n  a + b;\n};\nconsole.log(sum1(5, 5));\nconsole.log(sum2(5, 5));\n"
+ },
+ {
+  "id": "final-javascript-22",
+  "group": "final",
+  "lang": "javascript",
+  "no": 22,
+  "code": "const arr = [10, 20, 30];\nfor (let index in arr) {\n  console.log(index);\n}\nfor (let value of arr) {\n  console.log(value);\n}\n"
+ },
+ {
+  "id": "final-javascript-23",
+  "group": "final",
+  "lang": "javascript",
+  "no": 23,
+  "code": "let a = 0 || \"default\";\nlet b = \"\" || \"fallback\";\nconsole.log(a, b);\n"
+ },
+ {
+  "id": "final-javascript-24",
+  "group": "final",
+  "lang": "javascript",
+  "no": 24,
+  "code": "const obj = { a: 10 };\nconst ref = obj;\nref.a = 20;\nconsole.log(obj.a);\n"
+ },
+ {
+  "id": "final-javascript-25",
+  "group": "final",
+  "lang": "javascript",
+  "no": 25,
+  "code": "let x = NaN;\nconsole.log(x === x);\n"
+ },
+ {
+  "id": "final-javascript-26",
+  "group": "final",
+  "lang": "javascript",
+  "no": 26,
+  "code": "setTimeout(() => {\n  console.log(\"First\");\n  setTimeout(() => {\n    console.log(\"Second\");\n  }, 1000);\n}, 500);\n"
+ },
+ {
+  "id": "final-javascript-27",
+  "group": "final",
+  "lang": "javascript",
+  "no": 27,
+  "code": "console.log(null || undefined);\nconsole.log(null && undefined);\n"
+ },
+ {
+  "id": "final-javascript-28",
+  "group": "final",
+  "lang": "javascript",
+  "no": 28,
+  "code": "const obj = { a: 1, b: { c: 2, d: 3 } };\nconst {\n  b: { c, d },\n} = obj;\nconsole.log(c, d);\n"
+ },
+ {
+  "id": "final-javascript-29",
+  "group": "final",
+  "lang": "javascript",
+  "no": 29,
+  "code": "const p = new Promise((resolve, reject) => {\n  resolve(\"Success\");\n  reject(\"Error\");\n});\n\np.then((message) => console.log(message)).catch((error) => console.log(error));\n"
+ },
+ {
+  "id": "final-javascript-30",
+  "group": "final",
+  "lang": "javascript",
+  "no": 30,
+  "code": "function combine(...args) {\n  return [...args, 4, 5];\n}\n\nconsole.log(combine(1, 2, 3));\n"
+ },
+ {
+  "id": "final-javascript-31",
+  "group": "final",
+  "lang": "javascript",
+  "no": 31,
+  "code": "const obj = {\n  a: 10,\n  b: () => console.log(this.a),\n};\n\nobj.b();\n"
+ },
+ {
+  "id": "final-javascript-32",
+  "group": "final",
+  "lang": "javascript",
+  "no": 32,
+  "code": "let x;\nconsole.log(typeof x);\n"
+ },
+ {
+  "id": "final-javascript-33",
+  "group": "final",
+  "lang": "javascript",
+  "no": 33,
+  "code": "function greet() {\n  return \"Hello\";\n}\nconsole.log(typeof greet);\nconsole.log(typeof greet());\n"
+ },
+ {
+  "id": "final-javascript-34",
+  "group": "final",
+  "lang": "javascript",
+  "no": 34,
+  "code": "let user = {\n  profile: {\n    name: \"Alice\",\n  },\n};\n\nconsole.log(user.profile?.age);\nconsole.log(user.contact?.email);\n"
+ },
+ {
+  "id": "final-javascript-35",
+  "group": "final",
+  "lang": "javascript",
+  "no": 35,
+  "code": "let str = \"hello\";\nconsole.log(str[0].toUpperCase() + str.slice(1));\n"
+ },
+ {
+  "id": "final-javascript-36",
+  "group": "final",
+  "lang": "javascript",
+  "no": 36,
+  "code": "\"use strict\";\nx = 10;\nconsole.log(x);\n"
+ }
+]

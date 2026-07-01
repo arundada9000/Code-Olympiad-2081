@@ -1,0 +1,610 @@
+[
+ {
+  "group": "a",
+  "no": 1,
+  "title": "Print Message",
+  "text": "Print the following message in the console: \"Code Olympiad 2081\\n\".",
+  "examples": [
+   {
+    "input": "None",
+    "output": "\"Code Olympiad 2081\\n\""
+   }
+  ],
+  "constraints": []
+ },
+ {
+  "group": "a",
+  "no": 2,
+  "title": "Armstrong Number",
+  "text": "Test if a given number is an Armstrong number. A number is an Armstrong number if the sum of its digits raised to the power of the number of digits equals the number itself.",
+  "examples": [
+   {
+    "input": "Number = 153",
+    "output": "True"
+   },
+   {
+    "input": "Number = 123",
+    "output": "False"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^6"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 3,
+  "title": "Swap Two Chars",
+  "text": "Write a program to swap two character variables without using a third variable.",
+  "examples": [
+   {
+    "input": "Char1 = 'A', Char2 = 'B'",
+    "output": "Char1 = 'B', Char2 = 'A'"
+   }
+  ],
+  "constraints": []
+ },
+ {
+  "group": "a",
+  "no": 4,
+  "title": "Find Missing Number",
+  "text": "You are given an array containing n-1 integers where each integer is in the range 1 to n. Find the missing number.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 4, 5], n = 5",
+    "output": "3"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 5,
+  "title": "Rearrange Array with Max-Min Elements",
+  "text": "Rearrange an array such that the maximum element is followed by the minimum element, then the second maximum, and so on.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 4, 5]",
+    "output": "[5, 1, 4, 2, 3]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 6,
+  "title": "Array Rotation by K",
+  "text": "Given an array of size N, rotate the array to the right by K positions.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 4, 5], K = 2",
+    "output": "[4, 5, 1, 2, 3]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 7,
+  "title": "Check if Array is Sorted",
+  "text": "Write a program to check if a given array is sorted in non-decreasing order.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 4]",
+    "output": "True"
+   },
+   {
+    "input": "Array = [1, 3, 2, 4]",
+    "output": "False"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 8,
+  "title": "Print Factors",
+  "text": "Write a program to print all factors of a given number.",
+  "examples": [
+   {
+    "input": "Number = 12",
+    "output": "1, 2, 3, 4, 6, 12"
+   },
+   {
+    "input": "Number = 7",
+    "output": "1, 7"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^5"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 9,
+  "title": "Sort Array of 0s, 1s, and 2s",
+  "text": "Sort an array containing only 0s, 1s, and 2s without using a sorting algorithm.",
+  "examples": [
+   {
+    "input": "Array = [0, 1, 2, 1, 0, 2, 1]",
+    "output": "[0, 0, 1, 1, 1, 2, 2]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "a",
+  "no": 10,
+  "title": "Move Zeroes to the End",
+  "text": "Write a program to move all zeroes in an array to the end while maintaining the relative order of non-zero elements.",
+  "examples": [
+   {
+    "input": "Array = [1, 0, 2, 0, 3]",
+    "output": "[1, 2, 3, 0, 0]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 1,
+  "title": "Sum of N Natural Numbers",
+  "text": "Write a program to calculate the sum of the first N natural numbers.",
+  "examples": [
+   {
+    "input": "N = 5",
+    "output": "15"
+   },
+   {
+    "input": "N = 10",
+    "output": "55"
+   }
+  ],
+  "constraints": [
+   "1 <= N <= 10^5"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 2,
+  "title": "Numbers with Conditions",
+  "text": "Write a program that prints numbers from 1 to N. Print 'Code' if the number is divisible by 3, 'Olympiad' if divisible by 5, 'CodeOlympiad' if divisible by both, and the number otherwise.",
+  "examples": [
+   {
+    "input": "N = 10",
+    "output": "1 2 Code 4 Olympiad Code 7 8 Code Olympiad"
+   }
+  ],
+  "constraints": [
+   "1 <= N <= 10^3"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 3,
+  "title": "Print Every Other Element",
+  "text": "Write an algorithm to print every other element of an array starting from the first element.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 4, 5]",
+    "output": "1, 3, 5"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 4,
+  "title": "Reverse Digits",
+  "text": "Given an integer X, reverse its digits without converting it into a string.",
+  "examples": [
+   {
+    "input": "X = 12345",
+    "output": "54321"
+   },
+   {
+    "input": "X = 100",
+    "output": "1"
+   }
+  ],
+  "constraints": [
+   "X <= 10^9"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 5,
+  "title": "Repeatedly Sum Digits",
+  "text": "Given a number, repeatedly sum its digits until the result is a single digit.",
+  "examples": [
+   {
+    "input": "Number = 9875",
+    "output": "2"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^9"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 6,
+  "title": "Replace Vowels",
+  "text": "Write a program to replace all vowels in a given string with a specified character.",
+  "examples": [
+   {
+    "input": "String = 'hello', Char = '*'",
+    "output": "'h*ll*'"
+   },
+   {
+    "input": "String = 'world', Char = '#'",
+    "output": "'w#rld'"
+   }
+  ],
+  "constraints": [
+   "1 <= String.length <= 10^5"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 7,
+  "title": "Power of Two",
+  "text": "Write a program to check whether a given number N is a power of two. A number is a power of two if it can be written as 2^k for some integer k.",
+  "examples": [
+   {
+    "input": "Number = 16",
+    "output": "True"
+   },
+   {
+    "input": "Number = 18",
+    "output": "False"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^9"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 8,
+  "title": "Count Positive, Negative, and Zeros",
+  "text": "Write a program to count the number of positive, negative, and zero elements in an array.",
+  "examples": [
+   {
+    "input": "Array = [1, -2, 0, 3, -4, 0]",
+    "output": "Positive = 2, Negative = 2, Zeros = 2"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 9,
+  "title": "First Non-Repeating Character",
+  "text": "From a given string, return the first non-repeating character. If none exists, return -1.",
+  "examples": [
+   {
+    "input": "String = 'swiss'",
+    "output": "'w'"
+   },
+   {
+    "input": "String = 'aabbcc'",
+    "output": "-1"
+   }
+  ],
+  "constraints": [
+   "1 <= String.length <= 10^5"
+  ]
+ },
+ {
+  "group": "b",
+  "no": 10,
+  "title": "Find Largest Digit",
+  "text": "Write an algorithm to find the largest digit in a given number.",
+  "examples": [
+   {
+    "input": "Number = 12345",
+    "output": "5"
+   },
+   {
+    "input": "Number = 987",
+    "output": "9"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^9"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 1,
+  "title": "Check Leap Year",
+  "text": "Write a program to check whether a given year is a leap year.",
+  "examples": [
+   {
+    "input": "Year = 2020",
+    "output": "True"
+   },
+   {
+    "input": "Year = 2021",
+    "output": "False"
+   }
+  ],
+  "constraints": [
+   "1 <= Year <= 10^5"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 2,
+  "title": "Balanced Parentheses",
+  "text": "Write a program to check if a string containing parentheses is balanced. A string is balanced if the opening parentheses have corresponding closing ones in the correct order.",
+  "examples": [
+   {
+    "input": "String = '()()'",
+    "output": "True"
+   },
+   {
+    "input": "String = '(()'",
+    "output": "False"
+   }
+  ],
+  "constraints": [
+   "1 <= String.length <= 10^5"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 3,
+  "title": "Count 1s in Binary Representation",
+  "text": "Write a program to count the number of 1s in the binary representation of a given integer.",
+  "examples": [
+   {
+    "input": "Number = 5",
+    "output": "2"
+   },
+   {
+    "input": "Number = 8",
+    "output": "1"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^9"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 4,
+  "title": "Spiral Order Matrix",
+  "text": "Given a 2D matrix, return its elements in spiral order.",
+  "examples": [
+   {
+    "input": "Matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+   }
+  ],
+  "constraints": [
+   "1 <= Matrix.length <= 10^3"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 5,
+  "title": "String Compression",
+  "text": "Implement a function that compresses a string by replacing consecutive repeated characters with the character followed by the count.",
+  "examples": [
+   {
+    "input": "String = 'aaabbbccc'",
+    "output": "'a3b3c3'"
+   },
+   {
+    "input": "String = 'abcd'",
+    "output": "'abcd'"
+   }
+  ],
+  "constraints": [
+   "1 <= String.length <= 10^5"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 6,
+  "title": "Rotate Matrix 90 Degrees",
+  "text": "Given an n x n matrix, rotate it 90 degrees clockwise in place.",
+  "examples": [
+   {
+    "input": "Matrix = [[1, 2], [3, 4]]",
+    "output": "[[3, 1], [4, 2]]"
+   }
+  ],
+  "constraints": [
+   "1 <= Matrix.length <= 10^3"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 7,
+  "title": "Remove Duplicates from Sorted Array",
+  "text": "Write a function to remove duplicates from a sorted array in-place.",
+  "examples": [
+   {
+    "input": "Array = [1, 1, 2, 2, 3]",
+    "output": "[1, 2, 3]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 8,
+  "title": "Minimum Operations to Reduce to 1",
+  "text": "Given a positive integer n, find the minimum number of operations required to reduce n to 1. The allowed operations are: subtract 1, divide by 2, divide by 3.",
+  "examples": [
+   {
+    "input": "n = 10",
+    "output": "3"
+   },
+   {
+    "input": "n = 7",
+    "output": "3"
+   }
+  ],
+  "constraints": [
+   "1 <= n <= 10^9"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 9,
+  "title": "Next Greater Element",
+  "text": "Given an array, find the next greater element for each element. The next greater element for an element is the first greater element that appears to the right of it in the array.",
+  "examples": [
+   {
+    "input": "Array = [4, 5, 2, 10]",
+    "output": "[5, 10, 10, -1]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 10,
+  "title": "Majority Element",
+  "text": "Find the element that appears more than n/2 times in an array. Assume such an element always exists.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 3, 3]",
+    "output": "3"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 11,
+  "title": "Find Duplicates in Array",
+  "text": "Given an array of n integers where each integer is in the range 1 to n, some elements appear more than once. Find all duplicates in the array.",
+  "examples": [
+   {
+    "input": "Array = [4, 3, 2, 7, 8, 2, 3, 1]",
+    "output": "[2, 3]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 12,
+  "title": "Convert Roman to Integer",
+  "text": "Write a function to convert a Roman numeral string into an integer.",
+  "examples": [
+   {
+    "input": "Roman = 'III'",
+    "output": "3"
+   },
+   {
+    "input": "Roman = 'IV'",
+    "output": "4"
+   }
+  ],
+  "constraints": [
+   "1 <= Roman.length <= 15"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 13,
+  "title": "Count Occurrences",
+  "text": "Write a program to count the number of occurrences of a specific element in an array.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 2, 2], Element = 2",
+    "output": "3"
+   },
+   {
+    "input": "Array = [4, 5, 6, 7], Element = 3",
+    "output": "0"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 14,
+  "title": "Perfect Square",
+  "text": "Write a program to check if a given number is a perfect square.",
+  "examples": [
+   {
+    "input": "Number = 16",
+    "output": "True"
+   },
+   {
+    "input": "Number = 20",
+    "output": "False"
+   }
+  ],
+  "constraints": [
+   "1 <= Number <= 10^9"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 15,
+  "title": "Maximum Sub-array Sum",
+  "text": "For a given array, find out the maximum sum a sub-array can have.",
+  "examples": [
+   {
+    "input": "Array = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+    "output": "6"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^5"
+  ]
+ },
+ {
+  "group": "final",
+  "no": 16,
+  "title": "Contiguous Sub-array with Target Sum",
+  "text": "Given an array of non-negative integers, find a contiguous sub-array that sums to a given target S.",
+  "examples": [
+   {
+    "input": "Array = [1, 2, 3, 7, 5], Target = 12",
+    "output": "[5, 7]"
+   },
+   {
+    "input": "Array = [1, 2, 3], Target = 6",
+    "output": "[1, 2, 3]"
+   }
+  ],
+  "constraints": [
+   "1 <= Array.length <= 10^6"
+  ]
+ }
+]

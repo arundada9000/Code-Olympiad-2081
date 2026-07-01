@@ -1,0 +1,199 @@
+Final day questions that only ever existed as screenshots, typed out by hand.
+=== java 21
+public class Main {
+    public static void main(String[] args) {
+        Integer a = 127;
+        Integer b = 127;
+        System.out.println(a == b);
+
+        Integer c = 128;
+        Integer d = 128;
+        System.out.println(c == d);
+    }
+}
+=== java 22
+class Main {
+    Main() {
+        System.out.println("Default Constructor");
+    }
+
+    Main(int x) {
+        this();
+        System.out.println("Parameterized Constructor: " + x);
+    }
+
+    public static void main(String[] args) {
+        Main obj = new Main(10);
+    }
+}
+=== java 23
+public class Main {
+    public static void main(String[] args) {
+        byte b = 50;
+        b = (byte) (b * 2);
+        System.out.println(b);
+    }
+}
+=== java 24
+public class Main {
+    public static void main(String[] args) {
+        int[][] arr = new int[2][];
+        arr[0] = new int[]{1, 2, 3};
+        arr[1] = new int[]{4, 5};
+        System.out.println(arr[0][2] + arr[1][1]);
+    }
+}
+=== java 25
+public class Main {
+    public static void main(String[] args) {
+        try {
+            int a = 5 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        } catch (Exception e) {
+            System.out.println("General Exception");
+        }
+    }
+}
+=== java 26
+class Main {
+    static String s = initialize();
+
+    static String initialize() {
+        System.out.println("Static Method");
+        return "Initialized";
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Main Method");
+        System.out.println(s);
+    }
+}
+=== java 27
+public class Main {
+    public static void main(String[] args) {
+        int a = 5;
+        int b = a++ + ++a;
+        System.out.println(a);
+        System.out.println(b);
+    }
+}
+=== java 28
+public class Main {
+    public static void main(String[] args) {
+        String str = "Hello";
+        str.concat(" World");
+        System.out.println(str);
+
+        str = str.concat(" Java");
+        System.out.println(str);
+    }
+}
+=== java 29
+public class Main {
+    void display(int... nums) {
+        System.out.println("Varargs Method");
+    }
+
+    void display(int num) {
+        System.out.println("Single Parameter Method");
+    }
+
+    public static void main(String[] args) {
+        Main obj = new Main();
+        obj.display(5);
+    }
+}
+=== java 30
+public class Main {
+    public static void main(String[] args) {
+        String s1 = "Hello";
+        String s2 = "Hello";
+        String s3 = new String("Hello");
+
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+        System.out.println(s1.equals(s3));
+    }
+}
+=== javascript 21
+const sum1 = (a, b) => a + b;
+const sum2 = (a, b) => {
+  a + b;
+};
+console.log(sum1(5, 5));
+console.log(sum2(5, 5));
+=== javascript 22
+const arr = [10, 20, 30];
+for (let index in arr) {
+  console.log(index);
+}
+for (let value of arr) {
+  console.log(value);
+}
+=== javascript 23
+let a = 0 || "default";
+let b = "" || "fallback";
+console.log(a, b);
+=== javascript 24
+const obj = { a: 10 };
+const ref = obj;
+ref.a = 20;
+console.log(obj.a);
+=== javascript 25
+let x = NaN;
+console.log(x === x);
+=== javascript 26
+setTimeout(() => {
+  console.log("First");
+  setTimeout(() => {
+    console.log("Second");
+  }, 1000);
+}, 500);
+=== javascript 27
+console.log(null || undefined);
+console.log(null && undefined);
+=== javascript 28
+const obj = { a: 1, b: { c: 2, d: 3 } };
+const {
+  b: { c, d },
+} = obj;
+console.log(c, d);
+=== javascript 29
+const p = new Promise((resolve, reject) => {
+  resolve("Success");
+  reject("Error");
+});
+
+p.then((message) => console.log(message)).catch((error) => console.log(error));
+=== javascript 30
+function combine(...args) {
+  return [...args, 4, 5];
+}
+
+console.log(combine(1, 2, 3));
+=== javascript 31
+const obj = {
+  a: 10,
+  b: () => console.log(this.a),
+};
+
+obj.b();
+=== javascript 32
+let x;
+console.log(typeof x);
+=== javascript 33
+function greet() {
+  return "Hello";
+}
+console.log(typeof greet);
+console.log(typeof greet());
+=== javascript 34
+let user = {
+  profile: {
+    name: "Alice",
+  },
+};
+
+console.log(user.profile?.age);
+console.log(user.contact?.email);

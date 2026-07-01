@@ -1,0 +1,128 @@
+[
+ {
+  "group": "a",
+  "no": 1,
+  "title": "DeQueue",
+  "text": "Write an <strong>Algorithm</strong> to <strong>Delete</strong> an element from Queue (Dequeue)."
+ },
+ {
+  "group": "a",
+  "no": 2,
+  "title": "Mathematical Induction",
+  "text": "Prove by mathematical induction that : <br> <strong>1 + 3 + 5 + ... + (2n-1) = n<sup>2</sup> </strong> ."
+ },
+ {
+  "group": "a",
+  "no": 3,
+  "title": "Pigeonhole Principle",
+  "text": "How many numbers must be selected from the {1,3,5,7,9,11,13,15} to generate that at least one pair of these numbers add upto 16 ? Solve using pigeonhole principle."
+ },
+ {
+  "group": "a",
+  "no": 4,
+  "title": "Binary Search",
+  "text": "Write down <strong>Algorithm</strong> for Binary Search."
+ },
+ {
+  "group": "a",
+  "no": 5,
+  "title": "Insertion Sort",
+  "text": "Trace the following element using Insertion Sort . <br> <strong>A = {4,3,1,10,2,16,8} </strong>"
+ },
+ {
+  "group": "a",
+  "no": 6,
+  "title": "Probability",
+  "text": "In a lottery there are 10 prizes and 25 blanks. A lottery is drawn at random. What is the probability of getting a prize?"
+ },
+ {
+  "group": "a",
+  "no": 7,
+  "title": "Cartesian Product",
+  "text": "Let A = {1,2} , B = {3,4,5} . Construct <strong>A x B </strong> and <strong>B x A</strong>."
+ },
+ {
+  "group": "a",
+  "no": 8,
+  "title": "Adjacency Matrix",
+  "text": "Find the <strong>adjacency matrix</strong> to represent the directed graph shown in figure where vertices are ordered as V1 = X , V2 = Y , V3 = Z and V4 = W ."
+ },
+ {
+  "group": "b",
+  "no": 1,
+  "title": "Stack",
+  "text": "Write an <strong>Algorithm</strong> for <strong>Push</strong> operation in Stack."
+ },
+ {
+  "group": "b",
+  "no": 2,
+  "title": "Recurrence Relation",
+  "text": "Solve the recurrence relation : <br> <strong> a<sub>n</sub> = a<sub>n-1</sub> + 2</strong> subject to initial condition a<sub>1</sub> = 3."
+ },
+ {
+  "group": "b",
+  "no": 3,
+  "title": "Pascal's Triangle",
+  "text": "Write down the expansion of <strong>(1+y)<sup>6</sup> </strong> using <strong>Pascal's Triangle</strong> theorem."
+ },
+ {
+  "group": "b",
+  "no": 4,
+  "title": "Krushkal's Algorithm",
+  "text": "Write down the steps for <strong>Krushkal's Algorithm</strong>."
+ },
+ {
+  "group": "b",
+  "no": 5,
+  "title": "Binary Search Tree",
+  "text": "Construct Binary Search Tree (BST) from following data : <br> <strong>25, 19, 21, 12, 18, 11, 9, 30 </strong>"
+ },
+ {
+  "group": "b",
+  "no": 6,
+  "title": "Set",
+  "text": "Consider the set <strong>{a, b, c, d}</strong>.In how many ways can we select two of these letters (repetition is not allowed) <br> i) Order Matters <br> ii) Order Doesn't Matter"
+ },
+ {
+  "group": "b",
+  "no": 7,
+  "title": "GCD",
+  "text": "Find the <strong>GCD</strong> of <strong>20</strong> and <strong>28</strong> using <strong>Euclidean</strong> algorithm."
+ },
+ {
+  "group": "b",
+  "no": 8,
+  "title": "Dijkstra's Algorithm",
+  "text": "Use <strong>Dijkstra's Algorithm</strong> to find the length of the shortest path between the vertices a and z in the weighted graph displayed below ."
+ },
+ {
+  "group": "final",
+  "no": 1,
+  "title": "Quick Sort",
+  "text": "Trace sorting of given array using Quick Sort. <br> <strong>A[] = {5,3,2,6,4,1,3,7}</strong>"
+ },
+ {
+  "group": "final",
+  "no": 2,
+  "title": "Binary Search",
+  "text": "Write an Algorithm for Binary Search."
+ },
+ {
+  "group": "final",
+  "no": 3,
+  "title": "Merge Sort",
+  "text": "Write the Pseudo Code of Merge Sort."
+ },
+ {
+  "group": "final",
+  "no": 4,
+  "title": "Linked List",
+  "text": "Write down the Pseudo Code of implementation of linked list as Stack. (Push & Pop Operation)"
+ },
+ {
+  "group": "final",
+  "no": 5,
+  "title": "Coefficient of Expansion",
+  "text": "Find the coefficient of x<sup>4</sup>y<sup>3</sup> in the expansion of <br> (2x + 3y)<sup>7</sup>"
+ }
+]
