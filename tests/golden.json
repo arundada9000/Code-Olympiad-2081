@@ -1,0 +1,346 @@
+{
+ "Complete questions and answers/Core Programming all codes in c/Counting-setbits.c": {
+  "hash": "0750735afc25",
+  "out": "Enter an integer: Number of 1s in binary representation of 153: 4"
+ },
+ "Complete questions and answers/Core Programming all codes in c/alternative-array-rearranging.c": {
+  "hash": "7a9a9f459302",
+  "out": "Rearranged array: 9 1 8 2 7 3 6 4 5"
+ },
+ "Complete questions and answers/Core Programming all codes in c/armstrong.c": {
+  "hash": "fe6cdf0a5590",
+  "out": "Enter a number: True"
+ },
+ "Complete questions and answers/Core Programming all codes in c/balanced-paranthesis.c": {
+  "hash": "c03c853df3f3",
+  "out": "Enter a string of parentheses: Parenthesis = (()()), Length = 6\n\nBalanced"
+ },
+ "Complete questions and answers/Core Programming all codes in c/binary-search.c": {
+  "hash": "ad1d4bf11702",
+  "out": "Enter the target element: Element 153 not found in the array."
+ },
+ "Complete questions and answers/Core Programming all codes in c/check-array-sorted.c": {
+  "hash": "c6be8e25cd53",
+  "out": "Array is sorted"
+ },
+ "Complete questions and answers/Core Programming all codes in c/check-leap-year.c": {
+  "hash": "a5cc1847c07f",
+  "out": "Enter a year: 153 is not a leap year."
+ },
+ "Complete questions and answers/Core Programming all codes in c/climbing-stairs.c": {
+  "hash": "9e4866c1e008",
+  "out": "Enter the number of steps: Number of ways to reach the top: 1766693207"
+ },
+ "Complete questions and answers/Core Programming all codes in c/count-digits.c": {
+  "hash": "b97c96bb8788",
+  "out": "Enter a number: Number of digits: 3"
+ },
+ "Complete questions and answers/Core Programming all codes in c/count-occurence.c": {
+  "hash": "ede6d800be1b",
+  "out": "The element 1 occurs 10 times in the array."
+ },
+ "Complete questions and answers/Core Programming all codes in c/duplicates.c": {
+  "hash": "8bcc04c86772",
+  "out": "Duplicate elements: 5 2 3 1"
+ },
+ "Complete questions and answers/Core Programming all codes in c/fizzbuzz.c": {
+  "hash": "a07f1917aed7",
+  "out": "Enter the value of N: 1\n2\nCode\n4\nOlympiad\nCode\n7\n8\nCode\nOlympiad\n11\nCode\n13\n14\nCodeOlympiad\n16\n17\nCode\n19\nOlympiad\nCode\n22\n23\nCode\nOlympiad\n26\nCode\n28\n29\nCodeOlympiad\n31\n32\nCode\n34\nOlympiad\nCode\n37\n38\nCode\nOlympiad\n41\nCode\n43\n44\nCodeOlympiad\n46\n47\nCode\n49\nOlympiad\nCode\n52\n53\nCode\nOlympiad\n56\nCode\n58\n59\nCodeOlympiad\n61\n62\nCode\n64\nOlympiad\nCode\n67\n68\nCode\nOlympiad\n71\nCode\n73\n74\nCodeOlympiad\n76\n77\nCode\n79\nOlympiad\nCode\n82\n83\nCode\nOlympiad\n86\nCode\n88\n89\nCodeOlympiad\n91\n92\nCode\n94\nOlympiad\nCode\n97\n98\nCode\nOlympiad\n101\nCode\n103\n104\nCodeOlympiad\n106\n107\nCode\n109\nOlympiad\nCode\n112\n113\nCode\nOlympiad\n116\nCode\n118\n119\nCodeOlympiad\n121\n122\nCode\n124\nOlympiad\nCode\n127\n128\nCode\nOlympiad\n131\nCode\n133\n134\nCodeOlympiad\n136\n137\nCode\n139\nOlympiad\nCode\n142\n143\nCode\nOlympiad\n146\nCode\n148\n149\nCodeOlympiad\n151\n152\nCode"
+ },
+ "Complete questions and answers/Core Programming all codes in c/largest-digit.c": {
+  "hash": "8a3476e51b7d",
+  "out": "Enter a number: Largest digit is 5"
+ },
+ "Complete questions and answers/Core Programming all codes in c/majority-element.c": {
+  "hash": "851f9cdb10c5",
+  "out": "Majority Element: 1"
+ },
+ "Complete questions and answers/Core Programming all codes in c/maximum-subarray-sum.c": {
+  "hash": "1539bd6b0cbf",
+  "out": "Maximum subarray sum is 5"
+ },
+ "Complete questions and answers/Core Programming all codes in c/missing-number.c": {
+  "hash": "367b090a1937",
+  "out": "Enter n : Enter number 1: Enter number 2: Enter number 3: Enter number 4:\n3 is the missing number."
+ },
+ "Complete questions and answers/Core Programming all codes in c/move-zero-to-end.c": {
+  "hash": "ba7da3cdfad1",
+  "out": "Original Array: 5 0 1 0 3 12\nModified Array: 5 1 3 12 0 0"
+ },
+ "Complete questions and answers/Core Programming all codes in c/next-greate-element.c": {
+  "hash": "149502f53de3",
+  "out": "3 -> 5\n5 -> 6\n2 -> 6\n6 -> 9\n9 -> -1"
+ },
+ "Complete questions and answers/Core Programming all codes in c/non-repeating.c": {
+  "hash": "bd6e83a83aa2",
+  "out": "Enter a string: The first non-repeating character is: w"
+ },
+ "Complete questions and answers/Core Programming all codes in c/perfect-square.c": {
+  "hash": "50fe413395e2",
+  "out": "Enter a number: 153 is not a perfect square."
+ },
+ "Complete questions and answers/Core Programming all codes in c/power-of-two.c": {
+  "hash": "f92487257a24",
+  "out": "Enter a number: 153 is not a power of two."
+ },
+ "Complete questions and answers/Core Programming all codes in c/print-alternating-elements.c": {
+  "hash": "ffe2282175ed",
+  "out": "1 3 5 7 9"
+ },
+ "Complete questions and answers/Core Programming all codes in c/print-factors.c": {
+  "hash": "e1229ccf957d",
+  "out": "Enter a number: Factors of 153 are: 1 153 3 51 9 17"
+ },
+ "Complete questions and answers/Core Programming all codes in c/reduce-to-1.c": {
+  "hash": "953d7aca0ade",
+  "out": "Enter a positive integer n: Minimum number of operations to reduce 153 to 1: 7"
+ },
+ "Complete questions and answers/Core Programming all codes in c/remove-duplicates.c": {
+  "hash": "a9811bbc12f2",
+  "out": "Array after removing duplicates: 1 2 3 4\nNew length: 4"
+ },
+ "Complete questions and answers/Core Programming all codes in c/replace-vowels.c": {
+  "hash": "ab673e3af8e6",
+  "out": "*bcd*fgh*jklmn*pqrst*vwxyz"
+ },
+ "Complete questions and answers/Core Programming all codes in c/reverse-an-integer.c": {
+  "hash": "7f554249c10a",
+  "out": "Enter an integer: Reversed Integer: 351"
+ },
+ "Complete questions and answers/Core Programming all codes in c/roman-to-integer.c": {
+  "hash": "a38dedbfb308",
+  "out": "Enter a Roman numeral: Integer value: 1994"
+ },
+ "Complete questions and answers/Core Programming all codes in c/rotating-an-array.c": {
+  "hash": "5a415d1ef357",
+  "out": "Enter the number of positions to rotate: Rotated Array: 3 4 5 1 2"
+ },
+ "Complete questions and answers/Core Programming all codes in c/rotating-matrix.c": {
+  "hash": "3e4583222e86",
+  "out": "Original Matrix:\n1 2 3\n4 5 6\n7 8 9\n\nRotated Matrix:\n7 4 1\n8 5 2\n9 6 3"
+ },
+ "Complete questions and answers/Core Programming all codes in c/single-digit.c": {
+  "hash": "e9ba63ee709d",
+  "out": "Enter a number: Intermediate sum: 9\nFinal single-digit sum: 9"
+ },
+ "Complete questions and answers/Core Programming all codes in c/sorting-0s-1s-2s.c": {
+  "hash": "3e7728fc4bca",
+  "out": "Sorted array: 0 0 0 1 1 1 2 2"
+ },
+ "Complete questions and answers/Core Programming all codes in c/string-compression.c": {
+  "hash": "f94b7b3d065c",
+  "out": "Enter a string: Compressed string: 115131"
+ },
+ "Complete questions and answers/Core Programming all codes in c/subarray-with-sum.c": {
+  "hash": "24cee9071e98",
+  "out": "Found subarray from 0 to 1"
+ },
+ "Complete questions and answers/Core Programming all codes in c/sum-of-array.c": {
+  "hash": "4ed771cb773a",
+  "out": "Sum of array : 55"
+ },
+ "Complete questions and answers/Core Programming all codes in c/sum-of-digits.c": {
+  "hash": "e120a9641ac9",
+  "out": "Enter a number: Sum of digits of 153: 9"
+ },
+ "Complete questions and answers/Core Programming all codes in c/sum-of-n.c": {
+  "hash": "a4af948926e7",
+  "out": "Enter a number: Sum of first 153 natural numbers is 11781"
+ },
+ "Complete questions and answers/Core Programming all codes in c/swap-two-variable.c": {
+  "hash": "887c02f7ef33",
+  "out": "Before swapping: a = A, b = B\nAfter swapping: a = B, b = A"
+ },
+ "Complete questions and answers/Core Programming all codes in c/tempCodeRunnerFile.c": {
+  "hash": "d5a2dc6c2269",
+  "out": "Enter the value of N: 1\n2\nCode\n4\nOlympiad\nCode\n7\n8\nCode\nOlympiad\n11\nCode\n13\n14\nCodeOlympiad\n16\n17\nCode\n19\nOlympiad\nCode\n22\n23\nCode\nOlympiad\n26\nCode\n28\n29\nCodeOlympiad\n31\n32\nCode\n34\nOlympiad\nCode\n37\n38\nCode\nOlympiad\n41\nCode\n43\n44\nCodeOlympiad\n46\n47\nCode\n49\nOlympiad\nCode\n52\n53\nCode\nOlympiad\n56\nCode\n58\n59\nCodeOlympiad\n61\n62\nCode\n64\nOlympiad\nCode\n67\n68\nCode\nOlympiad\n71\nCode\n73\n74\nCodeOlympiad\n76\n77\nCode\n79\nOlympiad\nCode\n82\n83\nCode\nOlympiad\n86\nCode\n88\n89\nCodeOlympiad\n91\n92\nCode\n94\nOlympiad\nCode\n97\n98\nCode\nOlympiad\n101\nCode\n103\n104\nCodeOlympiad\n106\n107\nCode\n109\nOlympiad\nCode\n112\n113\nCode\nOlympiad\n116\nCode\n118\n119\nCodeOlympiad\n121\n122\nCode\n124\nOlympiad\nCode\n127\n128\nCode\nOlympiad\n131\nCode\n133\n134\nCodeOlympiad\n136\n137\nCode\n139\nOlympiad\nCode\n142\n143\nCode\nOlympiad\n146\nCode\n148\n149\nCodeOlympiad\n151\n152\nCode"
+ },
+ "Complete questions and answers/Core Programming all codes in c/text-with-double-quotes.c": {
+  "hash": "e3c75ec2d11c",
+  "out": "\"Code Olympiad 2081\"\\n"
+ },
+ "Complete questions and answers/Core Programming all codes in c/traverse-matrix-spiral.c": {
+  "hash": "11426dfd99d2",
+  "out": "Enter the number of rows and columns: Enter the elements of the matrix:\nSpiral Order: 1 2 3 6 9 8 7 4 5"
+ },
+ "Complete questions and answers/Core Programming all codes in c/type-of-number.c": {
+  "hash": "83bb94a07a21",
+  "out": "Positive: 9\nNegative: 9\nZero: 1"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/1.c": {
+  "hash": "6530538a4679",
+  "out": "5 7"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/10.c": {
+  "hash": "75a9e8ed0257",
+  "out": "True"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/11.c": {
+  "hash": "582cf7f056e2",
+  "out": ""
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/12.c": {
+  "hash": "6561f4c4d772",
+  "out": "1"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/13.c": {
+  "hash": "ce80334a7f7d",
+  "out": "2 3"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/14.c": {
+  "hash": "f51438de17de",
+  "out": "Two Three Default"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/15.c": {
+  "hash": "9e586d31289b",
+  "out": "1 2 3"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/16.c": {
+  "hash": "36ecac6e7a8f",
+  "out": "15 25\n5 10"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/17.c": {
+  "hash": "4eaadb90f2e7",
+  "out": "0 2 4"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/18.c": {
+  "hash": "c0ffdc35ea9e",
+  "out": "Not Equal"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/19.c": {
+  "hash": "ef0ade218197",
+  "out": "1"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/2.c": {
+  "hash": "9981ad4e72e1",
+  "out": "7 8 5"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/20.c": {
+  "hash": "6dfabd120108",
+  "out": "10 10"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/21.c": {
+  "hash": "c9a102abbb8d",
+  "out": "0 1 2 3 4"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/22.c": {
+  "hash": "693e25b2e5f0",
+  "out": "20"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/23.c": {
+  "hash": "ec7cd0b2979d",
+  "out": "23"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/24.c": {
+  "hash": "adf909bde117",
+  "out": "F"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/25.c": {
+  "hash": "a858edd132b4",
+  "out": "16 8"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/26.c": {
+  "hash": "c2395f76aaf1",
+  "out": "3"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/27.c": {
+  "hash": "86c3b4a29d85",
+  "out": "30"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/28.c": {
+  "hash": "d2d7e36fde07",
+  "out": "20"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/29.c": {
+  "hash": "43016dd9e169",
+  "out": "1 2 3"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/3.c": {
+  "hash": "337073eedbc5",
+  "out": "4"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/30.c": {
+  "hash": "58f2b79f5c28",
+  "out": "6"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/31.c": {
+  "hash": "4af7ecc9e3f6",
+  "out": "10"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/32.c": {
+  "hash": "e5f5afdf2962",
+  "out": "1 2 3 4 5"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/33.c": {
+  "hash": "b2dd91c7c2d0",
+  "out": "Not Equal"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/34.c": {
+  "hash": "e8bc2d620f3a",
+  "out": "7 12"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/35.c": {
+  "hash": "5b955166c6ad",
+  "out": "30"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/36.c": {
+  "hash": "6a41d646a034",
+  "out": "1"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/37.c": {
+  "hash": "301a835c0c80",
+  "out": "12 13 21 23 31 32"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/38.c": {
+  "hash": "ce923555fe59",
+  "out": "y is greater"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/39.c": {
+  "hash": "070496ea8d07",
+  "out": "5"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/4.c": {
+  "hash": "e8f44ca80705",
+  "out": "20\n10"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/40.c": {
+  "hash": "8692b11fe686",
+  "out": "Hello"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/41.c": {
+  "hash": "280f68fbe1dc",
+  "out": "6"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/42.c": {
+  "hash": "b894133a71e5",
+  "out": "Non-Zero"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/5.c": {
+  "hash": "0a40dfa9c7d8",
+  "out": "C"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/6.c": {
+  "hash": "fec2a5f645f2",
+  "out": "1"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/7.c": {
+  "hash": "c85f55359451",
+  "out": "20"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/8.c": {
+  "hash": "d07e420fc559",
+  "out": "422"
+ },
+ "Complete questions and answers/Output predicion all language codes/Codes/c/9.c": {
+  "hash": "ad7f62948855",
+  "out": "\u0000"
+ },
+ "tests/c/input.c": {
+  "hash": "d946cc32c0e8",
+  "out": "3 158\n6765 1 0\n1.4142 1.4142 -3 3\nhELLO wORLD\n11 1 0\n16 5\n07:05\n425\n*\n***\n*****\n*******\n10\n-1 -1"
+ },
+ "tests/c/pointers.c": {
+  "hash": "c1ead4343b4e",
+  "out": "16->9->4->1->0\n9 6 5 4 3 2 1 1\n7 12\n7 10\nSita 71 99 71.00 32\n73\n0 5 6\n9 7 9\n1 2 3\n4 5 6\nMon T ue\n[a][b][c]\n42|42 |00042|+42|ff|FF|10|z|%| 3.142|2.50 |1.234568e+04|0.0001|1e+10\n4294967295 1\n2432902008176640000\n18446744073709551615\n-3 -1 -4 1024\n-56 200\n-2147483648\n0 0.1000000015 0.1000000000\n5 0 3\n12\ntwelve 4 more\n0 yes\n5 0\n3 4\nabc| hi|yo |\nD\n16 3\n77 -78"
+ }
+}
