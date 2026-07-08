@@ -1,0 +1,144 @@
+a-c-1|a++ hands over 5 and then adds one, so a is 6. ++a adds one first and hands over 7.
+a-c-2|!C doesn't say which argument is worked out first. gcc goes right to left: a++ gives 5, ++a marks a to be read last, and the left a++ gives 7. By the time ++a is read, a is 8.
+a-c-3|In C a character in single quotes is an int, so its size is 4. In C++ the same line prints 1.
+a-c-4|The x inside the braces is a separate variable. It hides the outer one until the closing brace, and the outer x was never touched.
+a-c-5|Characters are numbers. 'A' is 65, and 67 is 'C'.
+a-c-6|b++ gives the old value, 0, so the condition is false and Hello is skipped. b still went up to 1 on the way.
+a-c-7|ptr points at arr[0]. Adding 1 moves one whole int, not one byte, so it reads arr[1].
+a-c-8|The inner printf runs first and prints 42. It returns how many characters it printed, 2, and the outer one prints that straight after.
+a-c-9|"Hello" takes six places, and the sixth holds the '\0' that ends it. Printing it shows nothing, so you see an empty line.
+a-c-10|++a raises a to 6 before the comparison happens.
+b-c-11|i = 0 stores 0 and the whole expression is worth 0, which is false. The loop body never runs. == was probably intended.
+b-c-12|5 is 101 and 3 is 011. Only the last bit is 1 in both.
+b-c-13|!x is changed twice in one call, which C leaves undefined. gcc does the right side first: ++x makes 2, then x++ gives 2 and makes 3, and ++x is read last as 3.
+b-c-14|No case ends with break, so once case 2 matches, everything below it runs too.
+b-c-15|A static variable is created once and keeps its value between calls.
+b-c-16|The function gets copies. a becomes 15, then b becomes 10 + 15. The x and y in main never change.
+b-c-17|i goes up twice per round: once in the printf and once in the loop header.
+b-c-18|The arrays hold equal text but live at different addresses, and == compares the addresses. strcmp compares text.
+b-c-19|The inner i is a new variable made fresh each round, so its i++ is thrown away. The loop's own i counts to 2.
+b-c-20|x is static, so each call carries on from the last one until it reaches 5.
+final-c-21|65 + 5 is 70, the code for F.
+final-c-22|Four ints take 16 bytes. A pointer takes 8 on a 64-bit machine, no matter how big the array behind it is.
+final-c-23|The comma operator works out each part and keeps the last one.
+final-c-24|a > b is false, so the second pair of brackets decides: b > c is false too, so the answer is c.
+final-c-25|p++ moves the pointer to the next element.
+final-c-26|count is set to 0 once, not on every call.
+final-c-27|^ gives 1 where the bits differ: 101 ^ 011 = 110, which is 6.
+final-c-28|q holds the address of p, and p holds the address of x. Two stars follow both steps.
+final-c-29|n counts down to stop the recursion, while the static x counts up across all the calls.
+final-c-30|0.7 has no exact binary form. a holds the float version, and 0.7 in the code is a more precise double, so they differ slightly.
+final-c-31|!gcc works left to right here: x++ gives 5 and x becomes 6, then ++x makes it 7. 5 + 7 is 12. C itself doesn't promise this order.
+final-c-32|arr + 2 is the address of the third element.
+final-c-33|a is 0, so && already knows the answer and never looks at b++. This is called short circuit.
+final-c-34|continue skips the pairs where i equals j. Every other pair is printed.
+final-c-35|10 is neither greater than nor equal to 20, so the last branch runs.
+final-c-36|Casting to int cuts the decimals off. It never rounds.
+a-java-1|The variable's type is Animal, but the object is a Dog, and the object decides which sound() runs.
+a-java-2|Three elements are numbered 0, 1 and 2. Java checks every index and throws an exception for 3.
+a-java-3|get(1) is the second item, because lists count from 0.
+a-java-4|x > 0 is true, so || skips the right side and x++ never runs.
+a-java-5|A parent's constructor always runs before the child's.
+a-java-6|this() calls the constructor with no parameters first, then the rest of this one runs.
+a-java-7|Java fills a new int array with zeros.
+a-java-8|final stops x from being changed again. Reading it is fine.
+a-java-9|The for-each loop visits each element in order. print keeps them on one line.
+a-java-10|Both numbers are ints, so 5 / 2 is already 2 before it is stored. Turning it into a double gives 2.0, not 2.5.
+b-java-11|Child replaces show(), and the real object is a Child.
+b-java-12|An interface variable can hold any class that implements it. The Circle's own draw() runs.
+b-java-13|Static blocks run once when the class loads, from top to bottom, before main.
+b-java-14|The inner catch prints, then throws the same exception again, and the outer one catches it.
+b-java-15|null fits both versions. Java picks the more specific type, and String is more specific than Object.
+b-java-16|show(String) is an extra method with a different parameter, not a replacement. Calling show() with nothing uses the Parent's.
+b-java-17|4 × 3 × 2 × 1.
+b-java-18|reverse() changes the StringBuilder itself, so there is no need to store the result.
+b-java-19|The static block runs while the class is loading, before main starts.
+b-java-20|new always makes a separate object, and == asks if they are the same object. equals() would give true.
+final-java-21|Java keeps ready-made Integer objects for -128 to 127 and reuses them. 128 is outside that range, so c and d are two different objects.
+final-java-22|this() runs the empty constructor first. Then the second line prints with the value 10.
+final-java-23|b * 2 is an int, so it must be cast back. 100 fits in a byte, which goes up to 127.
+final-java-24|The rows have different lengths. arr[0][2] is 3 and arr[1][1] is 5.
+final-java-25|Only the first catch that fits runs. The more general one below it is skipped.
+final-java-26|s needs a value when the class loads, so initialize() runs and prints before main does.
+final-java-27|a++ gives 5 and leaves 6. ++a makes 7. Java fixes the order as left to right, so this answer is guaranteed.
+final-java-28|A String never changes. The first concat makes a new one and nobody keeps it. The second is stored back in str.
+final-java-29|An exact match beats varargs, which Java only tries when nothing else fits.
+final-java-30|Equal literals share one object. new String makes another. equals() compares the letters.
+final-java-31|x is created and destroyed on every round, always with the value 10.
+final-java-32|There is no break after "Red", so the program falls into default as well.
+final-java-33|five > 6 is false, so --two runs and gives 1. The total is 5 + 1.
+final-java-34|They are two different objects with the same letters.
+final-java-35|null fits both, and String is the more specific choice.
+final-java-36|The args in main is its own parameter and hides the field of the same name. It was started with no arguments.
+a-python-1|and needs both to be true. or needs only one.
+a-python-2|and is done before or: (True and False) or True is True. not comes before or as well: (not True) or False is False.
+a-python-3|in looks through the list for the value.
+a-python-4|The object starts at 5, and update adds 10 to the same object.
+a-python-5|zip pairs the two lists up, and the comprehension makes a key and value from each pair.
+a-python-6|get returns the second argument when the key is missing, instead of raising an error.
+a-python-7|c is added at the end. Then a becomes 1 + 2.
+a-python-8|enumerate gives the position and the value. Each line prints the value times its position.
+a-python-9|The except block handles the error, and finally runs whatever happens.
+a-python-10|*args collects everything into a tuple. Index 1 is the second one.
+b-python-11|The default list is made once and shared. The second call brings its own list, but the third uses the shared one, which still has 1 in it.
+b-python-12|map squares each number, and list collects the results.
+b-python-13|For 2: 4 + 4 + 1 = 9. For -3: 9 - 6 + 1 = 4.
+b-python-14|The squares are [0, 1, 4, 9, 16]. Starting at index 1 and stepping by 2 gives 1 and 9.
+b-python-15|Negative indexes count from the end. Then the two items at 1 and 2 are replaced by a single 99.
+b-python-16|* repeats the list. It doesn't multiply what's inside.
+b-python-17|The key picks the number out of each pair, and the list is sorted by it.
+b-python-18|Items are sorted by their remainder when divided by 3. 3 and 9 give 0, and 1, 4, 1 give 1. Equal keys keep their original order.
+b-python-19|A slice includes the start and leaves out the end.
+b-python-20|2 is removed. It looks safe here, but the loop then skips 3. Removing items while looping is a common bug.
+final-python-21|zip walks both lists together: 1+4, 2+5, 3+6.
+final-python-22|a takes the first, c takes the last, and *b collects what's left as a list.
+final-python-23|Tuples can't be changed after they are made. The error is caught and its message printed.
+final-python-24|Slicing a range gives another range, and list turns it into numbers.
+final-python-25|[::2] takes every second letter, ace. [::-1] reverses the text, fedcba.
+final-python-26|Multiplying a string repeats it.
+final-python-27|-1 is n, and -2 is the letter before it.
+final-python-28|An f-string works out whatever is in the braces.
+final-python-29|join puts the space between the words, not after the last one.
+final-python-30|& keeps what is in both sets.
+final-python-31|& keeps what is in both, and | combines them without repeats.
+final-python-32|4 × 3 × 2 × 1.
+final-python-33|It goes down by 2 each time: 5 × 3 × 1.
+final-python-34|The inner loop runs i times, and each row starts at i.
+final-python-35|outer calls inner and returns what inner gives back.
+final-python-36|The chain of keys walks down to 42. Then d is added to the innermost dictionary.
+a-javascript-1|The default is used only when nothing is given for that position. x gets 5, and y falls back to 10.
+a-javascript-2|splice(1, 2) starts at index 1 and removes two items from the array itself.
+a-javascript-3|find returns the first item that passes the test and then stops.
+a-javascript-4|An arrow function has no this of its own. It uses the one outside the object, which has no x.
+a-javascript-5|A timer's callback waits until the current code has finished, even with a delay of 0.
+a-javascript-6|Each then passes its result on to the next.
+a-javascript-7|b is 2 when it isn't given. In the second call it is 3.
+a-javascript-8|Ordinary code finishes first. Then promise callbacks run, and timers after them.
+a-javascript-9|The x inside test is a separate variable that hides the outer one.
+a-javascript-10|The function is created and called straight away with 4.
+b-javascript-11|&& is done before ||, so the first line is false || false. The second is true && true.
+b-javascript-12|has checks for a key, and size counts the pairs.
+b-javascript-13|?? falls back only for null and undefined. 0 is a real value, so it stays.
+b-javascript-14|The later b overwrites the copied one. obj1 is not changed.
+b-javascript-15|The names in braces pull out the matching properties.
+b-javascript-16|obj2 is another name for the same object, not a copy.
+b-javascript-17|then never runs at once, even when the promise is already done. End is printed first.
+b-javascript-18|...args gathers all the arguments, and reduce adds them up.
+b-javascript-19|Spreading puts the items of both arrays into a new one.
+b-javascript-20|== converts the string to a number first. === also compares the types.
+final-javascript-21|With braces, an arrow function needs the word return. Without it the result is undefined.
+final-javascript-22|for...in goes over the positions. for...of goes over the values.
+final-javascript-23||| falls back for anything falsy, and both 0 and "" are falsy.
+final-javascript-24|ref and obj are the same object.
+final-javascript-25|NaN is the only value that isn't equal to itself. Use Number.isNaN to check for it.
+final-javascript-26|The second timer is only set once the first one fires.
+final-javascript-27||| gives the last value when nothing is truthy. && stops at the first falsy one.
+final-javascript-28|The pattern goes into b and takes out c and d.
+final-javascript-29|A promise settles once. The reject after resolve is ignored.
+final-javascript-30|The rest parameter collects 1, 2 and 3, and the spread puts them in front of 4 and 5.
+final-javascript-31|Arrow functions don't get this from the object they are called on.
+final-javascript-32|A variable with no value is undefined, and typeof says so.
+final-javascript-33|Without brackets greet is the function. With brackets it is what the function returned.
+final-javascript-34|?. stops and gives undefined when something is missing, where a plain dot would throw an error.
+final-javascript-35|The first letter is made a capital and joined to everything from index 1.
+final-javascript-36|Strict mode doesn't allow a variable that was never declared, so the program stops before it can print.

@@ -1,0 +1,578 @@
+{
+ "a-c-1": {
+  "hash": "391ec93e13",
+  "out": "5 7"
+ },
+ "a-c-2": {
+  "hash": "742ce8b882",
+  "out": "7 8 5"
+ },
+ "a-c-3": {
+  "hash": "67d9bba111",
+  "out": "4"
+ },
+ "a-c-4": {
+  "hash": "8407519601",
+  "out": "20\n10"
+ },
+ "a-c-5": {
+  "hash": "b6b2cd9980",
+  "out": "C"
+ },
+ "a-c-6": {
+  "hash": "6354109c0a",
+  "out": "1"
+ },
+ "a-c-7": {
+  "hash": "c56a34f7c1",
+  "out": "20"
+ },
+ "a-c-8": {
+  "hash": "4d5f336247",
+  "out": "422"
+ },
+ "a-c-9": {
+  "hash": "7abdb42a36",
+  "out": "\u0000"
+ },
+ "a-c-10": {
+  "hash": "b978f4e201",
+  "out": "True"
+ },
+ "b-c-11": {
+  "hash": "a571f8560f",
+  "out": ""
+ },
+ "b-c-12": {
+  "hash": "082930d7e6",
+  "out": "1"
+ },
+ "b-c-13": {
+  "hash": "fdf1935ea9",
+  "out": "2 3"
+ },
+ "b-c-14": {
+  "hash": "a7dec2fd99",
+  "out": "Two Three Default"
+ },
+ "b-c-15": {
+  "hash": "5eba66111a",
+  "out": "1 2 3 "
+ },
+ "b-c-16": {
+  "hash": "142b0eda7f",
+  "out": "15 25\n5 10"
+ },
+ "b-c-17": {
+  "hash": "31f1e27235",
+  "out": "0 2 4 "
+ },
+ "b-c-18": {
+  "hash": "e1ffad392a",
+  "out": "Not Equal"
+ },
+ "b-c-19": {
+  "hash": "57f970b362",
+  "out": "10 10 "
+ },
+ "b-c-20": {
+  "hash": "3fb5aa9452",
+  "out": "0 1 2 3 4 "
+ },
+ "final-c-21": {
+  "hash": "043fe5e228",
+  "out": "F"
+ },
+ "final-c-22": {
+  "hash": "1cf5423578",
+  "out": "16 8"
+ },
+ "final-c-23": {
+  "hash": "98ad6710ba",
+  "out": "3"
+ },
+ "final-c-24": {
+  "hash": "9c2739ae61",
+  "out": "30"
+ },
+ "final-c-25": {
+  "hash": "1ba98b57c6",
+  "out": "20"
+ },
+ "final-c-26": {
+  "hash": "96678d82d1",
+  "out": "1 2 3 "
+ },
+ "final-c-27": {
+  "hash": "067d06c8e0",
+  "out": "6"
+ },
+ "final-c-28": {
+  "hash": "b9f2496099",
+  "out": "10"
+ },
+ "final-c-29": {
+  "hash": "5b077a57a7",
+  "out": "1 2 3 4 5 "
+ },
+ "final-c-30": {
+  "hash": "c7942b007f",
+  "out": "Not Equal"
+ },
+ "final-c-31": {
+  "hash": "1029a97a24",
+  "out": "7 12"
+ },
+ "final-c-32": {
+  "hash": "8c673ddf34",
+  "out": "30"
+ },
+ "final-c-33": {
+  "hash": "b4e44869db",
+  "out": "1"
+ },
+ "final-c-34": {
+  "hash": "3b3529d18d",
+  "out": "12 13 21 23 31 32 "
+ },
+ "final-c-35": {
+  "hash": "6a3678e8f0",
+  "out": "y is greater"
+ },
+ "final-c-36": {
+  "hash": "321e67790e",
+  "out": "5"
+ },
+ "a-java-1": {
+  "hash": "92ac3eb9d9",
+  "out": "Bark"
+ },
+ "a-java-2": {
+  "hash": "189df828b3",
+  "out": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3"
+ },
+ "a-java-3": {
+  "hash": "fca3d0d8f3",
+  "out": "20"
+ },
+ "a-java-4": {
+  "hash": "007ae4e550",
+  "out": "5"
+ },
+ "a-java-5": {
+  "hash": "90d91a04bb",
+  "out": "A\nB"
+ },
+ "a-java-6": {
+  "hash": "09762c1ed9",
+  "out": "Default Constructor\nParameterized Constructor with x = 10"
+ },
+ "a-java-7": {
+  "hash": "a0651e7ab9",
+  "out": "0"
+ },
+ "a-java-8": {
+  "hash": "1049172850",
+  "out": "10"
+ },
+ "a-java-9": {
+  "hash": "0a9c047fa6",
+  "out": "1 2 3 "
+ },
+ "a-java-10": {
+  "hash": "36c52af61b",
+  "out": "2.0"
+ },
+ "b-java-11": {
+  "hash": "81ead5d631",
+  "out": "Child"
+ },
+ "b-java-12": {
+  "hash": "62e99490f1",
+  "out": "Drawing Circle"
+ },
+ "b-java-13": {
+  "hash": "57c3049ce8",
+  "out": "Static Block 1\nStatic Block 2\nMain Method"
+ },
+ "b-java-14": {
+  "hash": "35116b2d47",
+  "out": "Inner Catch\nOuter Catch"
+ },
+ "b-java-15": {
+  "hash": "6be106d949",
+  "out": "String: null"
+ },
+ "b-java-16": {
+  "hash": "275408a106",
+  "out": "Parent Show"
+ },
+ "b-java-17": {
+  "hash": "eade45d1f4",
+  "out": "24"
+ },
+ "b-java-18": {
+  "hash": "bb02615782",
+  "out": "avaJ"
+ },
+ "b-java-19": {
+  "hash": "37fd971db8",
+  "out": "Static Block\nMain Method"
+ },
+ "b-java-20": {
+  "hash": "4d3ef40a60",
+  "out": "false"
+ },
+ "final-java-21": {
+  "hash": "d7fbfc491b",
+  "out": "true\nfalse"
+ },
+ "final-java-22": {
+  "hash": "a015c06bbf",
+  "out": "Default Constructor\nParameterized Constructor: 10"
+ },
+ "final-java-23": {
+  "hash": "c907ce3444",
+  "out": "100"
+ },
+ "final-java-24": {
+  "hash": "ef0aa8c9d0",
+  "out": "8"
+ },
+ "final-java-25": {
+  "hash": "332348346d",
+  "out": "Arithmetic Exception"
+ },
+ "final-java-26": {
+  "hash": "db146a9fbc",
+  "out": "Static Method\nMain Method\nInitialized"
+ },
+ "final-java-27": {
+  "hash": "f182e018ed",
+  "out": "7\n12"
+ },
+ "final-java-28": {
+  "hash": "ba33209e56",
+  "out": "Hello\nHello Java"
+ },
+ "final-java-29": {
+  "hash": "6c32c0c556",
+  "out": "Single Parameter Method"
+ },
+ "final-java-30": {
+  "hash": "e0b6c33ae2",
+  "out": "true\nfalse\ntrue"
+ },
+ "final-java-31": {
+  "hash": "d8333be1fd",
+  "out": "10 10 10 "
+ },
+ "final-java-32": {
+  "hash": "87f1b888ad",
+  "out": "Red\nDefault"
+ },
+ "final-java-33": {
+  "hash": "6859ad5125",
+  "out": "6"
+ },
+ "final-java-34": {
+  "hash": "44b9a49ae2",
+  "out": "false true"
+ },
+ "final-java-35": {
+  "hash": "c7e284221d",
+  "out": "String method"
+ },
+ "final-java-36": {
+  "hash": "f296f1b8a4",
+  "out": "0"
+ },
+ "a-python-1": {
+  "hash": "b40fcabe8d",
+  "out": "False True"
+ },
+ "a-python-2": {
+  "hash": "4fc8b49b2f",
+  "out": "True False"
+ },
+ "a-python-3": {
+  "hash": "2357411b94",
+  "out": "True"
+ },
+ "a-python-4": {
+  "hash": "adf31bcb15",
+  "out": "15"
+ },
+ "a-python-5": {
+  "hash": "6abcaeb36b",
+  "out": "{'a': 1, 'b': 2, 'c': 3}"
+ },
+ "a-python-6": {
+  "hash": "2e67192702",
+  "out": "Alice Not Found"
+ },
+ "a-python-7": {
+  "hash": "b891eead12",
+  "out": "{'a': 3, 'b': 2, 'c': 3}"
+ },
+ "a-python-8": {
+  "hash": "42aa6a3589",
+  "out": "0 0\n1 20\n2 60"
+ },
+ "a-python-9": {
+  "hash": "2d6ba14e73",
+  "out": "Division by zero!\nEnd of try block."
+ },
+ "a-python-10": {
+  "hash": "bf11bd86f6",
+  "out": "20"
+ },
+ "b-python-11": {
+  "hash": "656a630b97",
+  "out": "[1]\n[3, 2]\n[1, 4]"
+ },
+ "b-python-12": {
+  "hash": "fcf53ed992",
+  "out": "[1, 4, 9, 16]"
+ },
+ "b-python-13": {
+  "hash": "55933c0915",
+  "out": "9 4"
+ },
+ "b-python-14": {
+  "hash": "f032d3feff",
+  "out": "[1, 9]"
+ },
+ "b-python-15": {
+  "hash": "0f51b8ab68",
+  "out": "40 20\n[10, 99, 40]"
+ },
+ "b-python-16": {
+  "hash": "f0b5fd55c8",
+  "out": "[1, 2, 3, 1, 2, 3]"
+ },
+ "b-python-17": {
+  "hash": "e9796a1105",
+  "out": "[(1, 'one'), (2, 'two'), (3, 'three')]"
+ },
+ "b-python-18": {
+  "hash": "9d579f3610",
+  "out": "[3, 9, 1, 4, 1, 5]"
+ },
+ "b-python-19": {
+  "hash": "87116d406e",
+  "out": "[2, 3]"
+ },
+ "b-python-20": {
+  "hash": "9795f5313c",
+  "out": "[1, 3, 4]"
+ },
+ "final-python-21": {
+  "hash": "f4272d638d",
+  "out": "5 7 9 "
+ },
+ "final-python-22": {
+  "hash": "37dfe010d4",
+  "out": "0 [1, 2, 3] 4"
+ },
+ "final-python-23": {
+  "hash": "a0d0f45fd0",
+  "out": "'tuple' object does not support item assignment"
+ },
+ "final-python-24": {
+  "hash": "09917d57ba",
+  "out": "[1, 2, 3]"
+ },
+ "final-python-25": {
+  "hash": "c5eef55b58",
+  "out": "acefedcba"
+ },
+ "final-python-26": {
+  "hash": "e2026fc5cd",
+  "out": "hahaha"
+ },
+ "final-python-27": {
+  "hash": "473b6da2c8",
+  "out": "o"
+ },
+ "final-python-28": {
+  "hash": "6c6cc4c916",
+  "out": "Alice will be 30 years old in 5 years."
+ },
+ "final-python-29": {
+  "hash": "4d39e66e5f",
+  "out": "Hello World"
+ },
+ "final-python-30": {
+  "hash": "cd93a76c43",
+  "out": "{3}"
+ },
+ "final-python-31": {
+  "hash": "2d66d8f318",
+  "out": "{3} {1, 2, 3, 4, 5}"
+ },
+ "final-python-32": {
+  "hash": "e2b2d9f8bb",
+  "out": "24"
+ },
+ "final-python-33": {
+  "hash": "c8cbbc08ff",
+  "out": "15"
+ },
+ "final-python-34": {
+  "hash": "73ee3f67c8",
+  "out": "1 \n2 3 \n3 4 5 "
+ },
+ "final-python-35": {
+  "hash": "8d3dac432c",
+  "out": "Inner"
+ },
+ "final-python-36": {
+  "hash": "bd2326f3a4",
+  "out": "42\n{'a': {'b': {'c': 42, 'd': 100}}}"
+ },
+ "a-javascript-1": {
+  "hash": "85b4bc6a8f",
+  "out": "5 10"
+ },
+ "a-javascript-2": {
+  "hash": "5e32417f99",
+  "out": "[ 1, 4 ]"
+ },
+ "a-javascript-3": {
+  "hash": "b687d1ec12",
+  "out": "12"
+ },
+ "a-javascript-4": {
+  "hash": "6424f2cce7",
+  "out": "undefined"
+ },
+ "a-javascript-5": {
+  "hash": "7c49eb5f19",
+  "out": "Start\nEnd\nMiddle"
+ },
+ "a-javascript-6": {
+  "hash": "d9f57f07e4",
+  "out": "11"
+ },
+ "a-javascript-7": {
+  "hash": "abdd3a9647",
+  "out": "10\n15"
+ },
+ "a-javascript-8": {
+  "hash": "92d2791c0d",
+  "out": "Start\nEnd\nPromise\nTimeout"
+ },
+ "a-javascript-9": {
+  "hash": "e4b48e1a34",
+  "out": "20\n10"
+ },
+ "a-javascript-10": {
+  "hash": "0bf976d7a6",
+  "out": "16"
+ },
+ "b-javascript-11": {
+  "hash": "487619559d",
+  "out": "false\ntrue"
+ },
+ "b-javascript-12": {
+  "hash": "c1312f0288",
+  "out": "true 2"
+ },
+ "b-javascript-13": {
+  "hash": "cc58875427",
+  "out": "Fallback 0"
+ },
+ "b-javascript-14": {
+  "hash": "aff12d1829",
+  "out": "{ a: 1, b: 3 }"
+ },
+ "b-javascript-15": {
+  "hash": "fa45d626b6",
+  "out": "1 3"
+ },
+ "b-javascript-16": {
+  "hash": "96db3bced3",
+  "out": "Doe"
+ },
+ "b-javascript-17": {
+  "hash": "785f07e7cf",
+  "out": "End\nSuccess!"
+ },
+ "b-javascript-18": {
+  "hash": "feaf4fef7c",
+  "out": "10"
+ },
+ "b-javascript-19": {
+  "hash": "a48456627b",
+  "out": "[ 1, 2, 3, 4 ]"
+ },
+ "b-javascript-20": {
+  "hash": "a34deb5e1c",
+  "out": "true\nfalse"
+ },
+ "final-javascript-21": {
+  "hash": "43526062fc",
+  "out": "10\nundefined"
+ },
+ "final-javascript-22": {
+  "hash": "1e7f81131d",
+  "out": "0\n1\n2\n10\n20\n30"
+ },
+ "final-javascript-23": {
+  "hash": "6dd243f2cf",
+  "out": "default fallback"
+ },
+ "final-javascript-24": {
+  "hash": "04bd09f0e0",
+  "out": "20"
+ },
+ "final-javascript-25": {
+  "hash": "1e4fbb351c",
+  "out": "false"
+ },
+ "final-javascript-26": {
+  "hash": "cd7426886a",
+  "out": "First\nSecond"
+ },
+ "final-javascript-27": {
+  "hash": "2548e2c151",
+  "out": "undefined\nnull"
+ },
+ "final-javascript-28": {
+  "hash": "c73314dfe1",
+  "out": "2 3"
+ },
+ "final-javascript-29": {
+  "hash": "54a38dea59",
+  "out": "Success"
+ },
+ "final-javascript-30": {
+  "hash": "6098aebc3c",
+  "out": "[ 1, 2, 3, 4, 5 ]"
+ },
+ "final-javascript-31": {
+  "hash": "60b006d525",
+  "out": "undefined"
+ },
+ "final-javascript-32": {
+  "hash": "b7f4433d9a",
+  "out": "undefined"
+ },
+ "final-javascript-33": {
+  "hash": "ec00a21728",
+  "out": "function\nstring"
+ },
+ "final-javascript-34": {
+  "hash": "92d0c82caa",
+  "out": "undefined\nundefined"
+ },
+ "final-javascript-35": {
+  "hash": "ec1c451cf7",
+  "out": "Hello"
+ },
+ "final-javascript-36": {
+  "hash": "ceea77ad5d",
+  "out": "ReferenceError: x is not defined"
+ }
+}
