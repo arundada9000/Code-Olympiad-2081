@@ -1,0 +1,1 @@
+(function(){try{var t=localStorage.getItem("co81-theme");if(t&&/^(turbo|green|paper)$/.test(t)){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content={turbo:"#0b0b5c",green:"#020d05",paper:"#f7f5ea"}[t]}}catch(e){}})()
