@@ -1,0 +1,16 @@
+name: Compiler bug
+description: A C program behaves differently here than in gcc
+labels: [compiler]
+body:
+  - type: textarea
+    id: code
+    attributes: { label: The program, description: The shortest one that shows it, render: c }
+    validations: { required: true }
+  - type: textarea
+    id: gcc
+    attributes: { label: What gcc prints }
+    validations: { required: true }
+  - type: textarea
+    id: here
+    attributes: { label: What this site prints }
+    validations: { required: true }

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask Arun
+    url: https://codeolympiad2081.netlify.app/developer/
+    about: Questions that aren't about a bug

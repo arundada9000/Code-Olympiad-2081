@@ -1,0 +1,15 @@
+name: Wrong answer
+description: An answer, hint or explanation on the site is wrong
+labels: [answer]
+body:
+  - type: input
+    id: where
+    attributes: { label: Which question, placeholder: "Group B, Python, question 13, or a link" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What it says, and what it should say }
+    validations: { required: true }
+  - type: input
+    id: proof
+    attributes: { label: Compiler and version, placeholder: "gcc 13.2, Java 21, Python 3.12" }
