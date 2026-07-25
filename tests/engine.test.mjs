@@ -67,3 +67,11 @@ test("debug build stops on each line and can read variables", async () => {
   assert.deepEqual(last.find((v) => v.name === "a").cells, ["6", "2", "4"]);
   assert.equal(last.find((v) => v.name === "p").value, "→ a[1]");
 });
+test("getimage and putimage move a piece of the screen", async () => {
+  const r = await judge('#include <stdio.h>\n#include <stdlib.h>\n#include <graphics.h>\nint main(){int d=DETECT,m;initgraph(&d,&m,"");putpixel(11,12,RED);putpixel(13,13,WHITE);unsigned n=imagesize(10,10,19,19);void *p=malloc(n);getimage(10,10,19,19,p);putimage(100,100,p,COPY_PUT);printf("%u %d %d ",n,getpixel(101,102),getpixel(103,103));putimage(100,100,p,XOR_PUT);printf("%d",getpixel(103,103));return 0;}');
+  assert.equal(r.out, "86 4 15 0");
+});
+test("memset on NULL is a fault", async () => {
+  const r = await judge("#include <string.h>\n#include <stdlib.h>\nint main(){char *p=NULL;memset(p,0,4);return 0;}");
+  assert.ok(r.fault);
+});

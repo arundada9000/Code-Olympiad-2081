@@ -331,7 +331,7 @@ export class Machine {
   strrev(a) { this.cstr(a).reverse(); return a; }
   strupr(a) { const b = this.cstr(a); for (let i = 0; i < b.length; i++) b[i] = this.toupper(b[i]); return a; }
   strlwr(a) { const b = this.cstr(a); for (let i = 0; i < b.length; i++) b[i] = this.tolower(b[i]); return a; }
-  memset(a, c, n) { if (n) this.ops.mcpy(a, a + 0, n); this.heap.U8.fill(c & 255, a, a + n); return a; }
+  memset(a, c, n) { if (n) { this.ops.l_u8(a); this.ops.l_u8(a + n - 1); } this.heap.U8.fill(c & 255, a, a + n); return a; }
   memcpy(d, s, n) { return this.ops.mcpy(d, s, n); }
   memmove(d, s, n) { return this.ops.mcpy(d, s, n); }
   memcmp(a, b, n) { const { U8 } = this.heap; for (let i = 0; i < n; i++) if (U8[a + i] !== U8[b + i]) return U8[a + i] < U8[b + i] ? -1 : 1; return 0; }
@@ -418,6 +418,23 @@ export class Machine {
   fillpoly(n, a) { this.g.poly(this.points(n, a), true); }
   setactivepage(n) { this.g.px = this.g.page(n); }
   setvisualpage(n) { this.g.page(n); this.g.shown = n & 1; this.g.dirty = true; }
+  // Saved pieces of screen use Borland's size: a small header, then four bits a pixel.
+  imagesize(a, b, c, d) { return ((Math.abs(c - a) + 8) >> 3) * 4 * (Math.abs(d - b) + 1) + 6; }
+  getimage(a, b, c, d, at) {
+    const w = Math.abs(c - a) + 1, h = Math.abs(d - b) + 1, x = Math.min(a, c), y = Math.min(b, d), size = this.imagesize(a, b, c, d), U = this.heap.U8, row = ((w + 7) >> 3) * 4;
+    this.memset(at, 0, size);
+    U[at] = w; U[at + 1] = w >> 8; U[at + 2] = h; U[at + 3] = h >> 8;
+    for (let j = 0; j < h; j++) for (let k = 0; k < w; k++) U[at + 6 + j * row + (k >> 1)] |= this.g.get(x + k, y + j) << ((k & 1) * 4);
+  }
+  putimage(x, y, at, op) {
+    this.ops.l_i32(at);
+    const U = this.heap.U8, w = U[at] | (U[at + 1] << 8), h = U[at + 2] | (U[at + 3] << 8), row = ((w + 7) >> 3) * 4, g = this.g;
+    if (w > 1024 || h > 768 || at + 6 + row * h > U.length) return;
+    for (let j = 0; j < h; j++) for (let k = 0; k < w; k++) {
+      const c = (U[at + 6 + j * row + (k >> 1)] >> ((k & 1) * 4)) & 15, was = op ? g.get(x + k, y + j) : 0;
+      g.put(x + k, y + j, op === 1 ? c ^ was : op === 2 ? c | was : op === 3 ? c & was : op === 4 ? ~c & 15 : c);
+    }
+  }
   swapbuffers() { const g = this.g; g.dirty = true; }
 
   // ---- inspection for the watch window

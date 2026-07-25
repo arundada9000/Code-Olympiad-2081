@@ -152,6 +152,11 @@ const PREDEF = `
 #define stdout 1
 #define stderr 2
 #define DETECT 0
+#define COPY_PUT 0
+#define XOR_PUT 1
+#define OR_PUT 2
+#define AND_PUT 3
+#define NOT_PUT 4
 #define VGA 9
 #define VGAHI 2
 #define grOk 0

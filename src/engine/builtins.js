@@ -44,7 +44,7 @@ g("initgraph", n, [ptr(i), ptr(i), s]); g("initwindow", i, [i, i], { va: true })
 for (const [f, k] of Object.entries({ cleardevice: 0, line: 4, lineto: 2, linerel: 2, moveto: 2, moverel: 2, rectangle: 4, circle: 3, arc: 5, ellipse: 6, fillellipse: 4, pieslice: 5, sector: 6, bar: 4, bar3d: 6, putpixel: 3, floodfill: 3, setcolor: 1, setbkcolor: 1, setfillstyle: 2, setlinestyle: 3, settextstyle: 3, settextjustify: 2, setactivepage: 1, setvisualpage: 1, setpalette: 2 })) g(f, n, many(k));
 for (const f of ["getmaxx", "getmaxy", "getx", "gety", "getcolor", "getbkcolor", "getmaxcolor"]) g(f, i, []);
 g("getpixel", i, [i, i]); g("outtextxy", n, [i, i, s]); g("outtext", n, [s]); g("textwidth", i, [s]); g("textheight", i, [s]); g("drawpoly", n, [i, ptr(i)]); g("fillpoly", n, [i, ptr(i)]);
-g("swapbuffers", n, []);
+g("swapbuffers", n, []); g("imagesize", u, many(4)); g("getimage", n, [i, i, i, i, v]); g("putimage", n, [i, i, v, i]);
 
 // C++ habits worth a pointed message are caught by name in the parser; these are plain C.
 export const BUILTINS = B;
