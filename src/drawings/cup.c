@@ -2,6 +2,7 @@
 #include <graphics.h>
 #include <stdlib.h>
 #include <dos.h>
+#include <conio.h>
 #define N 70
 
 int main() {
@@ -54,13 +55,17 @@ int main() {
         c[i] = 9 + rand() % 7;
         under[i] = BLUE;
     }
-    for (int t = 0; t < 4000; t++) {
+    for (int boost = 0; ; boost = boost > 0 ? boost - 1 : 0) {
+        if (kbhit()) {                      // tap for more
+            getch();
+            boost = 50;
+        }
         for (int i = 0; i < N; i++) {
             if (y[i] >= 0) {
                 setfillstyle(SOLID_FILL, under[i]);
                 bar(x[i], y[i], x[i] + 4, y[i] + 4);
             }
-            y[i] += 3 + i % 4;
+            y[i] += 3 + i % 4 + boost / 6;
             if (y[i] > 474)
                 y[i] = 0;
             if (y[i] >= 0) {                // fall only where the sky is empty

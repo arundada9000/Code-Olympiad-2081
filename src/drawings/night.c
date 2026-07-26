@@ -2,6 +2,23 @@
 #include <graphics.h>
 #include <stdlib.h>
 #include <dos.h>
+#include <conio.h>
+
+void desk_lamp(int on) {
+    int cone[] = {104, 262, 36, 400, 216, 400, 140, 262};
+    setcolor(on ? BROWN : BLACK);
+    setfillstyle(on ? CLOSE_DOT_FILL : SOLID_FILL, on ? YELLOW : BLACK);
+    fillpoly(4, cone);
+    setcolor(RED);
+    setfillstyle(SOLID_FILL, RED);
+    int shade[] = {104, 262, 140, 262, 132, 232, 112, 232};
+    fillpoly(4, shade);
+    setlinestyle(SOLID_LINE, 0, THICK_WIDTH);
+    line(122, 232, 60, 290);
+    line(60, 290, 74, 398);
+    setlinestyle(SOLID_LINE, 0, NORM_WIDTH);
+    bar(50, 394, 100, 400);
+}
 
 int main() {
     int gd = DETECT, gm;
@@ -48,19 +65,7 @@ int main() {
     bar(240, 224, 530, 234);
     delay(200);
 
-    int cone[] = {104, 262, 36, 400, 216, 400, 140, 262};
-    setcolor(BROWN);                        // the lamp
-    setfillstyle(CLOSE_DOT_FILL, YELLOW);
-    fillpoly(4, cone);
-    setcolor(RED);
-    setfillstyle(SOLID_FILL, RED);
-    int shade[] = {104, 262, 140, 262, 132, 232, 112, 232};
-    fillpoly(4, shade);
-    setlinestyle(SOLID_LINE, 0, THICK_WIDTH);
-    line(122, 232, 60, 290);
-    line(60, 290, 74, 398);
-    setlinestyle(SOLID_LINE, 0, NORM_WIDTH);
-    bar(50, 394, 100, 400);
+    desk_lamp(1);
 
     setfillstyle(SOLID_FILL, WHITE);        // tea
     bar(566, 368, 600, 400);
@@ -75,6 +80,7 @@ int main() {
     settextstyle(DEFAULT_FONT, HORIZ_DIR, 1);
     outtextxy(600, 84, "AM");
 
+    int lamp = 1;
     char *text[7] = {"$ git add .", "$ git commit -m \"fix it\"", "1 file changed", "$ git push", "rejected", "$ git pull", "$ just one more thing"};
     setcolor(YELLOW);
     for (int line = 0, t = 0; ; line = (line + 1) % 7) {
@@ -92,6 +98,11 @@ int main() {
             arc(578, 352 - t % 6, 90, 270, 5);
             arc(578, 342 - t % 6, 270, 90, 5);
             arc(590, 352 - (t + 3) % 6, 90, 270, 5);
+            if (kbhit()) {                  // tap: the lamp
+                getch();
+                lamp = !lamp;
+                desk_lamp(lamp);
+            }
             delay(95);
         }
         delay(600);

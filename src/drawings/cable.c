@@ -2,6 +2,7 @@
 #include <graphics.h>
 #include <stdlib.h>
 #include <dos.h>
+#include <conio.h>
 
 void plug(int x, int y, int side) {
     setfillstyle(SOLID_FILL, LIGHTGRAY);
@@ -44,6 +45,25 @@ int main() {
     outtextxy(176, 400, "undefined symbol");
 
     for (;;) {                              // it sparks now and then
+        if (kbhit()) {                      // tap: for a moment, it fits
+            getch();
+            setfillstyle(SOLID_FILL, YELLOW);
+            for (int x = 300; x < 374; x += 8) {
+                bar(294, 225, x, 232);
+                bar(294, 248, x, 255);
+                delay(25);
+            }
+            setfillstyle(SOLID_FILL, BLUE);
+            bar(150, 392, 470, 424);
+            setcolor(LIGHTGREEN);
+            outtextxy(190, 400, "linked. try home");
+            delay(1600);
+            setfillstyle(SOLID_FILL, BLUE);
+            bar(297, 210, 373, 270);
+            bar(150, 392, 600, 424);
+            setcolor(LIGHTCYAN);
+            outtextxy(176, 400, "undefined symbol");
+        }
         for (int k = 0; k < 9; k++) {
             setcolor(k % 2 ? YELLOW : WHITE);
             int x = 300, y = 240;
@@ -59,7 +79,8 @@ int main() {
             bar(297, 210, 373, 270);
             delay(40);
         }
-        delay(900 + rand() % 1500);
+        for (int i = 12 + rand() % 20; i > 0 && !kbhit(); i--)
+            delay(70);
     }
     return 0;
 }

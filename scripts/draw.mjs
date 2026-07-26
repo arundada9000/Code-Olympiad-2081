@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { compile, Machine } from "../src/engine/index.js";
 const root = path.resolve(import.meta.dirname, "..");
 // how much pretend time to let each program run, in milliseconds
-const TIME = { lab: 21000, cup: 3500, night: 14500, cable: 900, floppy: 5000, bell: 400, snake: 1500 };
+const TIME = { papers: 7800, today: 5000, printer: 9000, keys: 2600, memory: 5200, paint: 7600, crowd: 900, pen: 9000, scan: 3800, lock: 600, lab: 21000, cup: 3500, night: 14500, cable: 900, floppy: 5000, bell: 400, snake: 1500 };
 export function draw(src, ms = 60000) {
   const c = compile(src);
   if (!c.ok) throw new Error(c.errors[0].line + ": " + c.errors[0].message);
