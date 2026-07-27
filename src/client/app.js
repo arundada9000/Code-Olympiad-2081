@@ -2,6 +2,7 @@
 import { $, $$, el, esc, icon, sheet, ask, toast, copy, share, localMenu, closeMenu } from "./ui.js";
 import { store, roll } from "./store.js";
 import { play, buzz } from "./sound.js";
+import { start, way } from "./motion.js";
 
 const root = document.documentElement, page = $(".page");
 const THEMES = [["turbo", "Turbo blue"], ["green", "Green monitor"], ["paper", "Paper"]];
@@ -169,7 +170,7 @@ addEventListener("keydown", async (e) => {
 });
 
 // ---- next and previous question: keys or a swipe
-function turn(d) { const a = $(d > 0 ? "[data-next]" : "[data-prev]"); if (a) { play("key"); location.href = a.href; } }
+function turn(d) { const a = $(d > 0 ? "[data-next]" : "[data-prev]"); if (a) { play("key"); way(d > 0 ? "fwd" : "back"); location.href = a.href; } }
 if (page && $("[data-next], [data-prev]")) {
   let x0 = null, y0, dx = 0, tag;
   page.addEventListener("touchstart", (e) => { const p = e.touches[0]; x0 = e.touches.length === 1 && p.clientX > 26 && p.clientX < innerWidth - 26 && !e.target.closest(".ed, .pane, pre, .tabs, .syms, .tscroll, input, textarea, canvas, .look") ? p.clientX : null; y0 = p.clientY; dx = 0; }, { passive: true });
@@ -229,6 +230,8 @@ if ("serviceWorker" in navigator && location.protocol === "https:" || ["localhos
   }).catch(() => {});
   let once; const had = !!navigator.serviceWorker?.controller; navigator.serviceWorker?.addEventListener("controllerchange", () => { if (had && !once) { once = true; location.reload(); } });
 }
+
+start();
 
 // ---- page parts, loaded only where they are used
 const parts = []; const need = (s, f) => { const n = $$(s); if (n.length) parts.push(f(n)); };

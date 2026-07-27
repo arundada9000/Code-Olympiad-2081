@@ -534,3 +534,111 @@ html { overflow-x: clip; }
   .bench.wide .pane canvas { max-height: 100%; }
 }
 .ed pre { position: relative; } .ed .lnbar { opacity: .8; }
+
+/* ---------- motion ----------
+   Everything moves in steps, the way a 640 by 480 screen would do it. Windows open from a line,
+   headings are typed, paper is printed, photos load in scan lines. */
+@property --gap { syntax: "<length>"; inherits: false; initial-value: 9px; }
+.bits { position: fixed; inset: 0; z-index: 150; pointer-events: none; width: 100vw; height: 100vh; }
+.stack { position: relative; }
+.stack > .cable { position: absolute; left: 0; top: 0; max-width: none; overflow: visible; z-index: -1; margin: 0; pointer-events: none; }
+.stack > .cable + * { margin-top: 0; }
+.cable path { fill: none; } .cable .tr { stroke: color-mix(in srgb, var(--line) 22%, transparent); stroke-width: 2; stroke-dasharray: 4 8; }
+.cable .bk { stroke: var(--deep); stroke-width: 12; } .cable .fr { stroke: #1fa8a8; stroke-width: 6; }
+.cable .pu { stroke: #ffff66; stroke-width: 6; stroke-dasharray: 12 228; animation: pulse 1.5s steps(20) infinite; }
+.cable .pl rect { fill: #c8c8c8; } .cable .pl path { fill: #ffd94a; }
+.cable .so rect { fill: #c8c8c8; } .cable .so .ho { fill: #000; } .cable .so .led { fill: #a80000; }
+.cable.on .led { fill: #1fe01f; animation: blink .5s steps(2) infinite; }
+@media (max-width: 760px) { .cable .bk { stroke-width: 8; } .cable .fr, .cable .pu { stroke-width: 4; } }
+@keyframes pulse { to { stroke-dashoffset: -240; } }
+
+[data-scrub] .code { position: relative; } [data-scrub] pre { position: relative; line-height: 26px; }
+[data-scrub] .at { position: absolute; left: 0; right: 0; top: 16px; height: 26px; background: #00a8a8; opacity: .55; transition: transform .1s steps(3); }
+[data-scrub] pre code { position: relative; }
+[data-scrub] .cell { width: clamp(44px, 12vw, 64px); height: 48px; padding: 0; } [data-scrub] .cell i { position: absolute; inset: 0; display: grid; place-items: center; font: 400 30px/1 var(--vt); font-style: normal; background: var(--deep); transition: transform .2s steps(6), background .1s; z-index: 1; }
+[data-scrub] .cell i.hot { background: var(--btn); color: var(--btn-ink); z-index: 2; } [data-scrub] .cell::after { line-height: 20px; }
+[data-scrub] .mk { transition: none; } [data-scrub].sorted .cell i { background: #00a8a8; color: #000; animation: hop .5s steps(4) calc(var(--k, 0) * 70ms); }
+@keyframes hop { 50% { translate: 0 -12px; } }
+.watch .fly { position: absolute; inset: 0; display: grid; place-items: center; background: var(--head); color: #000; animation: fly .26s steps(7) both; z-index: 3; }
+@keyframes fly { from { transform: translateX(var(--from)); } }
+
+.top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: 44px; }
+.top .lede:last-child { margin-bottom: 0 !important; }
+.art { padding: 20px 0 0; } .art .drawing { cursor: var(--hand); }
+@media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-bottom: 32px; } .art .drawing img, .art .drawing canvas { aspect-ratio: 5 / 2 !important; object-fit: cover; } .art .now { display: none; } }
+
+h1:not(.sr) { view-transition-name: title; } .hero h1 { view-transition-name: none; }
+.bar nav a[aria-current] { view-transition-name: here; }
+::view-transition-group(title), ::view-transition-group(here) { animation-duration: .26s; animation-timing-function: steps(7); }
+::view-transition-old(title), ::view-transition-old(here) { animation: .1s steps(2) both vo; } ::view-transition-new(title), ::view-transition-new(here) { animation: .2s steps(4) both vn; }
+@keyframes vn { from { opacity: 0; } }
+html:active-view-transition-type(fwd)::view-transition-old(root) { animation: .26s steps(7) both gl; } html:active-view-transition-type(fwd)::view-transition-new(root) { animation: .26s steps(7) both fr; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation: .26s steps(7) both gr; } html:active-view-transition-type(back)::view-transition-new(root) { animation: .26s steps(7) both fl; }
+@keyframes gl { to { transform: translateX(-100%); } } @keyframes fr { from { transform: translateX(100%); } } @keyframes gr { to { transform: translateX(100%); } } @keyframes fl { from { transform: translateX(-100%); } }
+
+@keyframes m-open { 0% { clip-path: inset(50% 46%); } 35% { clip-path: inset(calc(50% - 3px) 0); } 100% { clip-path: inset(-24px); } }
+@keyframes m-type { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
+@keyframes m-lines { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -10px 0); } }
+@keyframes m-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes m-row { from { opacity: 0; transform: translateX(-22px); } }
+@keyframes m-print { 0% { clip-path: inset(0 0 100% 0); transform: translateY(26px); } 30% { transform: translateY(18px) rotate(-.25deg); } 60% { transform: translateY(8px) rotate(.2deg); } 100% { clip-path: inset(-20px -20px -30px -20px); transform: none; } }
+@keyframes m-scan { from { --gap: 0px; } to { --gap: 9px; } }
+@keyframes m-rule { from { transform: scaleX(0); } }
+@keyframes m-drop { from { transform: translateY(-60px); opacity: 0; } }
+@keyframes m-seal { 0%, 60% { transform: rotate(8deg) scale(2.6); opacity: 0; } 80% { transform: rotate(-16deg) scale(.92); opacity: 1; } }
+@keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+@keyframes nudge { 50% { transform: translateX(4px); } } @keyframes swing { 25% { transform: rotate(18deg); } 75% { transform: rotate(-18deg); } } @keyframes jump { 50% { transform: translateY(-5px); } } @keyframes squash { 50% { transform: scaleY(.55); } } @keyframes spin { to { transform: rotate(1turn); } }
+@keyframes away-l { to { translate: -14vw 0; } } @keyframes away-r { to { translate: 9vw 0; } }
+
+.wait { opacity: 0 !important; }
+.go-open { animation: m-open .44s steps(11) var(--d, 0s) backwards; }
+.go-type { animation: m-type calc(var(--n, 12) * 24ms) steps(var(--n, 12)) var(--d, 0s) backwards; }
+.go-lines { animation: m-lines calc(var(--n, 10) * 42ms) steps(var(--n, 10)) var(--d, 0s) backwards; }
+.go-rise { animation: m-rise .34s steps(6) var(--d, 0s) backwards; }
+.go-row { animation: m-row .26s steps(5) var(--d, 0s) backwards; }
+.go-print { animation: m-print .9s steps(18) var(--d, 0s) backwards; } .go-print .seal { animation: m-seal 1.3s steps(12) backwards; }
+.go-scan { animation: m-scan .8s steps(9) var(--d, 0s) backwards; -webkit-mask: repeating-linear-gradient(#000 0 var(--gap), #0000 var(--gap) 9px); mask: repeating-linear-gradient(#000 0 var(--gap), #0000 var(--gap) 9px); }
+.go-rule { animation: m-rule .5s steps(14) backwards; transform-origin: 0 50%; }
+.go-open .meter { animation: m-type .5s .3s steps(10) backwards; }
+.shake { animation: shake .36s steps(8); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* what is on screen when the page opens */
+  .hero h1 > span { animation: m-drop .3s steps(6) backwards; } .hero h1 > span:nth-child(2) { animation-delay: .09s; } .hero h1 > span:nth-child(3) { animation-delay: .18s; }
+  .page > h1:not(.sr), .top h1, .cols > .prose:first-child > h1, .page > article h1 { animation: m-type .36s steps(14) backwards; }
+  .hero .lede, .top .lede, .page > .lede { animation: m-rise .3s .14s steps(6) backwards; } .hero .row { animation: m-rise .3s .24s steps(6) backwards; }
+  .hero > .win, .top > .win { animation: m-open .46s .1s steps(12) backwards; }
+  .crumbs > * { animation: m-row .2s steps(4) backwards; } .crumbs > :nth-child(2) { animation-delay: .05s; } .crumbs > :nth-child(n+3) { animation-delay: .1s; }
+  @supports (animation-timeline: scroll()) {
+    .hero h1 > span { animation: m-drop .3s steps(6) backwards, away-l linear both; animation-timeline: auto, scroll(); animation-range: normal, 0 90vh; } .hero h1 > span:nth-child(even) { animation-name: m-drop, away-r; } .hero h1 > span:nth-child(2) { animation-delay: .09s, 0s; } .hero h1 > span:nth-child(3) { animation-delay: .18s, 0s; }
+  }
+  /* answers and results */
+  .tests li.ok, .tests li.bad { animation: m-row .2s steps(4) backwards; } .tests li.ok .ic { animation: stamp .24s var(--spring); } .tests li.bad .ic { animation: shake .3s steps(6); }
+  .verdict:not([hidden]) { animation: m-lines .3s steps(8); } .verdict.no:not([hidden]) { animation: shake .36s steps(8); } .answer:not([hidden]) { animation: m-lines .5s steps(14); }
+  .pips a { transition: background .15s steps(3), transform .1s steps(2); } .pips a:hover { transform: translateY(-4px); } .pips .y, .pips .x { animation: hop .3s steps(4); }
+  .msg { animation: m-row .2s steps(4); } .watch .mk { animation: mk .12s steps(3); }
+  details.fold::details-content { height: 0; overflow: clip; transition: height .22s steps(6), content-visibility .22s allow-discrete; } details.fold[open]::details-content { height: auto; } details.fold { interpolate-size: allow-keywords; }
+  details.fold[open] > summary::before { animation: squash .2s steps(3); }
+  /* sheets, menus, toasts */
+  dialog.sheet[open] .sh-b > * { animation: m-rise .3s steps(6) backwards; } dialog.sheet[open] .sh-b > :nth-child(2) { animation-delay: .05s; } dialog.sheet[open] .sh-b > :nth-child(3) { animation-delay: .1s; } dialog.sheet[open] .sh-b > :nth-child(n+4) { animation-delay: .15s; } dialog.sheet[open] .hits { animation: none; }
+  .glist a .ic, .glist button .ic { transition: transform .12s steps(3); } .glist a:hover .ic, .glist button:hover .ic { transform: translateX(4px) scale(1.15); } .iseg button { transition: background .15s, transform .1s; } .iseg button:active { transform: scale(.94); }
+  .toast.bad { animation: type .25s steps(8), shake .3s .25s steps(6); }
+  /* icons act out what they do */
+  :is(a, button):hover > .i-run, :is(a, button):hover > .i-step { animation: nudge .3s steps(3) 2; } :is(a, button):hover > .i-bell { animation: swing .35s steps(4) 2; transform-origin: 50% 0; }
+  :is(a, button):hover > :is(.i-find, .i-sound, .i-mute, .i-pen, .i-key) { animation: swing .3s steps(4); } :is(a, button):hover > :is(.i-cup, .i-save, .i-home, .i-today, .i-mark, .i-rounds, .i-user, .i-news, .i-ok) { animation: jump .3s steps(4); } :is(a, button):hover > .i-menu { animation: squash .25s steps(3); }
+  .brand:hover img { animation: spin .5s steps(4); } .btn > span { transition: transform .1s steps(2); } .btn:hover > .ic + span { transform: translateX(3px); }
+  .btn:focus-visible, .field:focus-visible { animation: blinkline .5s steps(2) 1; }
+  .ret.in::after { content: "_"; animation: blink 1s steps(2) infinite; }
+  .bar nav a, .fkeys a, .fkeys button { transition: background .1s steps(2); } .bar a:active, .bar button:active, .fkeys a:active, .fkeys button:active { transform: translateY(2px); }
+  /* rows fill from the left like a selected menu line */
+  .files a, .posts a { background: linear-gradient(var(--bar), var(--bar)) 0 0 / 0 100% no-repeat; transition: padding .16s steps(3), background-size .16s steps(8), color .1s steps(2); } .files a:hover, .files a.at, .posts a:hover { background: linear-gradient(var(--bar), var(--bar)) 0 0 / 100% 100% no-repeat; }
+  .prose p > a, .prose li > a, main p > a:not(.btn) { background: linear-gradient(var(--link), var(--link)) 0 100% / 100% 0 no-repeat; transition: background-size .14s steps(5), color .1s .04s steps(2); } .prose p > a:hover, .prose li > a:hover, main p > a:not(.btn):hover { background: linear-gradient(var(--link), var(--link)) 0 100% / 100% 100% no-repeat; }
+  .photo a { overflow: hidden; } .photo a img, .c4[data-open] img, .win.photo img { transition: transform .4s steps(8); } .photo a:hover img { transform: scale(1.04); } .c4[data-open]:hover { animation: jump .3s steps(4); }
+  .people li:hover img { animation: hop .35s steps(5); } .seal { transition: transform .25s steps(5); } .paper:hover .seal { transform: rotate(6deg) scale(1.06); }
+  .cal .now { animation: blinkline 1.2s steps(2) 3; } .stars i { transition: transform .1s; }
+  .cell.ch { animation: flash .6s steps(4); }
+}
+@keyframes mk { from { transform: translateY(-8px); } }
+@keyframes blinkline { 50% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-delay: 0s !important; } }
+@media print { .wait { opacity: 1 !important; } .cable { display: none; } }

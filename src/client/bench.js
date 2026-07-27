@@ -5,6 +5,7 @@ import { Editor } from "./editor.js";
 import { $, $$, el, esc, icon, sheet, toast, copy, share, save, ask } from "./ui.js";
 import { play, buzz, tune } from "./sound.js";
 import { store } from "./store.js";
+import { cheer } from "./motion.js";
 import { heard } from "./commands.js";
 
 const EGA = ["#000", "#00a", "#0a0", "#0aa", "#a00", "#a0a", "#a50", "#aaa", "#555", "#55f", "#5f5", "#5ff", "#f55", "#f5f", "#ff5", "#fff"];
@@ -188,7 +189,7 @@ ${["out", ...(T ? ["tests"] : []), "msg", "watch", "in"].map((k) => `<div class=
     $(".where", p).textContent = `Line ${s.line}, in ${s.calls.join(" > ")}. Step ${d.pos + 1}.`;
     const marks = s.vars.filter((v) => v.value != null && /^(int|char|short|long|unsigned)/.test(v.type) && INDEX.test(v.name)).map((v) => [v.name, parseInt(v.value, 10)]);
     const was = (name, pick) => { const o = old && old.fn === s.fn ? [...old.vars, ...old.globals].find((v) => v.name === name) : null; return o ? pick(o) : undefined; };
-    const cells = (v, list, prev) => `<div class="cells${marks.length ? " marked" : ""}">${list.map((c, i) => { const here = marks.filter(([, n]) => n === i).map(([n]) => n); return `<span class="cell${prev && prev[i] !== c ? " ch" : ""}${here.length ? " on" : ""}" data-i="${i}">${here.length ? `<span class="mk">${here.join(",")}</span>` : ""}${esc(c)}</span>`; }).join("")}${v.more ? `<span class="muted">+${v.more}</span>` : ""}</div>`;
+    const cells = (v, list, prev) => `<div class="cells${marks.length ? " marked" : ""}">${list.map((c, i) => { const from = prev && prev[i] !== c ? prev.indexOf(c) : -1; const here = marks.filter(([, n]) => n === i).map(([n]) => n); return `<span class="cell${prev && prev[i] !== c ? " ch" : ""}${here.length ? " on" : ""}" data-i="${i}">${here.length ? `<span class="mk">${here.join(",")}</span>` : ""}${esc(c)}${from >= 0 ? `<span class="fly" aria-hidden="true" data-from="${from}">${esc(c)}</span>` : ""}</span>`; }).join("")}${v.more ? `<span class="muted">+${v.more}</span>` : ""}</div>`;
     const one = (v, prev) => {
       let h;
       if (v.text != null && v.cells) h = `<span class="val${prev && prev.text !== v.text ? " ch" : ""}">"${esc(v.text)}"</span>${v.cells.length <= 24 ? cells(v, v.cells, prev?.cells) : ""}`;
@@ -200,6 +201,7 @@ ${["out", ...(T ? ["tests"] : []), "msg", "watch", "in"].map((k) => `<div class=
     };
     const row = (v) => `<div class="v"><b title="${esc(v.type)}">${esc(v.name)}</b><div>${one(v, was(v.name, (o) => o))}</div></div>`;
     $(".watch", p).innerHTML = [...s.vars, ...s.globals].map(row).join("") || "<p>No variables here yet.</p>";
+    for (const f of $$(".fly", p)) { const to = f.parentNode, at = to.parentNode.children[f.dataset.from]; if (at) f.style.setProperty("--from", at.offsetLeft - to.offsetLeft + "px"); f.onanimationend = () => f.remove(); } // a copied value travels from the box it came from
   }
 
   // ---- checking answers
@@ -224,6 +226,7 @@ ${["out", ...(T ? ["tests"] : []), "msg", "watch", "in"].map((k) => `<div class=
     this.checking = false; this.busy(false);
     const good = res.filter((r) => r.ok).length, all = good === T.length;
     const first = this.o.id && !store.get("done")[this.o.id]?.ok;
+    if (all) cheer();
     if (this.o.id) store.mark(this.o.id, all);
     this.pane("tests").prepend(el(all ? `<p class="ok" style="text-align:center"><span class="stamp">ALL ${T.length} PASSED</span></p>` : `<p class="bad">${good} of ${T.length} passed. The first one that failed is open below.</p>`));
     this.pane("tests").scrollTop = 0;

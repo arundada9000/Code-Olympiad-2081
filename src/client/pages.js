@@ -5,6 +5,7 @@ import { compile, judge, normal } from "../engine/index.js";
 import { Runner } from "./run.js";
 import { store, today, roll } from "./store.js";
 import { play, buzz, tune } from "./sound.js";
+import { cheer, count } from "./motion.js";
 import { hl, LANG } from "../site/hl.mjs";
 
 const data = (n) => JSON.parse($('script[type="application/json"]', n).textContent);
@@ -56,7 +57,7 @@ export function rounds(n) {
     for (const li of list) {
       const d = li.dataset, r = done[d.id];
       const ok = (!S.round || d.r === S.round) && (!S.group || d.g === S.group) && (!S.lang || d.l === S.lang) && (!S.topic || d.t === S.topic) && (!S.state || (S.state === "done" ? r?.ok : S.state === "tried" ? r && !r.ok : !r)) && words.every((w) => d.k.includes(w));
-      li.hidden = !ok; shown += ok;
+      const back = ok && li.hidden; li.hidden = !ok; shown += ok; if (back && !li.classList.contains("wait")) { li.classList.remove("go-row"); li.style.setProperty("--d", Math.min(shown, 14) * 28 + "ms"); void li.offsetWidth; li.classList.add("go-row"); }
     }
     for (const g of $$("[data-sec]", n)) g.hidden = !$("li:not([hidden])", g);
     none.hidden = shown > 0; count.textContent = `${shown} ${shown === 1 ? "question" : "questions"}${S.group ? ` in ${names[S.group]}` : ""}`;
@@ -73,7 +74,7 @@ export function rounds(n) {
 export function output(n) {
   const list = data(n);
   const pips = () => { const d = store.get("done"); for (const a of $$(".pips a", n)) { const r = d[a.dataset.id]; a.className = r ? (r.ok ? "y" : "x") : ""; } };
-  for (const q of list) wire($(`#q${q.no}`, n), q, () => { pips(); const ids = list.map((x) => x.id), d = store.get("done"); if (ids.every((i) => d[i]?.ok) && !store.get("seen")[`o-${ids[0]}`]) { store.get("seen")[`o-${ids[0]}`] = 1; store.save(); play("win"); toast("Whole set answered."); } });
+  for (const q of list) wire($(`#q${q.no}`, n), q, () => { pips(); const ids = list.map((x) => x.id), d = store.get("done"); if (ids.every((i) => d[i]?.ok) && !store.get("seen")[`o-${ids[0]}`]) { store.get("seen")[`o-${ids[0]}`] = 1; store.save(); play("win"); cheer(); toast("Whole set answered."); } });
   pips();
 }
 /** Turns a question card into: guess, check, explain. */
@@ -89,6 +90,7 @@ export function wire(card, q, after = () => {}) {
     const gave = ta.value, flat = (s) => normal(s.replace(/\0/g, "")).replace(/\s+/g, " ");
     if (!gave.trim() && flat(q.out)) { toast("Write what you think it prints first."); return ta.focus(); }
     const ok = flat(gave) === flat(q.out) || (!flat(q.out) && /^\(?(nothing|blank|empty|no output|none|null)\)?\.?$/i.test(gave.trim()));
+    if (ok && !store.get("done")[q.id]?.ok) cheer();
     store.mark(q.id, ok); show(ok, gave); play(ok ? "ok" : "bad"); buzz(ok ? 14 : [30, 40, 30]); after(ok);
   });
   $("[data-show]", card)?.addEventListener("click", () => { show(true, null); after(null); });
@@ -201,7 +203,7 @@ ${wr.map((q, i) => `<section class="qcard" id="s${core.length + out.length + i}"
         after.innerHTML = `<div class="paper"><h2>Marksheet</h2><div class="ticket"><dl><dt>Candidate</dt><dd>${esc(store.get("name") || "No name given")}</dd><dt>Roll no.</dt><dd>${esc(roll())}</dd><dt>Result</dt><dd>${div}</dd></dl><div class="seal">MOCK<br>PAPER<br>2081</div></div><div class="tscroll" style="margin-top:20px"><table><thead><tr><th>Question</th><th>What happened</th><th>Marks</th></tr></thead><tbody>${rows.map((r) => `<tr><td><a href="${r[4]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td class="nowrap">${fmt(r[2])} / ${fmt(r[3])}</td></tr>`).join("")}${wr.map((q, i) => `<tr><td><a href="${q.u}">${esc(q.t)}</a></td><td>Your own marking</td><td>${self[i]} / 10</td></tr>`).join("")}<tr><th>Total</th><th></th><th class="nowrap">${score} / 100</th></tr></tbody></table></div></div><div class="row" style="margin-top:26px"><button type="button" class="btn" data-again>Sit another</button><button type="button" class="btn alt" data-sh>Share the result</button><a class="btn line" href="/progress/">See all marksheets</a></div>`;
         $("[data-again]", after).onclick = () => { after.hidden = true; start.hidden = false; scrollTo({ top: 0 }); };
         $("[data-sh]", after).onclick = () => share("Code Olympiad 2081 mock paper", location.origin + "/sit/", `I scored ${score} out of 100 on a Code Olympiad 2081 mock paper.`);
-        play(score >= 60 ? "win" : "ok"); scrollTo({ top: 0 });
+        play(score >= 60 ? "win" : "ok"); if (score >= 60) cheer(); $$("td:last-child, .big, h2 + p b", after).forEach((x) => count(x, 900)); scrollTo({ top: 0 });
       };
       after.innerHTML = `${time ? "<h2>The bell has gone.</h2>" : "<h2>Paper handed in.</h2>"}<p class="lede">One thing left. Mark your written answers against the points an examiner looks for.</p>${wr.map((q, i) => `<div class="win" style="margin-top:34px"><span class="wt">${esc(q.t)}</span><div class="io"><div><span>You wrote</span><pre>${esc(s.ans[q.id] || "(left blank)")}</pre></div><div><span>Look for</span>${q.marks.map((m) => `<button type="button" role="checkbox" aria-checked="false" class="msg" data-m="${i}"><b>[ ]</b> ${esc(m)}</button>`).join("")}</div></div><details class="fold"><summary>The worked answer</summary><div class="prose">${q.html}</div></details></div>`).join("")}<div class="row" style="margin-top:30px"><button type="button" class="btn" data-fin>Show my marksheet</button></div>`;
       after.onclick = (e) => { const c = e.target.closest("[data-m]"); if (c) { const on = c.getAttribute("aria-checked") !== "true"; c.setAttribute("aria-checked", on); $("b", c).textContent = on ? "[√]" : "[ ]"; play("tick"); } if (e.target.closest("[data-fin]")) { after.onclick = null; sheetOut(wr.map((q, i) => { const l = $$(`[data-m="${i}"]`, after); return Math.round((l.filter((x) => x.getAttribute("aria-checked") === "true").length / l.length) * 10); })); } };
