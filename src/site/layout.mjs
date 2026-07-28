@@ -10,14 +10,16 @@ export const src = (code, lang = "c") => `<pre class="src" tabindex="0" data-lan
 export const box = (code, { lang = "c", open = lang === "c" } = {}) => `<div class="runbox">${src(code, lang)}<div class="row">${open ? '<button type="button" class="btn sm" data-do="code">Run this</button>' : ""}<button type="button" class="btn sm line" data-do="copy">Copy</button></div></div>`;
 export const win = (title, body, { n = "", cls = "", tag = "section", id = "" } = {}) => `<${tag} class="win ${cls}"${id ? ` id="${id}"` : ""}><${/^<h/.test(body) ? "span" : "h2"} class="wt">${title}</${/^<h/.test(body) ? "span" : "h2"}>${n !== "" ? `<span class="wn" aria-hidden="true">${n}</span>` : ""}${body}</${tag}>`;
 export const fold = (t, b, open = false) => `<details class="fold"${open ? " open" : ""}><summary>${t}</summary><div>${b}</div></details>`;
-export const drawing = (name, alt, { eager = false, now = true, keys = false } = {}) => `<div class="drawing" data-draw="${name}"${keys ? " data-keys" : ""}><img src="/d/${name}.png" width="640" height="480" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} style="width:100%;height:auto;display:block;image-rendering:pixelated">${now ? `<div class="now" aria-hidden="true"><b>  1</b>${name}.c</div>` : ""}</div>`;
+export const drawing = (name, alt, { eager = false, now = true, keys = false, as = "tap" } = {}) => `<div class="drawing" data-draw="${name}"${keys ? " data-keys" : ` data-${as}`}><img src="/d/${name}.png" width="640" height="480" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} style="width:100%;height:auto;display:block;image-rendering:pixelated">${now ? `<div class="now" aria-hidden="true"><b>  1</b>${name}.c</div>` : ""}</div>`;
+/** A page heading with a program drawing something about that page beside it. */
+export const top = (name, alt, text) => `<div class="top"><div>${text}</div><div class="win art"><span class="wt">${name.toUpperCase()}.C</span>${drawing(name, alt, { eager: true })}</div></div>`;
 export const person = { "@type": "Person", "@id": SITE.url + "/developer/#arun", name: DEV.name, alternateName: DEV.handle, url: DEV.site, jobTitle: "Frontend developer and UI/UX designer", sameAs: DEV.links.map((l) => l[1]) };
 export const org = { "@type": "Organization", "@id": SITE.url + "/#club", name: CLUB.name, email: CLUB.email, sameAs: [CLUB.facebook], parentOrganization: { "@type": "CollegeOrUniversity", name: "Bhairahawa Multiple Campus", url: CLUB.campus } };
 
 const NAV = [["/rounds/", "Papers"], ["/compiler/", "Compiler"], ["/sit/", "Sit"], ["/today/", "Today"], ["/event/", "Event"], ["/blog/", "Blog"], ["/help/", "Help"]];
 export function layout(p, A) {
   const url = SITE.url + p.path, here = (h) => (p.path === h || (h !== "/" && p.path.startsWith(h)) ? ' aria-current="page"' : "");
-  const title = p.path === "/" ? p.title : `${p.title} | ${SITE.name}`, og = `${SITE.url}/og/${p.og || "home"}.png`;
+  const title = p.path === "/" || (p.title.length > 54 && !p.title.includes(SITE.name)) ? p.title : `${p.title} | ${SITE.name}`, og = `${SITE.url}/og/${p.og || "home"}.png`;
   const crumbs = p.crumbs ? [["/", "C:"], ...p.crumbs] : null;
   const ld = [...(p.ld || [])];
   if (crumbs) ld.push({ "@type": "BreadcrumbList", itemListElement: [...crumbs.map(([h, t], i) => ({ "@type": "ListItem", position: i + 1, name: i ? t : "Home", item: SITE.url + h })), { "@type": "ListItem", position: crumbs.length + 1, name: p.h || p.title }] });

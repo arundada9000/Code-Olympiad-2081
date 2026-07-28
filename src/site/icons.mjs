@@ -394,4 +394,4 @@ export function path(name) {
   return d;
 }
 export const sprite = () => `<svg xmlns="http://www.w3.org/2000/svg">${names.map((n) => `<symbol id="${n}" viewBox="0 0 12 12"><path d="${path(n)}"/></symbol>`).join("")}</svg>`;
-export const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="${path(n)}"/></svg>`;
+export const icon = (n, cls = "") => `<svg class="ic i-${n} ${cls}" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="${path(n)}"/></svg>`;
