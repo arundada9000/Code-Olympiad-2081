@@ -11,6 +11,7 @@ await Promise.all(rest.map(async (u) => {
   const p = await c.newPage(); p.on("pageerror", (e) => console.log(u, "ERROR", e.message)); p.on("console", (m) => { if (m.type() === "error") console.log(u, "console", m.text()); });
   await p.goto("http://localhost:8081" + u); await p.waitForTimeout(1800);
   const over = await p.evaluate((w) => [...document.querySelectorAll("main *, footer *, header *")].filter((e) => { if (e.closest(".ed, pre, .tabs, .syms, .tscroll, .seg, .scene, .look, .sr, .pane, .tools")) return false; const r = e.getBoundingClientRect(); return r.width && r.right > w + 1; }).slice(0, 3).map((e) => e.tagName + "." + e.className + " " + Math.round(e.getBoundingClientRect().right)), phone ? 390 : 1360); if (over.length) console.log(u, "too wide:", over.join(" | "));
+  await p.evaluate(() => dispatchEvent(new Event("co81-show"))); await p.waitForTimeout(100);
   await p.screenshot({ path: `${out}/${size}-${theme}-${u.replace(/\W+/g, "_") || "home"}.png`, fullPage: full });
 }));
 await b.close();

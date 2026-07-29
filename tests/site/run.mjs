@@ -92,6 +92,23 @@ test("phone: bottom bar, menu sheet, drag to close, swipe to the next question",
   await p.locator("nav").getByText("Menu").last().tap(); const d = p.locator("dialog[open]"); await d.waitFor(); await p.waitForTimeout(500); const box = await d.boundingBox(); await drag(180, box.y + 14, 0, 420); await p.waitForTimeout(700); eq(await p.locator("dialog[open]").count(), 0, "sheet stays after drag");
   await drag(300, 330, -210, 4); await p.waitForURL((u) => !u.pathname.includes("armstrong"), { timeout: 4000 }); }, PHONE);
 
+// ---- motion
+const down = (p, step = 300) => p.evaluate(async (s) => { for (let y = scrollY; y < document.documentElement.scrollHeight; y += s) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 45)); } scrollTo({ top: 1e6, behavior: "instant" }); }, step);
+for (const [size, o] of [["phone", PHONE], ["desktop", {}]]) test(`scrolling a ${size} brings everything in and plugs the cable in`, async (p) => {
+  for (const u of ["/", "/event/", "/rounds/", "/help/", "/progress/", "/blog/why-7-8-5/", "/team/"]) {
+    await p.goto(base + u); await down(p); await p.waitForTimeout(900);
+    eq(await p.evaluate(() => [...document.querySelectorAll(".wait")].filter((n) => n.getClientRects().length).map((n) => n.tagName + "." + n.className + " " + n.textContent.slice(0, 20)).slice(0, 4)), [], u + " left hidden");
+    if (u === "/") yes(await p.locator(".cable.on").count(), "cable never reached the socket");
+  }
+}, o);
+test("the sort follows the scroll, both ways", async (p) => {
+  await p.goto(base + "/"); const row = () => p.evaluate(() => [...document.querySelectorAll("[data-scrub] .cell i")].map((n) => [n.getBoundingClientRect().left, n.textContent]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join(""));
+  eq(await row(), "53814"); await p.locator("[data-scrub]").evaluate((n) => scrollTo({ top: n.getBoundingClientRect().bottom + scrollY - 200, behavior: "instant" })); await p.waitForTimeout(500); eq(await row(), "13458");
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await p.evaluate(() => { const n = document.querySelector("[data-scrub]"); scrollTo({ top: n.getBoundingClientRect().top - innerHeight + 30, behavior: "instant" }); }); await p.waitForTimeout(500); eq(await row(), "53814", "back at the start");
+});
+test("with reduced motion nothing hides or moves", async (p) => { for (const u of ["/", "/rounds/", "/help/"]) { await p.goto(base + u); eq(await p.locator(".wait, .cable, .bits, .drawing canvas").count(), 0, u); } }, { reducedMotion: "reduce" });
+test("without scripts every page still shows its text", async (p) => { for (const u of ["/", "/help/"]) { await p.request.get(base + u); const r = await p.context().browser().newContext({ javaScriptEnabled: false }); const q = await r.newPage(); await q.goto(base + u); await q.waitForTimeout(900); eq(await q.evaluate(() => [...document.querySelectorAll("main h2, main p")].filter((n) => getComputedStyle(n).opacity === "0").length).catch(() => 0), 0, u); await r.close(); } });
+
 // ---- offline, redirects, 404, files for machines
 test("works offline after one visit, and after saving everything", async (p, c) => {
   await p.goto(base + "/"); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller); await c.setOffline(true); await p.goto(base + "/compiler/"); await p.keyboard.press("F9"); await p.getByText("exit code 0").waitFor(); await p.goto(base + "/rounds/core/fibonacci-nope/"); yes(/drive/i.test(await p.locator("main").textContent()), "offline page");
