@@ -45,9 +45,22 @@ Plain JavaScript modules. `app.js` runs on every page and loads the rest when a 
 | `editor.js` | the code editor |
 | `pages.js` | papers, mock contest, daily question, progress |
 | `desk.js` | the design round |
+| `motion.js` | arrivals, the cable, the scroll-run sort, pixels |
 | `drawing.js` | runs a C picture when it scrolls into view |
 | `sound.js` | square waves, as a PC speaker makes them |
 | `store.js` | everything saved in the browser, in one key |
+
+## Motion
+
+The rule is that things move in steps, as they would on a 640 by 480 screen, and that each kind of thing has one way of arriving. Windows open from a line, headings are typed, code appears line by line, paper is printed, photos load in scan lines.
+
+- `motion.js` hides only what is below the fold, and only after it has started. Without JavaScript nothing is ever hidden.
+- The cable is an SVG path measured from the sections of the page, so it follows them when the layout changes.
+- The sort on the front page is a list of real steps of the loop. Scrolling picks the step.
+- Next and previous questions slide from their own side, using view transition types set in `boot.js`.
+- With reduced motion switched on, `start()` returns at once and the pictures stay still.
+
+To add a picture: write `src/drawings/name.c`, run `node scripts/draw.mjs` for its poster, and place it with `drawing("name", "what it shows")` or `top(...)`. A tap sends the program a space, so `kbhit()` can react to it.
 
 ## Themes
 

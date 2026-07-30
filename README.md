@@ -18,6 +18,8 @@ On 16 January 2025 (3 Magh 2081), BMC IT Club ran a coding contest at Bhairahawa
 - **Sit a mock paper** with a bell, a clock and a marksheet.
 - **Use it offline.** It installs as an app. No account, no tracking of answers.
 
+![Scrolling the front page: a cable runs down between the sections and a bubble sort follows the scroll](docs/screenshots/scroll.webp)
+
 ![Stepping through bubble sort](docs/screenshots/debug-wide.webp)
 
 <p>
