@@ -1,4 +1,4 @@
-// Prepares pictures, icons, cursors and sounds in public/ from the archive.   node scripts/make-assets.mjs
+// Prepares pictures, cursors and sounds in public/ from the archive.   node scripts/make-assets.mjs
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -6,28 +6,6 @@ import { chromium } from "playwright-core";
 import { TEAM } from "../src/site/facts.mjs";
 const root = path.resolve(import.meta.dirname, ".."), pub = root + "/public", old = root + "/archive/site-2025/assets";
 for (const d of ["i", "m", "cur"]) fs.mkdirSync(`${pub}/${d}`, { recursive: true });
-
-// ---- the mark: a trophy whose handles are the braces of a C program
-const MARK = `
-..yy.wwwwww.yy..
-..y..wwwwww..y..
-..y..wwwwww..y..
-..y..wwwwww..y..
-.yy..wwwwww..yy.
-.y...wwwwww...y.
-.yy..wwwwww..yy.
-..y...wwww...y..
-..y...wwww...y..
-..y....ww....y..
-..y....ww....y..
-..yy.gggggg.yy..`.trim().split("\n");
-const C = { y: "#ffff55", w: "#ffffff", g: "#55ff55" };
-const mark = (pad) => { const n = 16 + pad * 2, oy = (n - MARK.length) / 2; let r = ""; MARK.forEach((l, y) => { for (const m of l.matchAll(/([a-z])\1*/g)) r += `<path fill="${C[m[1]]}" d="M${m.index + pad} ${y + oy}h${m[0].length}v1h-${m[0].length}z"/>`; }); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#0000aa" d="M0 0h${n}v${n}H0z"/>${r}</svg>`; };
-fs.writeFileSync(pub + "/icon.svg", mark(1));
-const png = (svg, s) => sharp(Buffer.from(svg), { density: 2400 }).resize(s, s, { kernel: "nearest" }).png({ palette: true }).toBuffer();
-for (const [f, s, p] of [["icon-192", 192, 1], ["icon-512", 512, 1], ["icon-maskable", 512, 5], ["apple-touch-icon", 180, 3]]) fs.writeFileSync(`${pub}/${f}.png`, await png(mark(p), s));
-const ico = await png(mark(0), 32), h = Buffer.alloc(22); h.writeUInt16LE(1, 2); h.writeUInt16LE(1, 4); h[6] = h[7] = 32; h.writeUInt16LE(1, 10); h.writeUInt16LE(32, 12); h.writeUInt32LE(ico.length, 14); h.writeUInt32LE(22, 18);
-fs.writeFileSync(pub + "/favicon.ico", Buffer.concat([h, ico]));
 
 // ---- pointers, as text-mode mouse drivers drew them
 const cur = (rows, s = 2) => { const w = Math.max(...rows.map((r) => r.length)); let r = ""; rows.forEach((l, y) => { for (const m of l.matchAll(/([#o])\1*/g)) r += `<path fill="${m[1] === "#" ? "#000" : "#fff"}" d="M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z"/>`; }); return `<svg xmlns="http://www.w3.org/2000/svg" width="${w * s}" height="${rows.length * s}" viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges">${r}</svg>`; };

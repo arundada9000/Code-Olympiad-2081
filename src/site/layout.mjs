@@ -14,7 +14,7 @@ export const drawing = (name, alt, { eager = false, now = true, keys = false, as
 /** A page heading with a program drawing something about that page beside it. */
 export const top = (name, alt, text) => `<div class="top"><div>${text}</div><div class="win art"><span class="wt">${name.toUpperCase()}.C</span>${drawing(name, alt, { eager: true })}</div></div>`;
 export const person = { "@type": "Person", "@id": SITE.url + "/developer/#arun", name: DEV.name, alternateName: DEV.handle, url: DEV.site, jobTitle: "Frontend developer and UI/UX designer", sameAs: DEV.links.map((l) => l[1]) };
-export const org = { "@type": "Organization", "@id": SITE.url + "/#club", name: CLUB.name, email: CLUB.email, sameAs: [CLUB.facebook], parentOrganization: { "@type": "CollegeOrUniversity", name: "Bhairahawa Multiple Campus", url: CLUB.campus } };
+export const org = { "@type": "Organization", "@id": SITE.url + "/#club", name: CLUB.name, logo: SITE.url + "/icon-512.png", image: SITE.url + "/icon-512.png", email: CLUB.email, sameAs: [CLUB.facebook], parentOrganization: { "@type": "CollegeOrUniversity", name: "Bhairahawa Multiple Campus", url: CLUB.campus } };
 
 const NAV = [["/rounds/", "Papers"], ["/compiler/", "Compiler"], ["/sit/", "Sit"], ["/today/", "Today"], ["/event/", "Event"], ["/blog/", "Blog"], ["/help/", "Help"]];
 export function layout(p, A) {
@@ -37,7 +37,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preload" href="/f/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${A.css}">
 <script type="module" src="${A.js}"></script>
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Code Olympiad 2081 blog" href="/blog/feed.xml">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Olympiad"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -51,11 +51,11 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><a class="brand" href="/"><img src="/icon.svg" width="28" height="28" alt="">Code Olympiad 2081</a><nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${here(h)}>${t}</a>`).join("")}</nav><div class="end"><button type="button" data-do="find" aria-label="Search">${icon("find")}</button><button type="button" data-do="sound" aria-label="Sound">${icon("sound")}</button><button type="button" data-do="menu" aria-label="Menu">${icon("menu")}</button></div></header>
+<header class="bar"><a class="brand" href="/"><img src="/logo.webp" width="36" height="36" alt="BMC IT Club">Code Olympiad 2081</a><nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${here(h)}>${t}</a>`).join("")}</nav><div class="end"><button type="button" data-do="find" aria-label="Search">${icon("find")}</button><button type="button" data-do="sound" aria-label="Sound">${icon("sound")}</button><button type="button" data-do="menu" aria-label="Menu">${icon("menu")}</button></div></header>
 <main class="page" id="main" tabindex="-1" style="outline:0">
 ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([h, t]) => `<a href="${h}">${esc(t)}</a>\\`).join("")}<span aria-current="page">${esc(p.h || p.title)}</span></nav>` : ""}${p.body}
 </main>
-<footer class="foot"><div><div class="fg"><div><h2>Code Olympiad 2081</h2><p>The questions from a contest held at Bhairahawa Multiple Campus on 3 Magh 2081, with a C compiler to solve them in.</p><div class="row"><button type="button" class="btn sm" data-do="install">Install</button><button type="button" class="btn sm line" data-do="feedback">Feedback</button></div></div>
+<footer class="foot"><div><div class="fg"><div><img class="flogo" src="/icon-192.png" width="84" height="84" loading="lazy" alt="BMC IT Club, established 2080"><h2>Code Olympiad 2081</h2><p>The questions from a contest held at Bhairahawa Multiple Campus on 3 Magh 2081, with a C compiler to solve them in.</p><div class="row"><button type="button" class="btn sm" data-do="install">Install</button><button type="button" class="btn sm line" data-do="feedback">Feedback</button></div></div>
 <div><h2>Papers</h2><ul><li><a href="/rounds/?round=core">Core programming</a></li><li><a href="/rounds/?round=output">Output prediction</a></li><li><a href="/rounds/?round=written">Written</a></li><li><a href="/rounds/design/">Design</a></li><li><a href="/warm-up/">Warm-up</a></li></ul></div>
 <div><h2>Site</h2><ul><li><a href="/progress/">Your progress</a></li><li><a href="/event/">The event</a></li><li><a href="/team/">The team</a></li><li><a href="/changelog/">What changed</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms and credits</a></li></ul></div>
 <div><h2>Made by</h2><p><a href="/developer/">Arun Neupane</a>, frontend developer and UI/UX designer, for ${CLUB.name}.</p><ul><li><a href="${DEV.site}">arundada9000.vercel.app</a></li><li><a href="https://github.com/${DEV.handle}">GitHub: ${DEV.handle}</a></li><li><a href="mailto:${DEV.email}">${DEV.email}</a></li></ul></div></div>
