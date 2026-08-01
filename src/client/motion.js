@@ -42,7 +42,7 @@ const KINDS = [
   ["open", ".win, .board td a"], ["print", ".paper"], ["scan", ".photo img, .people img, main section img"], ["lines", "pre.src"], ["type", "h2, h3"],
   ["row", ".files li, .posts li, .foot li, .people li, main tr, .prose li, .pips a, .cal span, .dump div, .facts li, .prize li > *"], ["rise", "main p, .btn, details.fold, .verdict, .io, .foot p, .ticket"], ["rule", "hr"],
 ];
-const SKIP = ".bench, [data-hall], [data-result], dialog, .drawing, .look, .seal, .wt, .hero h1, [data-desk]";
+const SKIP = ".ide, div.intro, .bench, [data-hall], [data-result], dialog, .drawing, .look, .seal, .wt, .hero h1, [data-desk]";
 export function arrive() {
   const line = innerHeight * 0.96, kind = new Map();
   for (const [k, s] of KINDS) for (const n of $$(s)) if (!kind.has(n) && !n.closest(SKIP) && !(k === "rise" && n.closest("li, td"))) kind.set(n, k);

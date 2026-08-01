@@ -3,6 +3,7 @@ import { $, $$, el, esc, icon, sheet, ask, toast, copy, share, localMenu, closeM
 import { store, roll } from "./store.js";
 import { play, buzz } from "./sound.js";
 import { start, way } from "./motion.js";
+import { seal } from "../site/seal.mjs";
 
 const root = document.documentElement, page = $(".page");
 const THEMES = [["turbo", "Turbo blue"], ["green", "Green monitor"], ["paper", "Paper"]];
@@ -12,6 +13,7 @@ addEventListener("submit", (e) => e.preventDefault()); // nothing here is ever p
 
 // ---- theme and sound
 function theme(t) { store.set("theme", t); root.dataset.theme = t; try { localStorage.setItem("co81-theme", t); } catch { /* private window */ } $('meta[name="theme-color"]').content = TINT[t]; }
+addEventListener("co81-theme", (e) => theme(e.detail));
 const nextTheme = () => { const i = THEMES.findIndex(([k]) => k === root.dataset.theme); const n = THEMES[(i + 1) % 3]; theme(n[0]); toast(n[1]); play("tick"); };
 function soundKey() { for (const b of $$("[data-do=sound]")) { b.innerHTML = icon(store.get("sound") ? "sound" : "mute"); b.setAttribute("aria-pressed", store.get("sound")); } }
 const toggleSound = () => { store.set("sound", !store.get("sound")); soundKey(); toast(store.get("sound") ? "Sound on" : "Sound off"); play("ok"); };
@@ -201,18 +203,10 @@ ticks(); store.on(ticks); store.on(() => { if (store.full && !store.told) { stor
 paintTicket();
 addEventListener("offline", () => toast("You are offline. Saved pages and the compiler still work."));
 addEventListener("online", () => toast("Back online."));
-// a page that takes its time gets the compile dialog
+// a page that takes its time gets the club logo, turning
 document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (!a || a.target || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button || a.origin !== location.origin || a.hasAttribute("download") || a.pathname === location.pathname) return; buzz(5); setTimeout(() => { if (document.visibilityState === "visible" && !$(".splash")) document.body.append(loading(a.textContent.trim().split("\n")[0].slice(0, 26) || "page")); }, 700); });
 addEventListener("pageshow", () => $$(".splash").forEach((s) => s.remove()));
-function loading(name) { return el(`<div class="splash" role="status"><div class="cdlg"><div><h2>Compiling</h2><dl><dt>Opening</dt><dd>${esc(name)}</dd><dt>Errors</dt><dd>0</dd></dl><p class="st"><span class="blink">Please wait</span></p></div></div></div>`); }
-// the installed app opens with a short build, once per launch
-if (installed && !sessionStorage.getItem("co81-up")) {
-  sessionStorage.setItem("co81-up", 1);
-  const s = el(`<div class="splash"><div class="cdlg"><div><h2>Code Olympiad 2081</h2><dl><dt>Questions</dt><dd data-a>0</dd><dt>Solved</dt><dd data-b>0</dd><dt>Warnings</dt><dd>0</dd></dl><p class="st">Linking</p></div></div></div>`);
-  document.body.append(s);
-  const solved = Object.values(store.get("done")).filter((d) => d.ok).length; let n = 0;
-  const iv = setInterval(() => { n++; $("[data-a]", s).textContent = Math.round((Math.min(n, 12) / 12) * 204); $("[data-b]", s).textContent = Math.round((Math.min(n, 12) / 12) * solved); if (n === 12) $(".st", s).textContent = "Success"; if (n > 16) { clearInterval(iv); s.style.transition = "opacity .2s steps(3)"; s.style.opacity = 0; setTimeout(() => s.remove(), 220); } }, 40);
-}
+function loading(name) { return el(`<div class="splash" role="status"><div>${seal("s")}<p>Opening ${esc(name)}</p></div></div>`); }
 // first visit: offer a hall ticket, once
 if (location.pathname === "/" && !store.get("seated") && !store.get("seen").nudge) setTimeout(() => {
   if ($("dialog[open]") || scrollY > innerHeight * 2) return;
