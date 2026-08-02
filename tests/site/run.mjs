@@ -14,6 +14,7 @@ const yes = (v, m) => { if (!v) throw new Error(m); };
 const PHONE = { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true };
 async function ctx(o = {}, sw = false) {
   const c = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: sw ? "allow" : "block", permissions: ["clipboard-read", "clipboard-write"], ...o });
+  if (!o.intro) await c.addInitScript(() => { try { sessionStorage.setItem("co81-intro", 1); } catch { /* sandboxed frame */ } });
   c.setDefaultTimeout(8000); c.errs = []; c.on("page", (p) => { const ready = () => p.waitForSelector("html[data-ready]", { state: "attached" }); for (const k of ["goto", "reload"]) { const f = p[k].bind(p); p[k] = async (...a) => { const r = await f(...a); await ready(); return r; }; } p.on("pageerror", (e) => c.errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error" && !/404 \(Not Found\)|ERR_INTERNET|ERR_FAILED/.test(m.text())) c.errs.push(m.text()); }); p.on("dialog", (d) => { c.errs.push("browser dialog: " + d.message()); d.dismiss(); }); });
   return c;
 }
@@ -84,7 +85,18 @@ test("keys, sheets and the local menu", async (p) => {
   await p.locator("h1").click({ button: "right" }); await p.locator(".local").waitFor(); await p.keyboard.press("Escape"); await p.waitForTimeout(300); eq(await p.locator(".local").count(), 0, "menu stays");
   await p.keyboard.press("Control+k"); await p.keyboard.type("strlen", { delay: 15 }); await p.waitForTimeout(400); yes(await p.locator(".hits a").count(), "search finds nothing"); });
 test("feedback refuses an empty message, keeps a draft offline", async (p, c) => { await p.goto(base + "/"); await p.locator("footer [data-do=feedback]").click(); await p.locator("dialog[open] [data-r]").click(); await p.locator(".toast").waitFor(); await p.locator("dialog[open] textarea").fill("Offline note"); await c.setOffline(true); await p.locator("dialog[open] [data-r]").click(); yes(await p.locator("dialog[open]").count(), "closed while offline"); });
-test("the printf box prints a name", async (p) => { await p.goto(base + "/"); await p.locator("[data-page=hello] input").fill("Sita"); await p.locator("[data-page=hello] button").first().click(); await p.waitForTimeout(1000); yes((await p.locator("[data-page=hello] .out").textContent()).includes("Sita"), "no Sita"); });
+test("the printf box prints a name", async (p) => { await p.goto(base + "/"); await p.locator("[data-page=hello] [name=text]").fill("Sita"); await p.locator("[data-page=hello] button").first().click(); await p.waitForTimeout(1000); yes((await p.locator("[data-page=hello] .log p").last().textContent()).includes("Sita"), "no Sita"); });
+test("the front page terminal takes commands", async (p) => {
+  await p.goto(base + "/"); const i = p.locator("[name=cmd]"), last = () => p.locator(".log p").last().textContent(), say = async (s, ms = 150) => { await i.fill(s); await i.press("Enter"); await p.waitForTimeout(ms); };
+  await say("help"); yes(/cd papers/.test(await last()), await last()); await say("type main.c"); yes(/printf\("Hello from Bhairahawa\\n"\)/.test(await last()), await last());
+  await say("Gita", 1000); eq(await last(), "Gita"); eq(await p.locator("[name=text]").inputValue(), "Gita"); await say("cd nowhere"); yes(/cannot find/.test(await last()), "bad path");
+  await say("theme green"); eq(await p.evaluate(() => document.documentElement.dataset.theme), "green"); await i.press("ArrowUp"); eq(await i.inputValue(), "theme green"); await say("ronaldo", 1300); yes(await p.locator(".scene").count(), "no scene"); await p.keyboard.press("Escape");
+  await p.goto(base + "/"); await say("cls"); eq(await p.locator(".log p").count(), 0); await say("cd papers"); await p.waitForURL("**/rounds/");
+});
+test("the club logo opens the site once, and a tap skips it", async (p) => {
+  await p.goto(base + "/"); yes(await p.locator(".intro .sealmark").isVisible(), "no intro"); await p.waitForFunction(() => !/intro/.test(document.documentElement.className), null, { timeout: 7000 }); await p.reload(); yes(!(await p.locator(".intro .sealmark").isVisible()), "plays twice");
+  const q = await p.context().newPage(); await q.goto(base + "/"); await q.mouse.click(300, 300); await q.waitForTimeout(700); yes(!(await q.locator(".intro .sealmark").isVisible()), "a tap did not skip it");
+}, { intro: true });
 test("every sound on the site is there", async (p) => { await p.goto(base + "/"); const l = fs.readdirSync(root + "/public/m"); for (const f of l) eq(await p.evaluate(async (u) => (await fetch(u)).status, "/m/" + f), 200, f); });
 test("phone: bottom bar, menu sheet, drag to close, swipe to the next question", async (p, c) => {
   await p.goto(base + "/rounds/core/armstrong-number/"); await p.waitForTimeout(500); const s = await c.newCDPSession(p);

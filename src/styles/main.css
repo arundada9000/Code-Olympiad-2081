@@ -84,7 +84,7 @@ hr { border: 0; border-top: 3px double var(--line); margin: 2.5em 0; opacity: .6
 .bar a:hover, .bar button:hover, .bar a[aria-current] { background: var(--btn); color: var(--btn-ink); }
 .bar a:hover::first-letter, .bar a[aria-current]::first-letter { color: inherit; }
 .brand { font-size: 25px; white-space: nowrap; }
-.brand img { width: 28px; height: 28px; image-rendering: pixelated; }
+.brand img { width: 36px; height: 36px; }
 .brand::first-letter { color: inherit !important; }
 .bar nav { display: flex; }
 .bar .end { margin-left: auto; display: flex; }
@@ -626,7 +626,7 @@ html:active-view-transition-type(back)::view-transition-old(root) { animation: .
   /* icons act out what they do */
   :is(a, button):hover > .i-run, :is(a, button):hover > .i-step { animation: nudge .3s steps(3) 2; } :is(a, button):hover > .i-bell { animation: swing .35s steps(4) 2; transform-origin: 50% 0; }
   :is(a, button):hover > :is(.i-find, .i-sound, .i-mute, .i-pen, .i-key) { animation: swing .3s steps(4); } :is(a, button):hover > :is(.i-cup, .i-save, .i-home, .i-today, .i-mark, .i-rounds, .i-user, .i-news, .i-ok) { animation: jump .3s steps(4); } :is(a, button):hover > .i-menu { animation: squash .25s steps(3); }
-  .brand:hover img { animation: spin .5s steps(4); } .btn > span { transition: transform .1s steps(2); } .btn:hover > .ic + span { transform: translateX(3px); }
+  .brand:hover img, .flogo:hover { animation: spin .8s var(--spring); } .btn > span { transition: transform .1s steps(2); } .btn:hover > .ic + span { transform: translateX(3px); }
   .btn:focus-visible, .field:focus-visible { animation: blinkline .5s steps(2) 1; }
   .ret.in::after { content: "_"; animation: blink 1s steps(2) infinite; }
   .bar nav a, .fkeys a, .fkeys button { transition: background .1s steps(2); } .bar a:active, .bar button:active, .fkeys a:active, .fkeys button:active { transform: translateY(2px); }
@@ -642,3 +642,37 @@ html:active-view-transition-type(back)::view-transition-old(root) { animation: .
 @keyframes blinkline { 50% { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-delay: 0s !important; } }
 @media print { .wait { opacity: 1 !important; } .cable { display: none; } }
+
+/* ---------- the club logo putting itself together, as on the 2025 site ---------- */
+.flogo { display: block; margin-bottom: 16px; }
+div.intro { display: none; } .intro .fly { width: min(300px, 62vw); } .intro .word { width: min(560px, 82vw); overflow: visible; }
+html.intro div.intro, html.intro-out div.intro { position: fixed; inset: 0; z-index: 180; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 68px; margin: 0; background: conic-gradient(var(--bg2) 25%, transparent 0 50%, var(--bg2) 0 75%, transparent 0) 0 0 / 6px 6px var(--bg); }
+html.intro .page *:not(.intro, .intro *) { animation-play-state: paused !important; }
+html.intro-out div.intro { background: none; pointer-events: none; } html.intro-out .intro .fly { transition: transform .46s cubic-bezier(.5, 0, .2, 1); } html.intro-out .word { opacity: 0; transition: opacity .15s; }
+.sealmark { display: block; width: 100%; overflow: visible; }
+.sealmark .disc { fill: #fff; } .sealmark .o, .sealmark .i { fill: none; stroke: #0649ab; stroke-width: 3; } .sealmark g path { fill: #0049af; } .sealmark defs path { fill: none; }
+.sealmark text { font: 700 14px Arial, Helvetica, sans-serif; } .sealmark g text { fill: #fff; } .sealmark .t1, .sealmark .t2 { text-anchor: middle; fill: #000; } .sealmark .t1 { font-size: 21.6px; } .sealmark .t2 { font-size: 10.4px; }
+.sealmark .pp { transform-origin: 100px 100px; }
+.word path { fill: none; stroke: var(--head); stroke-width: 1.4; stroke-dasharray: 230; }
+.intro .sealmark { animation: s-turn 3.4s ease-out both; }
+.sealmark .disc { transform-origin: 100px 100px; animation: s-disc .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+.sealmark .o { stroke-dasharray: 471.3; animation: s-ring .8s .15s ease-out both; --len: 471.3; } .sealmark .i { stroke-dasharray: 314.2; animation: s-ring .8s .15s ease-out both; --len: -314.2; }
+.sealmark .rl { animation: s-left 1.3s .1s ease-out both; } .sealmark .rr { animation: s-right 1.3s .1s ease-out both; }
+.sealmark text { animation: fade .4s 1.55s ease-in backwards; } .sealmark .pp { animation: fade .6s 1.2s ease-in backwards, s-spin 1.7s 1.2s ease-out; }
+.intro .word path { animation: s-draw 2s 1.1s ease-in-out both; }
+@keyframes s-turn { 0% { transform: rotate(0) scale(.75); } 55% { transform: rotate(360deg) scale(1.08); } 100% { transform: rotate(360deg) scale(1.25); } }
+@keyframes s-disc { from { transform: scale(0); } } @keyframes s-ring { from { stroke-dashoffset: var(--len); } } @keyframes s-draw { from { stroke-dashoffset: 230; } }
+@keyframes s-left { from { transform: translateX(-60vw); } } @keyframes s-right { from { transform: translateX(60vw); } } @keyframes s-spin { to { transform: rotate(360deg); } }
+.splash > div { width: 190px; text-align: center; } .splash p { font: 27px/1.1 var(--vt); color: #ffff66; margin: 22px -60px 0; }
+.splash .sealmark * { animation: none; } .splash .sealmark .disc { animation: s-disc .4s cubic-bezier(.2, 1.3, .4, 1) both; } .splash .sealmark .o, .splash .sealmark .i { animation: s-ring .6s ease-out both; } .splash .sealmark .pp { animation: s-spin 1.4s linear infinite; }
+@media print { div.intro { display: none !important; } }
+
+/* ---------- the front page's editor and terminal ---------- */
+.ide { padding: 26px 0 0; display: flex; flex-direction: column; } .ed0 { position: relative; background: var(--deep); }
+.ide pre.src { margin: 0; background: none; font-size: 16px; line-height: 1.7; padding: 14px 18px 18px; }
+.ide pre input { width: min(23ch, 46vw); background: var(--field); color: var(--field-ink); border: 0; padding: 2px 6px; outline-offset: 0; font: inherit; }
+.ed0 .btn { position: absolute; right: 18px; bottom: 18px; }
+.term { background: #000; color: #e8e8e8; border-top: 1px solid var(--line); font: 24px/1.15 var(--vt); } .term .th { background: var(--bar); color: var(--bar-ink); padding: 5px 14px 4px; font-size: 21px; }
+.tb { height: 268px; overflow-y: auto; padding: 12px 16px; cursor: var(--beam); overscroll-behavior: auto; } .term p { margin: 0; max-width: none; white-space: pre-wrap; overflow-wrap: anywhere; } .term p.o { color: #ffff66; margin-bottom: 8px; } .term b { font-weight: 400; color: #55ff55; margin-right: 8px; }
+.ps label { display: flex; cursor: var(--beam); } .ps input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; padding: 0; caret-color: #ffff66; caret-shape: block; } .ps input::placeholder { color: #8a8a8a; opacity: 1; } .term:focus-within { outline: 3px solid var(--head); outline-offset: 0; }
+@media (max-width: 720px) { .ide pre.src { font-size: 14px; padding-inline: 12px; } .tb { height: 220px; } .ed0 .btn { right: 12px; bottom: 12px; } .term { font-size: 22px; } .ps input { font-size: 22px; } }

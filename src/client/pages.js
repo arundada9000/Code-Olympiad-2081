@@ -30,20 +30,51 @@ export async function bench(n) {
   }
 }
 
-// ---- the printf box on the front page
+// ---- the front page: one line of C to change, and the terminal it runs in
+const PLACES = { papers: "/rounds/", rounds: "/rounds/", compiler: "/compiler/", sit: "/sit/", today: "/today/", warmup: "/warm-up/", "warm-up": "/warm-up/", event: "/event/", team: "/team/", blog: "/blog/", progress: "/progress/", help: "/help/", arun: "/developer/", developer: "/developer/" };
+const SHELL = {
+  help: () => "dir         what is here\ncd papers   go somewhere\nrun         run MAIN.C again\ntype main.c show the program\ntheme green change the screen\nver, date, whoami, cls\n\nAnything else gets printed. Try a name.",
+  dir: () => ["PAPERS", "COMPILER", "SIT", "TODAY", "WARM-UP", "EVENT", "TEAM", "BLOG", "PROGRESS"].map((d) => `${d.padEnd(12)}<DIR>`).join("\n") + "\nMAIN.C      79 bytes",
+  ver: () => "Code Olympiad 2081, version 2\nBuilt by Arun Neupane for BMC IT Club",
+  date: () => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", dateStyle: "full", timeStyle: "short" }).format(Date.now()) + " in Nepal",
+  whoami: () => `${store.get("name") || "No name given"}, roll no. ${store.get("roll") || roll()}`,
+  exit: () => "You can close the tab. The papers will still be here.",
+};
+Object.assign(SHELL, { ls: SHELL.dir, "?": SHELL.help, time: SHELL.date });
 export async function hello(n) {
   const cmds = import("./commands.js");
-  const i = $("input", n), out = $(".out", n); let run = 0;
-  const go = async () => {
-    const { respond, clean } = await cmds;
-    const me = ++run, text = clean(i.value.trim() || "Hello from Bhairahawa");
-    const say = (s) => { out.textContent = s; };
-    say("Compiling..."); play("key"); await new Promise((r) => setTimeout(r, 420)); if (me !== run) return;
-    say("Running..."); await new Promise((r) => setTimeout(r, 320)); if (me !== run) return;
-    const r = respond(text.replace(/\\n/g, "\n"));
-    say(r.text); if (!r.hit) play("ok"); buzz();
+  const box = $("[name=text]", n), cmd = $("[name=cmd]", n), log = $(".log", n), scroll = $(".tb", n), past = []; let at = 0, run = 0;
+  const end = () => { scroll.scrollTop = scroll.scrollHeight; };
+  const line = (text, cls = "") => { const p = el(`<p class="${cls}"></p>`); p.textContent = text; log.append(p); while (log.children.length > 60) log.firstChild.remove(); end(); return p; };
+  const echo = (text) => { const p = line(text); p.prepend(el("<b>C:\\BMC IT Club&gt;</b>")); };
+  const main = async () => { // what the old page did: compile, run, print
+    const { respond, clean } = await cmds, me = ++run, text = clean(box.value.trim() || "Hello from Bhairahawa");
+    const p = line("Compiling...", "o"); play("key"); await new Promise((r) => setTimeout(r, 420)); if (me !== run) return p.remove();
+    p.textContent = "Running..."; await new Promise((r) => setTimeout(r, 320)); if (me !== run) return p.remove();
+    const r = respond(text.replace(/\\n/g, "\n")); p.textContent = r.text; end(); if (!r.hit) play("ok"); buzz();
   };
-  $("form", n).addEventListener("submit", (e) => { e.preventDefault(); go(); });
+  const type = async (raw) => {
+    const text = raw.trim(), low = text.toLowerCase(), [word, ...rest] = low.split(/\s+/), arg = rest.join(" ").replace(/[\\/]+/g, "");
+    echo(text); if (!text) return;
+    past.push(text); at = past.length;
+    const { known } = await cmds, say = (s) => { play("tick"); line(s, "o"); };
+    if (word === "cls" || word === "clear") { run++; log.replaceChildren(); return play("tick"); }
+    if (word === "cd" && rest.length) { const to = PLACES[arg]; if (to) { say(`Opening ${arg.toUpperCase()}`); setTimeout(() => { location.href = to; }, 350); } else say("The system cannot find the path specified."); return; }
+    if (word === "theme") { const b = ["turbo", "green", "paper"].includes(arg) ? arg : ""; if (b) dispatchEvent(new CustomEvent("co81-theme", { detail: b })); return say(b ? `Screen set to ${b}` : "theme turbo, theme green or theme paper"); }
+    if (["run", "main", "main.c", "tcc main.c"].includes(low)) return main();
+    if (word === "type" && /^main(\.c)?$/.test(arg)) return say($("pre", n).textContent.replace('""', `"${box.value}"`).replace(/printf\("/, `printf("${box.value}`));
+    if (SHELL[low] && !known(text)) return say(SHELL[low]());
+    if (PLACES[low] && !known(text)) return type("cd " + low);
+    box.value = text.replace(/^(echo|printf)\s+/i, "").slice(0, 120); main();
+  };
+  $(".ed0", n).addEventListener("submit", (e) => { e.preventDefault(); echo("main"); main(); });
+  $(".ps", n).addEventListener("submit", (e) => { e.preventDefault(); const v = cmd.value; cmd.value = ""; type(v); });
+  cmd.addEventListener("keydown", (e) => { if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault(); at = Math.max(0, Math.min(past.length, at + (e.key === "ArrowUp" ? -1 : 1))); cmd.value = past[at] || ""; });
+  scroll.addEventListener("click", (e) => { if (!String(getSelection()) && e.target !== cmd) cmd.focus({ preventScroll: true }); });
+  // until somebody types, the prompt types ideas of its own
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ideas = ["help", "your name", "ronaldo", "theme green", "gojo", "cd papers", "dir"]; let k = 0, c = 0;
+  const iv = setInterval(() => { if (past.length) { cmd.placeholder = ""; return clearInterval(iv); } if (document.hidden) return; const w = ideas[k]; c++; cmd.placeholder = w.slice(0, c); if (c > w.length + 14) { c = 0; k = (k + 1) % ideas.length; } }, 110);
 }
 
 // ---- question papers with filters

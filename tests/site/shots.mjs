@@ -5,7 +5,7 @@ const [size, ...rest] = process.argv.slice(2), theme = ["green", "paper", "turbo
 const phone = size === "phone", out = path.resolve(import.meta.dirname, "out");
 const b = await chromium.launch();
 const c = await b.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1360, height: 850 }, deviceScaleFactor: 1, hasTouch: phone, isMobile: phone, serviceWorkers: "block" });
-await c.addInitScript((t) => { localStorage.setItem("co81-theme", t); const s = JSON.parse(localStorage.getItem("co81") || "{}"); s.seen = { ...s.seen, nudge: 1 }; localStorage.setItem("co81", JSON.stringify(s)); }, theme);
+await c.addInitScript((t) => { sessionStorage.setItem("co81-intro", 1); localStorage.setItem("co81-theme", t); const s = JSON.parse(localStorage.getItem("co81") || "{}"); s.seen = { ...s.seen, nudge: 1 }; localStorage.setItem("co81", JSON.stringify(s)); }, theme);
 await Promise.all(rest.map(async (u) => {
   const full = u.endsWith("!"); u = u.replace(/!$/, "");
   const p = await c.newPage(); p.on("pageerror", (e) => console.log(u, "ERROR", e.message)); p.on("console", (m) => { if (m.type() === "error") console.log(u, "console", m.text()); });
