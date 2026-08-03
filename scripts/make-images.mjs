@@ -40,7 +40,7 @@ h1{font:400 var(--s)/.84 VT;color:#ff5;text-shadow:6px 6px 0 #04042e;white-space
 .in{height:100%;overflow:hidden}.d{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}.ph{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}.win p{font-size:29px;line-height:1.42;padding:14px 28px}
 pre{font:22px/1.42 Mono;padding:8px 26px;color:#ffff8a}pre .k{color:#fff}pre .s{color:#7fe0ff}pre .n{color:#8dff9d}pre .p{color:#8dff9d}pre .c{color:#b4b6e6}
 .foot{height:50px;background:#c8c8c8;color:#000;font:30px/50px VT;padding:0 28px;display:flex;gap:30px}.foot i{font-style:normal;color:#a00000}.foot span{margin-left:auto}`;
-const logo = b64("/public/icon.svg", "image/svg+xml"), want = process.argv.slice(2), todo = [...C].filter(([n]) => !want.length || want.includes(n));
+const logo = b64("/public/icon-192.png", "image/png"), want = process.argv.slice(2), todo = [...C].filter(([n]) => !want.length || want.includes(n));
 const b = await chromium.launch(); let n = 0;
 await Promise.all(Array.from({ length: 4 }, async () => {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

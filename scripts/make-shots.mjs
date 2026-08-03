@@ -4,7 +4,7 @@ import sharp from "sharp";
 const base = "http://localhost:8081", root = new URL("..", import.meta.url), b = await chromium.launch();
 const go = async (name, url, o, act) => {
   const c = await b.newContext({ serviceWorkers: "block", reducedMotion: "no-preference", ...o.ctx }), p = await c.newPage();
-  await c.addInitScript((t) => { if (self !== top) return; localStorage.setItem("co81-theme", t); localStorage.setItem("co81", JSON.stringify({ theme: t, seen: { nudge: 1 }, sound: false })); }, o.theme || "turbo");
+  await c.addInitScript((t) => { if (self !== top) return; sessionStorage.setItem("co81-intro", 1); localStorage.setItem("co81-theme", t); localStorage.setItem("co81", JSON.stringify({ theme: t, seen: { nudge: 1 }, sound: false })); }, o.theme || "turbo");
   await p.goto(base + url); await p.waitForSelector("html[data-ready]", { state: "attached" }); await p.evaluate(() => document.fonts.ready); await act?.(p); await p.waitForTimeout(o.wait || 600);
   const im = sharp(await p.screenshot());
   for (const d of o.to) await im.clone().webp({ quality: 88, effort: 6 }).toFile(new URL(`${d}/${name}.webp`, root).pathname.replace(/^\/(\w:)/, "$1").replaceAll("%20", " "));

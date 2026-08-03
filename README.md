@@ -1,9 +1,9 @@
-<p align="center"><img src="public/icon.svg" width="96" alt="A pixel trophy whose handles are curly braces"></p>
+<p align="center"><img src="public/icon-192.png" width="110" alt="BMC IT Club logo"></p>
 <h1 align="center">Code Olympiad 2081</h1>
 <p align="center">The papers from a student coding contest in Nepal, and a C compiler in the browser to solve them in.</p>
 <p align="center"><a href="https://codeolympiad2081.netlify.app"><b>codeolympiad2081.netlify.app</b></a></p>
 
-![Front page, with a computer lab drawn by a C program](docs/screenshots/home-wide.webp)
+![Front page, with a C program and a terminal you can type into](docs/screenshots/home-wide.webp)
 
 On 16 January 2025 (3 Magh 2081), BMC IT Club ran a coding contest at Bhairahawa Multiple Campus. Nineteen teams, four rounds. This repository keeps every question and lets you sit the contest yourself.
 
